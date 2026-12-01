@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0e1115">
+<meta name="description" content="Contravolante: informes de Fórmula 1 con Fernando Alonso y toda la parrilla. Clasificación, calendario 2027 y análisis con fuentes.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Contravolante">
+<meta property="og:title" content="Contravolante · Informes de Fórmula 1">
+<meta property="og:description" content="Informes de F1 con Alonso y toda la parrilla: clasificación, calendario 2027 y análisis con fuentes.">
+<meta property="og:image" content="https://contravolante.vercel.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Contravolante · Informes de Fórmula 1">
+<meta name="twitter:description" content="Informes de F1 con Alonso y toda la parrilla: clasificación, calendario 2027 y análisis con fuentes.">
+<meta name="twitter:image" content="https://contravolante.vercel.app/og.png">
+<title>Contravolante · Informes de Fórmula 1</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%230e1115'/%3E%3Cpath d='M 362 156 A 142 142 0 1 0 362 356' fill='none' stroke='%23ffb81c' stroke-width='56'/%3E%3Cpath d='M 322 256 L 426 200 L 426 312 Z' fill='%23338ced'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:wght@500;600;700&family=Fira+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --asfalto: #0e1115; --superficie: #14181d; --superficie2: #1a2027; --linea: #2a313b; --linea2: #38414d;
+  --hueso: #ece8df; --niebla: #9aa3ad; --senal: #ffb81c; --azul: #338ced;
+  --display: "Fira Sans Condensed", "Arial Narrow", sans-serif;
+  --cuerpo: "Fira Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 90px; }
+body { margin: 0; background: var(--asfalto); color: var(--hueso); font-family: var(--cuerpo); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: var(--senal); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--senal); outline-offset: 3px; border-radius: 3px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+.read { max-width: 66ch; }
+p { margin: 0 0 16px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 700; text-wrap: balance; margin: 0; letter-spacing: -.005em; }
+h1 { font-size: clamp(36px, 6.4vw, 64px); line-height: 1.02; margin-bottom: 18px; }
+h2 { font-size: clamp(26px, 3.6vw, 34px); line-height: 1.12; margin-bottom: 10px; }
+h3 { font-size: 20px; line-height: 1.2; margin-bottom: 6px; }
+.kicker { font-family: var(--display); font-weight: 600; font-size: 14px; letter-spacing: .16em; text-transform: uppercase; color: var(--senal); margin: 0 0 12px; }
+.lead { font-size: 19px; margin: 0 0 24px; }
+.muted { color: var(--niebla); }
+.sec { margin-top: 72px; }
+.sec-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 20px; border-bottom: 1px solid var(--linea); padding-bottom: 12px; }
+.sec-head h2 { margin: 0; }
+.sec-head a { font-size: 14.5px; white-space: nowrap; }
+.pad-top { padding-top: 52px; }
+
+/* Marca */
+.mk { display: block; }
+.brandlink { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--hueso); flex: none; }
+.brand { font-family: var(--display); font-weight: 700; font-size: 22px; letter-spacing: .1em; text-transform: uppercase; line-height: 1; }
+
+/* Cabecera */
+.top { position: sticky; top: 0; z-index: 20; background: rgba(14,17,21,.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--linea); }
+.top .wrap { display: flex; align-items: center; gap: 18px; height: 60px; }
+.nav { display: flex; gap: 2px; font-size: 14.5px; overflow-x: auto; scrollbar-width: none; margin-left: auto; }
+.nav::-webkit-scrollbar { display: none; }
+.nav a { color: var(--niebla); text-decoration: none; padding: 8px 12px; border-radius: 6px; white-space: nowrap; }
+.nav a:hover { color: var(--hueso); background: var(--superficie2); }
+.nav a[aria-current="page"] { color: var(--hueso); box-shadow: inset 0 -2px 0 var(--senal); border-radius: 0; }
+.prog { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--senal); z-index: 30; }
+.toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 28px; font-size: 14px; }
+.toc .t { color: var(--niebla); padding: 6px 0; margin-right: 4px; }
+.toc button { background: var(--superficie); border: 1px solid var(--linea); color: var(--hueso); border-radius: 999px; padding: 6px 14px; cursor: pointer; font-family: var(--cuerpo); font-size: 14px; }
+.toc button:hover { border-color: var(--senal); }
+.estado { background: var(--superficie); border-bottom: 1px solid var(--linea); font-size: 13px; color: var(--niebla); }
+.estado .wrap { display: flex; gap: 8px 22px; flex-wrap: wrap; padding-top: 7px; padding-bottom: 7px; }
+.estado b { color: var(--hueso); font-weight: 500; }
+.estado i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--senal); margin-right: 8px; vertical-align: 1px; }
+
+/* Piezas */
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.tile { background: var(--superficie); border: 1px solid var(--linea); border-radius: 10px; padding: 16px 18px; }
+.tile .num { font-family: var(--display); font-weight: 700; font-size: 42px; line-height: 1; letter-spacing: -.01em; }
+.tile .lab { color: var(--niebla); font-size: 14px; margin-top: 8px; line-height: 1.4; }
+.tile.alonso .num { color: var(--senal); }
+.card { background: var(--superficie); border: 1px solid var(--linea); border-radius: 12px; padding: 22px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; background: var(--senal); color: var(--asfalto); font-weight: 600; font-size: 15px; padding: 11px 18px; border-radius: 8px; text-decoration: none; border: 0; cursor: pointer; font-family: var(--cuerpo); }
+.btn:hover { filter: brightness(1.08); }
+.btn.ghost { background: transparent; color: var(--hueso); border: 1px solid var(--linea2); }
+.btn.ghost:hover { border-color: var(--niebla); }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip { font-size: 14px; background: var(--superficie); color: var(--hueso); border: 1px solid var(--linea); border-radius: 999px; padding: 6px 14px; cursor: pointer; font-family: var(--cuerpo); }
+.chip[aria-pressed="true"] { background: #1f6bc0; border-color: #1f6bc0; color: #fff; }
+.badge { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 2px 8px; border-radius: 4px; background: #1f6bc0; color: #fff; }
+.badge.amber { background: var(--senal); color: var(--asfalto); }
+.badge.grey { background: var(--linea); color: var(--hueso); }
+figure { margin: 26px 0 0; }
+figcaption { color: var(--niebla); font-size: 14px; margin-top: 10px; }
+.nota { border-left: 3px solid var(--senal); padding: 4px 0 4px 16px; margin: 24px 0 0; }
+.chart { background: var(--superficie); border: 1px solid var(--linea); border-radius: 12px; padding: 22px 22px 18px; }
+.chart .ct { font-family: var(--display); font-weight: 700; font-size: 21px; line-height: 1.2; }
+.chart .cs { color: var(--niebla); font-size: 14px; margin: 2px 0 16px; }
+.chart .cf { display: flex; justify-content: space-between; gap: 12px; margin-top: 14px; font-size: 12.5px; color: var(--niebla); }
+.chart .cf b { font-family: var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--senal); font-size: 13px; }
+
+/* Hero */
+.hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px; align-items: center; padding: 56px 0 0; }
+.hero h1 a { color: inherit; text-decoration: none; }
+.hero h1 a:hover { color: var(--senal); }
+.hero .lead { color: #d6d2c8; }
+.meta-line { display: flex; flex-wrap: wrap; gap: 8px 14px; color: var(--niebla); font-size: 14px; margin: 18px 0 0; }
+.podio { display: grid; gap: 10px; }
+.podio .p { display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 14px; background: var(--superficie2); border: 1px solid var(--linea); border-radius: 10px; padding: 12px 16px; }
+.podio .p .n { font-family: var(--display); font-weight: 700; font-size: 34px; line-height: 1; color: var(--niebla); }
+.podio .p:first-child { border-color: var(--senal); }
+.podio .p:first-child .n { color: var(--senal); }
+.podio .p b { font-family: var(--display); font-size: 22px; letter-spacing: .02em; }
+.podio .p span.s { font-family: var(--display); font-weight: 700; font-size: 26px; }
+.podio .p small { display: block; color: var(--niebla); font-size: 13px; font-family: var(--cuerpo); font-weight: 400; }
+.proxima { display: grid; grid-template-columns: auto 1fr auto; gap: 22px; align-items: center; margin-top: 40px; }
+.count { display: flex; gap: 10px; }
+.count div { text-align: center; background: var(--asfalto); border: 1px solid var(--linea); border-radius: 8px; padding: 8px 12px; min-width: 66px; }
+.count b { font-family: var(--display); font-size: 30px; display: block; line-height: 1.1; }
+.count span { font-size: 11.5px; color: var(--niebla); text-transform: uppercase; letter-spacing: .1em; }
+.cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+/* Alonso banda */
+.banda { display: grid; grid-template-columns: auto 1fr; gap: 36px; align-items: center; background: linear-gradient(120deg, #1d1a10 0%, var(--superficie) 60%); border: 1px solid #4a3d16; border-radius: 14px; padding: 32px; }
+.banda .gran { font-family: var(--display); font-weight: 700; font-size: clamp(80px, 14vw, 150px); line-height: .85; color: var(--senal); letter-spacing: -.03em; }
+.banda .gran small { display: block; font-size: 15px; letter-spacing: .16em; text-transform: uppercase; color: var(--niebla); font-weight: 600; margin-top: 10px; }
+
+/* Línea del año */
+.year { position: relative; height: 78px; margin: 12px 8px 4px; }
+.year .axis { position: absolute; left: 0; right: 0; top: 34px; height: 2px; background: var(--linea2); }
+.year .m { position: absolute; top: 52px; font-size: 12px; color: var(--niebla); transform: translateX(-50%); text-transform: uppercase; letter-spacing: .08em; }
+.year .dot { position: absolute; top: 25px; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--niebla); background: var(--asfalto); transform: translateX(-50%); padding: 0; cursor: pointer; }
+.year .dot.sp { background: var(--azul); border-color: var(--azul); }
+.year .dot:hover, .year .dot:focus-visible { border-color: var(--senal); transform: translateX(-50%) scale(1.25); }
+.leyenda { display: flex; gap: 18px; font-size: 13px; color: var(--niebla); flex-wrap: wrap; }
+.leyenda i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--niebla); vertical-align: -1px; margin-right: 6px; }
+.leyenda i.sp { background: var(--azul); border-color: var(--azul); }
+
+/* Clasificación */
+.fila { display: grid; grid-template-columns: 34px 150px 1fr 58px 64px; gap: 12px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--linea); }
+.fila.cab { color: var(--niebla); font-size: 12px; text-transform: uppercase; letter-spacing: .1em; padding-top: 0; }
+.fila .pos { font-family: var(--display); font-weight: 700; color: var(--niebla); }
+.fila .nom { font-weight: 500; }
+.fila .barra { height: 12px; background: var(--superficie2); border-radius: 3px; overflow: hidden; }
+.fila .barra i { display: block; height: 100%; background: var(--azul); border-radius: 0 4px 4px 0; }
+.fila .pts { font-family: var(--display); font-weight: 700; font-size: 20px; text-align: right; }
+.fila .gap { color: var(--niebla); font-size: 14px; text-align: right; }
+.fila.alonso .nom, .fila.alonso .pts { color: var(--senal); }
+.fila.alonso .barra i { background: var(--senal); }
+.fila.sep { border-bottom: 0; color: var(--niebla); padding: 4px 0; font-size: 13px; }
+.fila.hl { background: var(--superficie2); }
+.fila.mini { grid-template-columns: 28px 1fr 52px; }
+
+/* Rango del tercer puesto */
+.rg { display: grid; grid-template-columns: 86px 1fr; gap: 14px; align-items: center; padding: 10px 0; }
+.rg .nm { font-weight: 500; text-align: right; }
+.rg .tr { position: relative; height: 30px; }
+.rg .bar { position: absolute; top: 5px; height: 20px; background: #1e4a7d; border-radius: 3px; }
+.rg .dot { position: absolute; top: 6px; width: 18px; height: 18px; border-radius: 50%; background: var(--azul); border: 3px solid var(--superficie); transform: translateX(-50%); }
+.rg .v1 { position: absolute; top: 6px; font-size: 13px; transform: translateX(-100%); margin-left: -14px; color: var(--hueso); }
+.rg .v2 { position: absolute; top: 6px; font-size: 13px; color: var(--niebla); margin-left: 8px; }
+.rg-wrap { position: relative; }
+.rg-linea { position: absolute; top: 0; bottom: 20px; width: 0; border-left: 2px solid var(--senal); }
+.rg-linea span { position: absolute; top: -22px; left: 6px; font-size: 12.5px; color: var(--senal); white-space: nowrap; font-weight: 500; }
+.rg-eje { position: relative; height: 20px; margin-left: 100px; font-size: 12px; color: var(--niebla); }
+.rg-eje span { position: absolute; transform: translateX(-50%); }
+.rg-nota { position: absolute; font-size: 13px; color: var(--hueso); margin-left: 12px; white-space: nowrap; }
+
+/* Línea de tiempo Alonso */
+.tl { position: relative; padding-left: 28px; display: grid; gap: 20px; }
+.tl::before { content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 2px; background: var(--linea2); }
+.tl .it { position: relative; }
+.tl .it::before { content: ""; position: absolute; left: -28px; top: 5px; width: 16px; height: 16px; border-radius: 50%; background: var(--asfalto); border: 3px solid var(--azul); }
+.tl .it.clave::before { border-color: var(--senal); background: var(--senal); }
+.tl .tmes { font-family: var(--display); font-weight: 600; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--niebla); }
+.tl .tt { font-family: var(--display); font-weight: 700; font-size: 19px; line-height: 1.25; }
+.tl .tx { color: #cfcbc1; font-size: 15.5px; margin-top: 2px; }
+
+/* Calendario */
+.toolbar { display: flex; gap: 14px 22px; flex-wrap: wrap; align-items: center; margin: 22px 0 18px; }
+.seg { display: inline-flex; border: 1px solid var(--linea); border-radius: 8px; overflow: hidden; }
+.seg button { background: var(--superficie); color: var(--niebla); border: 0; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: var(--cuerpo); }
+.seg button[aria-pressed="true"] { background: var(--superficie2); color: var(--hueso); box-shadow: inset 0 -2px 0 var(--senal); }
+.lista { display: grid; gap: 8px; }
+.gp { display: grid; grid-template-columns: 44px 128px 1fr auto; gap: 14px; align-items: center; background: var(--superficie); border: 1px solid var(--linea); border-radius: 10px; padding: 12px 16px; }
+.gp[role="button"] { cursor: pointer; }
+.gp:hover { border-color: var(--niebla); }
+.gp .r { font-family: var(--display); font-weight: 700; font-size: 22px; color: var(--niebla); }
+.gp .f { font-family: var(--display); font-weight: 600; font-size: 17px; }
+.gp .n { font-weight: 500; }
+.gp .c { color: var(--niebla); font-size: 14px; }
+.gp.pasa { opacity: .5; }
+.gp.sel { border-color: var(--senal); }
+.gp.test { border-style: dashed; }
+.gp.prox { border-color: var(--senal); }
+.meses { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+.mes { background: var(--superficie); border: 1px solid var(--linea); border-radius: 12px; padding: 14px; }
+.mes h3 { font-size: 18px; margin-bottom: 8px; text-transform: capitalize; }
+.dias { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; text-align: center; font-size: 13px; }
+.dias .dn { color: var(--niebla); font-size: 11px; padding-bottom: 4px; }
+.dias button, .dias span.v { height: 34px; border-radius: 6px; border: 0; background: transparent; color: var(--niebla); font: inherit; padding: 0; line-height: 34px; }
+.dias button { cursor: pointer; color: var(--hueso); background: var(--superficie2); }
+.dias button.carrera { background: var(--senal); color: var(--asfalto); font-weight: 700; }
+.dias button.fin { background: #3a3320; color: var(--hueso); }
+.dias button.sp { box-shadow: inset 0 -3px 0 var(--azul); }
+.dias button.test { background: #232a33; border: 1px dashed var(--niebla); }
+.dias button:hover { outline: 2px solid var(--hueso); }
+.detalle { margin-top: 20px; border-color: var(--senal); }
+.detalle h3 { font-size: 28px; }
+.detalle .meta { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 12px; }
+
+/* Informes */
+.listado { display: grid; gap: 14px; }
+.rep { display: grid; grid-template-columns: 1fr; gap: 6px; background: var(--superficie); border: 1px solid var(--linea); border-radius: 12px; padding: 20px 22px; text-decoration: none; color: var(--hueso); }
+a.rep:hover { border-color: var(--senal); }
+.rep h3 { font-size: 24px; }
+.rep.prox { border-style: dashed; }
+.etq { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+
+/* Informe */
+.actos { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-top: 28px; }
+.acto { border-top: 3px solid var(--azul); padding-top: 12px; }
+.acto h3 { font-size: 20px; }
+.acto p { font-size: 15.5px; margin: 0; }
+.acto.mid { border-top-color: var(--senal); }
+.mirar { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin-top: 20px; }
+.mirar div { background: var(--superficie); border: 1px solid var(--linea); border-radius: 10px; padding: 14px 16px; font-size: 15.5px; }
+.mirar b { display: block; font-family: var(--display); font-size: 18px; margin-bottom: 4px; }
+.fuentes { font-size: 14px; color: var(--niebla); }
+.fuentes ol { padding-left: 20px; margin: 10px 0 0; }
+.fuentes li { margin-bottom: 4px; overflow-wrap: anywhere; }
+[data-view="informe-01"] section { margin-top: 56px; }
+[data-view="informe-01"] .tiles { margin-bottom: 8px; }
+
+footer { border-top: 1px solid var(--linea); margin-top: 88px; padding: 36px 0 44px; color: var(--niebla); font-size: 14px; }
+footer .fg { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px; }
+footer h4 { font-family: var(--display); font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--hueso); margin: 0 0 10px; font-weight: 600; }
+footer a { color: var(--niebla); text-decoration: none; display: block; padding: 2px 0; }
+footer a:hover { color: var(--senal); }
+footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--linea); font-size: 13px; }
+[hidden] { display: none !important; }
+
+@media (max-width: 800px) {
+  .year .dot { width: 14px; height: 14px; top: 28px; }
+  .hero, .cols2, .proxima, .banda, footer .fg { grid-template-columns: 1fr; }
+  .hero { gap: 28px; padding-top: 36px; }
+  .fila { grid-template-columns: 28px 112px 1fr 48px; }
+  .fila .gap, .fila.cab .gap { display: none; }
+  .gp { grid-template-columns: 34px 1fr auto; }
+  .gp .f { grid-column: 2 / 3; }
+  .gp .n { grid-column: 2 / 4; }
+  .brand { font-size: 18px; }
+  .banda { padding: 22px; gap: 14px; }
+  .rg { grid-template-columns: 64px 1fr; }
+  .rg-eje { margin-left: 78px; }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+@media print { .top, .estado, footer nav { display: none; } body { background: #fff; color: #000; } }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 512 512">
+    <path d="M 362 156 A 142 142 0 1 0 362 356" fill="none" stroke="#ffb81c" stroke-width="56"/>
+    <path d="M 322 256 L 426 200 L 426 312 Z" fill="#338ced"/>
+  </symbol>
+</svg>
+
+<div class="prog" id="prog" aria-hidden="true"></div>
+<header class="top">
+  <div class="wrap">
+    <a class="brandlink" href="#/" aria-label="Contravolante, inicio"><svg class="mk" width="34" height="34"><use href="#logo"/></svg><span class="brand">Contravolante</span></a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#/" data-nav="inicio">Inicio</a>
+      <a href="#/informes" data-nav="informes">Informes</a>
+      <a href="#/clasificacion" data-nav="clasificacion">Clasificación</a>
+      <a href="#/calendario" data-nav="calendario">Calendario 2027</a>
+      <a href="#/alonso" data-nav="alonso">Alonso</a>
+    </nav>
+  </div>
+</header>
+<div class="estado" role="note"><div class="wrap">
+  <span><i></i><b>Mundial 2026</b> · tras el GP de Qatar</span>
+  <span>Campeón: <b>Antonelli</b></span>
+  <span>Última carrera: <b>Abu Dabi, 4–6 dic</b></span>
+  <span id="estado-hoy" class="muted"></span>
+</div></div>
+
+<main class="wrap" id="main">
+
+<!-- ========== INICIO ========== -->
+<div data-view="inicio">
+  <div class="hero">
+    <div>
+      <p class="kicker">Informe 01 · 1 de diciembre de 2026</p>
+      <h1><a href="#/informe-01">Antonelli ya es campeón, y a Alonso le toca esperar a 2027</a></h1>
+      <p class="lead">El título está cerrado. Lo que queda en Abu Dabi es el tercer puesto y saber cuánta fe se puede tener en un motor Honda que aún no existe.</p>
+      <p style="margin:0"><a class="btn" href="#/informe-01">Leer el informe</a> &nbsp; <a class="btn ghost" href="#/clasificacion">Ver clasificación</a></p>
+      <div class="meta-line"><span>Lectura de 4 min</span><span>·</span><span>3 gráficas</span><span>·</span><span>15 fuentes</span></div>
+    </div>
+    <div class="podio" aria-label="Podio del Mundial 2026 tras Qatar">
+      <div class="p"><span class="n">1</span><b>Antonelli<small>Campeón del mundo</small></b><span class="s">427</span></div>
+      <div class="p"><span class="n">2</span><b>Verstappen<small>Subcampeón, −111</small></b><span class="s">316</span></div>
+      <div class="p"><span class="n">3</span><b>Russell<small>Hamilton a 7 y Norris a 8</small></b><span class="s">282</span></div>
+    </div>
+  </div>
+
+  <div class="card proxima">
+    <div>
+      <p class="kicker" style="margin:0 0 4px">Próxima cita</p>
+      <h3 style="margin:0">Gran Premio de Abu Dabi</h3>
+      <div class="muted" style="font-size:14px">Yas Marina · 4 a 6 de diciembre de 2026 · final de temporada</div>
+    </div>
+    <div class="count" id="count-prox"></div>
+    <a class="btn ghost" href="#/calendario">Calendario 2027</a>
+  </div>
+
+  <section class="sec">
+    <div class="sec-head"><h2>El Mundial ahora</h2><a href="#/clasificacion">Clasificación completa</a></div>
+    <div class="cols2">
+      <div class="card"><div id="mini-clas"></div></div>
+      <div class="card">
+        <p class="kicker">El tercer puesto</p>
+        <div id="home-tercero"></div>
+        <p class="muted" style="font-size:14px;margin:12px 0 0">Cada barra llega hasta lo que sumaría su piloto ganando en Abu Dabi.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="banda">
+      <div class="gran">7<small>puntos · 18.º</small></div>
+      <div>
+        <p class="kicker">Fernando Alonso · Aston Martin Honda</p>
+        <h2>Un año de reconstrucción, con la mirada en 2027</h2>
+        <p class="muted" style="margin:0 0 16px;max-width:56ch">Abandono en Australia, primeros puntos en Mónaco, chasis nuevo en Hungría y motor Honda nuevo en Zandvoort. Lo que importa de verdad es lo que viene.</p>
+        <a class="btn" href="#/alonso">Ver el panel de Alonso</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><h2>2027 de un vistazo</h2><a href="#/calendario">Calendario completo</a></div>
+    <p class="muted" style="margin:0 0 6px">24 Grandes Premios, 10 con Sprint. Toca un punto para ver la carrera.</p>
+    <div class="year" id="year" role="list" aria-label="Línea de tiempo de la temporada 2027"></div>
+    <div class="leyenda"><span><i></i>Gran Premio</span><span><i class="sp"></i>Fin de semana con Sprint</span></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><h2>Informes</h2><a href="#/informes">Archivo</a></div>
+    <div class="listado">
+      <a class="rep" href="#/informe-01"><p class="kicker" style="margin:0">Informe 01 · 1 dic 2026</p><h3>Antonelli ya es campeón, y a Alonso le toca esperar a 2027</h3><p class="muted" style="margin:0;font-size:15.5px">Qatar, la lucha por el tercer puesto, el año de Alonso mes a mes y qué mirar en Abu Dabi.</p></a>
+      <div class="rep prox"><p class="kicker" style="margin:0">Próximo · tras Abu Dabi (6 dic)</p><h3>Cierre de 2026: clasificaciones finales y balance de Aston Martin</h3></div>
+    </div>
+  </section>
+</div>
+
+<!-- ========== INFORMES ========== -->
+<div data-view="informes" hidden>
+  <div class="pad-top">
+    <p class="kicker">Archivo</p>
+    <h1>Informes</h1>
+    <p class="lead read">Un informe por carrera o por tema. Cada uno lleva sus gráficas, su resumen corto y las fuentes de cada cifra.</p>
+  </div>
+  <div class="listado">
+    <a class="rep" href="#/informe-01">
+      <p class="kicker" style="margin:0">Informe 01 · 1 dic 2026</p>
+      <h3>Antonelli ya es campeón, y a Alonso le toca esperar a 2027</h3>
+      <p class="muted" style="margin:0;font-size:15.5px">Qatar, la lucha por el tercer puesto, el año de Alonso mes a mes y qué mirar en Abu Dabi.</p>
+      <div class="etq"><span class="badge grey">Campeonato</span><span class="badge grey">Alonso</span><span class="badge grey">3 gráficas</span></div>
+    </a>
+    <div class="rep prox">
+      <p class="kicker" style="margin:0">Próximo informe · tras Abu Dabi (6 dic)</p>
+      <h3>Cierre de 2026: clasificaciones finales y balance de Aston Martin</h3>
+      <p class="muted" style="margin:0;font-size:15.5px">Con los puntos definitivos del Mundial de pilotos y de constructores.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ========== INFORME 01 ========== -->
+<div data-view="informe-01" hidden>
+  <p style="padding-top:30px;margin:0"><a href="#/informes">← Todos los informes</a></p>
+  <p class="kicker" style="margin-top:22px">Informe 01 · 1 de diciembre de 2026</p>
+  <h1>Antonelli ya es campeón, y a Alonso le toca esperar a 2027</h1>
+  <p class="muted" style="margin:0 0 20px;font-size:14.5px">Publicado el 1 de diciembre de 2026 · Datos tras el GP de Qatar · Lectura de 4 min</p>
+  <div class="toc" role="navigation" aria-label="En este informe"><span class="t">En este informe</span><button type="button" data-goto="s-qatar">Qatar</button><button type="button" data-goto="s-tercero">Tercer puesto</button><button type="button" data-goto="s-alonso">Alonso</button><button type="button" data-goto="s-mirar">Abu Dabi</button><button type="button" data-goto="s-fuentes">Fuentes</button></div>
+
+  <p class="lead read">Kimi Antonelli ganó en Qatar, dio a Mercedes su primer doblete desde Monza y llega a la última carrera con 111 puntos de ventaja sobre Verstappen. El título está cerrado. Lo que queda en Abu Dabi es el tercer puesto y, en Aston Martin, saber cuánta fe se puede tener en un motor que aún no existe.</p>
+
+  <div class="tiles">
+    <div class="tile">
+      <div class="num">427</div>
+      <div class="lab">puntos de Antonelli, 111 más que Verstappen, que ya es subcampeón</div>
+    </div>
+    <div class="tile">
+      <div class="num">22 de 23</div>
+      <div class="lab">carreras disputadas; la última es Abu Dabi</div>
+    </div>
+    <div class="tile alonso">
+      <div class="num">7</div>
+      <div class="lab">puntos de Alonso, 18º del Mundial</div>
+    </div>
+  </div>
+
+  <figure><div class="chart" data-chart="clas"></div><figcaption>Clasificación del Mundial de pilotos tras el GP de Qatar. Alonso, en amarillo, aparece aparte por estar fuera del top 10.</figcaption></figure>
+
+  <section>
+    <h2 id="s-qatar">Qatar: doblete de Mercedes y Ferrari segundo por equipos</h2>
+    <div class="read">
+      <p>Antonelli ganó por delante de Russell, con Piastri tercero. Verstappen fue cuarto y eso le asegura el subcampeonato por segundo año seguido, mientras que Hamilton, sexto, no evitó que Russell le pasara en la tabla y Norris, quinto, se quedó a un punto de él. Ferrari, con Hamilton y Leclerc sexto y séptimo, amarró el segundo puesto de constructores.</p>
+      <p>Alonso no puntuó en Qatar. Su clasificación se decidió mucho antes, en una temporada que cuento más abajo.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 id="s-tercero">El tercer puesto se decide en Abu Dabi</h2>
+    <div class="read">
+      <p>Russell tiene 282 puntos, Hamilton 275 y Norris 274, con Leclerc a 256. Con 25 puntos para el ganador como máximo, Hamilton y Norris aún pueden pasar a Russell. Leclerc no: aunque ganara, llegaría a 281.</p>
+    </div>
+    <figure><div class="chart" data-chart="tercero"></div><figcaption>Cada barra llega hasta los puntos que sumaría su piloto ganando la carrera final. La línea amarilla marca los 282 de Russell.</figcaption></figure>
+  </section>
+
+  <section>
+    <h2 id="s-alonso">Alonso: un año de reconstrucción, mes a mes</h2>
+    <div class="read">
+      <p>El AMR26 con motor Honda llegó a la nueva era como el peor coche del estreno según Motorsport.com. A partir de ahí, el año de Fernando se parece más a un taller abierto que a una temporada de carreras.</p>
+    </div>
+    <figure><div class="chart" data-chart="alonso"></div><figcaption>Hitos de la temporada de Alonso, por mes.</figcaption></figure>
+    <p class="nota read">Lo que hay que mirar: el primer dato verificable de 2027 no será el motor en el banco, sino la primera clasificación del año. Alonso cumplirá 46 años y una ventana así no se abre muchas veces.</p>
+  </section>
+
+  <section>
+    <h2 id="s-mirar">Qué mirar en la última carrera</h2>
+    <div class="mirar">
+      <div><b>El podio del Mundial</b>Russell, Hamilton y Norris llegan separados por ocho puntos. Cualquier error en carrera cambia el orden.</div>
+      <div><b>Leclerc</b>No puede alcanzar el tercer puesto, pero ganando llegaría a 281 y superaría a Hamilton y a Norris si ellos puntúan poco.</div>
+      <div><b>Aston Martin</b>Es la última carrera con el motor de Zandvoort, la única evolución de Honda en 2026. Sirve para medir el AMR26B antes de mirar a 2027.</div>
+    </div>
+  </section>
+
+  <section id="s-fuentes" class="fuentes">
+    <h2>Fuentes</h2>
+    <p>Los puntos son los de tras el GP de Qatar y se actualizarán en el próximo informe, tras Abu Dabi. Cuando las fuentes difieren en una cifra, uso la que repiten más medios (por ejemplo, 256 puntos de Leclerc).</p>
+    <ol>
+      <li><a href="https://www.racefans.net/2026/11/29/2026-qatar-grand-prix-race-result-and-championship-points/">RaceFans: resultado de Qatar y puntos del campeonato</a></li>
+      <li><a href="https://www.planetf1.com/news/f1-championship-standings-2026-qatar-grand-prix">PlanetF1: clasificación tras Qatar</a></li>
+      <li><a href="https://www.crash.net/f1/results/1111539/1/new-f1-championship-standings-after-qatar-grand-prix">Crash.net: nueva clasificación tras Qatar</a></li>
+      <li><a href="https://sports.yahoo.com/f1/articles/f1-standings-results-2026-qatar-181540785.html">Yahoo Sports: resultados y clasificación tras Qatar</a></li>
+      <li><a href="https://global.honda/en/F1/race/2026/Australia/report/race/">Honda: crónica del GP de Australia</a></li>
+      <li><a href="https://global.honda/en/F1/race/2026/Monaco/report/race/">Honda: crónica del GP de Mónaco</a></li>
+      <li><a href="https://www.espn.com/racing/driver/_/id/348/fernando-alonso">ESPN: perfil de Alonso (retirada en China)</a></li>
+      <li><a href="https://es.motorsport.com/driver/fernando-alonso/21755/?p=2">Motorsport.com: perfil de Alonso</a></li>
+      <li><a href="https://www.f1-fansite.com/f1-news/honda-says-strained-aston-relationship-better-and-better/">F1 Fansite: el AMR26B y el primer Q2</a></li>
+      <li><a href="https://www.motor.es/formula-1/alonso-confirma-resurgir-aston-martin-empieza-nuevo-campeonato-2026115488.html">Motor.es: Alonso en Hungría</a></li>
+      <li><a href="https://www.motor.es/formula-1/aston-martin-sonreir-fernando-alonso-honda-dudar-2026115983.html">Motor.es: Aston Martin y Honda tras Zandvoort</a></li>
+      <li><a href="https://www.motor.es/formula-1/honda-prueba-motor-proyecto-completamente-nuevo-2026117467.html">Motor.es: Honda ya prueba el motor de 2027</a></li>
+      <li><a href="https://www.motor.es/formula-1/watanabe-motor-honda-2027-cambios-cierta-envergadura-2026117561.html">Motor.es: calendario de mejoras de Honda para 2027</a></li>
+      <li><a href="https://www.f1oversteer.com/news/honda-have-now-set-a-horsepower-target-for-aston-martins-2027-engine-thats-totally-fanciful/">F1 Oversteer: objetivo de potencia de Honda (cita a Marca)</a></li>
+      <li><a href="https://www.motor16.com/las-ultimas-noticias/honda-f1-2027-evoluciones-motor-alonso/">Motor16: dos evoluciones del motor Honda para 2027</a></li>
+    </ol>
+  </section>
+
+</div>
+
+<!-- ========== CLASIFICACIÓN ========== -->
+<div data-view="clasificacion" hidden>
+  <div class="pad-top">
+    <p class="kicker">Mundial de pilotos 2026 · tras el GP de Qatar</p>
+    <h1>Clasificación</h1>
+    <p class="lead read">Quedan 25 puntos para el ganador en Abu Dabi. El título ya está decidido; el tercer puesto no.</p>
+  </div>
+  <div class="card">
+    <div id="tabla-clas"></div>
+    <p class="muted" style="font-size:14px;margin:14px 0 0">Pasa el cursor por un piloto para ver hasta dónde llegaría ganando en Abu Dabi. Cuando las fuentes difieren en una cifra uso la que repiten más medios (Leclerc, 256).</p>
+  </div>
+  <section class="sec">
+    <h2>El tercer puesto, de un vistazo</h2>
+    <figure><div class="chart" data-chart="tercero"></div><figcaption>Cada barra llega hasta los puntos que sumaría su piloto ganando la carrera final. La línea amarilla marca los 282 de Russell.</figcaption></figure>
+  </section>
+</div>
+
+<!-- ========== CALENDARIO ========== -->
+<div data-view="calendario" hidden>
+  <div class="pad-top">
+    <p class="kicker">Temporada 2027</p>
+    <h1>Calendario</h1>
+    <p class="lead read">24 Grandes Premios en 22 países y 10 fines de semana con Sprint. Empieza en Bahrein el 12 de marzo y termina en Abu Dabi el 12 de diciembre. Vuelven Portugal y Turquía; se caen Países Bajos y Barcelona, y Madrid ya es el Gran Premio de España.</p>
+  </div>
+  <div class="tiles">
+    <div class="tile"><div class="num">24</div><div class="lab">Grandes Premios</div></div>
+    <div class="tile"><div class="num">10</div><div class="lab">con Sprint</div></div>
+    <div class="tile"><div class="num" id="t-dias">–</div><div class="lab" id="t-dias-l">días para el primer test</div></div>
+    <div class="tile alonso"><div class="num">10–12 sep</div><div class="lab">Madrid, el Gran Premio de España</div></div>
+  </div>
+  <div class="toolbar">
+    <div class="seg" role="group" aria-label="Vista"><button type="button" data-vista="lista" aria-pressed="true">Lista</button><button type="button" data-vista="meses" aria-pressed="false">Meses</button></div>
+    <div class="chips" role="group" aria-label="Filtro"><button class="chip" type="button" data-filtro="todos" aria-pressed="true">Todos</button><button class="chip" type="button" data-filtro="sprint" aria-pressed="false">Solo Sprint</button></div>
+  </div>
+  <div id="cal-lista" class="lista"></div>
+  <div id="cal-meses" class="meses" hidden></div>
+  <div id="cal-detalle" class="card detalle" hidden></div>
+  <section class="sec fuentes">
+    <p>Las fechas son las del calendario oficial anunciado el 16 de septiembre de 2026. Bahrein y Arabia Saudí figuran con asterisco por la situación en Oriente Medio y Turquía está sujeta a la homologación de la FIA. Los test de pretemporada son del 24 al 27 de febrero en Bahrein.</p>
+    <ol>
+      <li><a href="https://www.formula1.com/en/racing/2027">Formula 1: calendario 2027</a></li>
+      <li><a href="https://www.espn.com/story/_/id/49955561">ESPN: calendario 2027 con Sprints y circuitos</a></li>
+      <li><a href="https://www.crash.net/f1/news/1104728/1/f1-reveals-24-round-2027-calendar-10-sprint-races-including-monaco">Crash.net: novedades del calendario 2027</a></li>
+      <li><a href="https://www.mclaren.com/racing/formula-1/2026/2027-calendar-announced/">McLaren: calendario 2027</a></li>
+    </ol>
+  </section>
+</div>
+
+<!-- ========== ALONSO ========== -->
+<div data-view="alonso" hidden>
+  <div class="pad-top">
+    <p class="kicker">Aston Martin · Honda</p>
+    <h1>Fernando Alonso</h1>
+    <p class="lead read">Año de reconstrucción en 2026 y apuesta total por 2027. Este es el seguimiento de lo que importa: puntos, coche, motor y fechas.</p>
+  </div>
+  <div class="tiles">
+    <div class="tile alonso"><div class="num">7</div><div class="lab">puntos en 2026</div></div>
+    <div class="tile"><div class="num">18.º</div><div class="lab">en el Mundial de pilotos</div></div>
+    <div class="tile"><div class="num">10.º</div><div class="lab">mejor resultado: Mónaco, saliendo 21.º</div></div>
+    <div class="tile"><div class="num">+50 CV</div><div class="lab">objetivo del motor Honda de 2027, según Marca</div></div>
+  </div>
+  <section class="sec">
+    <div class="sec-head"><h2>2026, mes a mes</h2></div>
+    <div class="chart" data-chart="alonso"></div>
+  </section>
+  <section class="sec">
+    <div class="sec-head"><h2>Camino a 2027</h2></div>
+    <p class="muted read">Las fechas del calendario que importan para el proyecto Aston Martin–Honda. Las evoluciones del motor son los planes que ha comunicado Honda, no resultados.</p>
+    <div class="lista" id="alonso-fechas"></div>
+    <p class="nota read">Lo que hay que mirar: el primer dato verificable de 2027 no será el motor en el banco, sino la primera clasificación del año.</p>
+  </section>
+  <p style="margin-top:32px"><a href="#/informe-01">Más detalle y fuentes en el informe 01</a></p>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div>
+        <a class="brandlink" href="#/" style="margin-bottom:12px"><svg class="mk" width="30" height="30"><use href="#logo"/></svg><span class="brand" style="font-size:18px">Contravolante</span></a>
+        <p style="margin:0;max-width:40ch">Informes de Fórmula 1 con Alonso al volante y toda la parrilla alrededor. Datos, gráficas y lo que no sale en la tele.</p>
+      </div>
+      <nav aria-label="Secciones del pie"><h4>Secciones</h4><a href="#/informes">Informes</a><a href="#/clasificacion">Clasificación</a><a href="#/calendario">Calendario 2027</a><a href="#/alonso">Alonso</a></nav>
+      <div><h4>Método</h4><p style="margin:0">Cada cifra lleva su fuente. Cuando los medios difieren, se usa la cifra que repiten más. Los puntos se actualizan tras cada carrera.</p></div>
+    </div>
+    <div class="fin">Contravolante es una publicación independiente y no está afiliada a la Fórmula 1, la FIA ni a ningún equipo.</div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+  var MESC = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+  function d(s) { var p = s.split("-"); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])); }
+  function rango(a, b) {
+    var x = d(a), y = d(b);
+    if (x.getUTCMonth() === y.getUTCMonth()) return x.getUTCDate() + "–" + y.getUTCDate() + " " + MESC[x.getUTCMonth()];
+    return x.getUTCDate() + " " + MESC[x.getUTCMonth()] + "–" + y.getUTCDate() + " " + MESC[y.getUTCMonth()];
+  }
+  var EV = [
+    {r:1, gp:"Bahrein", c:"Sakhir", s:"2027-03-12", e:"2027-03-14", sp:1, n:"Fecha con asterisco por la situación en Oriente Medio."},
+    {r:2, gp:"Arabia Saudí", c:"Yeda", s:"2027-03-19", e:"2027-03-21", n:"Fecha con asterisco por la situación en Oriente Medio."},
+    {r:3, gp:"Australia", c:"Melbourne", s:"2027-04-02", e:"2027-04-04", sp:1},
+    {r:4, gp:"Japón", c:"Suzuka", s:"2027-04-09", e:"2027-04-11", sp:1},
+    {r:5, gp:"China", c:"Shanghái", s:"2027-04-16", e:"2027-04-18"},
+    {r:6, gp:"Miami", c:"Miami", s:"2027-04-30", e:"2027-05-02"},
+    {r:7, gp:"Canadá", c:"Montreal", s:"2027-05-21", e:"2027-05-23", sp:1},
+    {r:8, gp:"Mónaco", c:"Mónaco", s:"2027-06-04", e:"2027-06-06", sp:1, n:"Primer Sprint de la historia en Mónaco. Honda sitúa su gran evolución del motor hacia esta prueba."},
+    {r:9, gp:"Portugal", c:"Portimão", s:"2027-06-18", e:"2027-06-20", n:"Vuelve al calendario tras cinco años."},
+    {r:10, gp:"Gran Bretaña", c:"Silverstone", s:"2027-07-02", e:"2027-07-04", sp:1},
+    {r:11, gp:"Austria", c:"Spielberg", s:"2027-07-09", e:"2027-07-11"},
+    {r:12, gp:"Bélgica", c:"Spa-Francorchamps", s:"2027-07-23", e:"2027-07-25"},
+    {r:13, gp:"Hungría", c:"Budapest", s:"2027-07-30", e:"2027-08-01"},
+    {r:14, gp:"Italia", c:"Monza", s:"2027-09-03", e:"2027-09-05", sp:1},
+    {r:15, gp:"España", c:"Madrid", s:"2027-09-10", e:"2027-09-12", n:"Gran Premio de España en Madrid. Barcelona sale del calendario."},
+    {r:16, gp:"Azerbaiyán", c:"Bakú", s:"2027-09-24", e:"2027-09-26"},
+    {r:17, gp:"Turquía", c:"Estambul", s:"2027-10-01", e:"2027-10-03", n:"Vuelve tras cinco años; sujeta a la homologación de la FIA."},
+    {r:18, gp:"Singapur", c:"Marina Bay", s:"2027-10-08", e:"2027-10-10"},
+    {r:19, gp:"Estados Unidos", c:"Austin", s:"2027-10-22", e:"2027-10-24"},
+    {r:20, gp:"México", c:"Ciudad de México", s:"2027-10-29", e:"2027-10-31"},
+    {r:21, gp:"Brasil", c:"São Paulo", s:"2027-11-05", e:"2027-11-07", sp:1},
+    {r:22, gp:"Las Vegas", c:"Las Vegas", s:"2027-11-18", e:"2027-11-20", n:"Único Gran Premio en sábado del año."},
+    {r:23, gp:"Catar", c:"Lusail", s:"2027-12-03", e:"2027-12-05", sp:1},
+    {r:24, gp:"Abu Dabi", c:"Yas Marina", s:"2027-12-10", e:"2027-12-12", sp:1, n:"Cierre de temporada, con Sprint."}
+  ];
+  var TEST = {r:0, gp:"Test de pretemporada", c:"Sakhir (Bahrein)", s:"2027-02-24", e:"2027-02-27", test:1};
+  var HOY = new Date(); HOY = new Date(Date.UTC(HOY.getFullYear(), HOY.getMonth(), HOY.getDate()));
+  function dias(a, b) { return Math.round((a - b) / 86400000); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+
+  /* Fecha en la barra de estado */
+  (function () { var el = document.getElementById("estado-hoy"); if (el) el.textContent = "Hoy: " + HOY.getUTCDate() + " " + MESES[HOY.getUTCMonth()] + " " + HOY.getUTCFullYear(); })();
+
+  /* Cuenta atrás */
+  function pintaCuenta() {
+    var host = document.getElementById("count-prox"); if (!host) return;
+    var ms = d("2026-12-06").getTime() + 14 * 3600000 - Date.now();
+    if (ms < 0) { host.innerHTML = '<div><b>En pista</b><span>o ya disputado</span></div>'; return; }
+    var dd = Math.floor(ms / 86400000), hh = Math.floor(ms % 86400000 / 3600000), mm = Math.floor(ms % 3600000 / 60000);
+    host.innerHTML = '<div><b>' + dd + '</b><span>días</span></div><div><b>' + hh + '</b><span>horas</span></div><div><b>' + mm + '</b><span>min</span></div>';
+  }
+  pintaCuenta(); setInterval(pintaCuenta, 60000);
+
+  /* Datos del Mundial */
+  var CLAS = [["Antonelli",427],["Verstappen",316],["Russell",282],["Hamilton",275],["Norris",274],["Leclerc",256],["Piastri",182],["Hadjar",126],["Lawson",91],["Gasly",52]];
+  var ALO = ["Alonso", 7, 18];
+
+  function pintaMini() {
+    var h = "";
+    for (var i = 0; i < 6; i++) h += '<div class="fila mini"><span class="pos">' + (i + 1) + '</span><span class="nom">' + CLAS[i][0] + '</span><span class="pts">' + CLAS[i][1] + '</span></div>';
+    h += '<div class="fila mini alonso" style="border-bottom:0"><span class="pos">18</span><span class="nom">Alonso</span><span class="pts">7</span></div>';
+    var el = document.getElementById("mini-clas"); if (el) el.innerHTML = h;
+  }
+  function pintaTabla() {
+    var max = 427, h = '<div class="fila cab"><span>Pos</span><span>Piloto</span><span>Puntos</span><span style="text-align:right">Pts</span><span class="gap" style="text-align:right">Dif.</span></div>';
+    function fila(pos, n, p, cls) {
+      var gap = p === 427 ? "–" : "−" + (427 - p);
+      return '<div class="fila ' + cls + '" data-p="' + p + '" data-n="' + n + '"><span class="pos">' + pos + '</span><span class="nom">' + n + '</span><span class="barra"><i style="width:' + (p / max * 100) + '%"></i></span><span class="pts">' + p + '</span><span class="gap">' + gap + '</span></div>';
+    }
+    CLAS.forEach(function (c, i) { h += fila(i + 1, c[0], c[1], i === 0 ? "hl" : ""); });
+    h += '<div class="fila sep"><span></span><span>…</span></div>' + fila(18, ALO[0], ALO[1], "alonso");
+    var t = document.getElementById("tabla-clas"); if (!t) return; t.innerHTML = h;
+    t.querySelectorAll(".fila[data-p]").forEach(function (f) { f.title = f.dataset.n + ": " + f.dataset.p + " puntos hoy; ganando en Abu Dabi llegaría a " + (+f.dataset.p + 25); });
+  }
+
+  /* Gráficas nativas */
+  function pie(src) { return '<div class="cf"><b>Contravolante</b><span>' + src + '</span></div>'; }
+  function gClas() {
+    var max = 427, h = '<div class="ct">Antonelli ya es campeón y Alonso cierra 18.º</div><div class="cs">Mundial de pilotos 2026 tras el GP de Qatar, 22 de 23 carreras</div>';
+    CLAS.forEach(function (c, i) { h += '<div class="fila" style="grid-template-columns:34px 110px 1fr 54px;padding:6px 0"><span class="pos">' + (i + 1) + '</span><span class="nom">' + c[0] + '</span><span class="barra"><i style="width:' + (c[1] / max * 100) + '%"></i></span><span class="pts">' + c[1] + '</span></div>'; });
+    h += '<div class="fila sep"><span></span><span>…</span></div><div class="fila alonso" style="grid-template-columns:34px 110px 1fr 54px;padding:6px 0"><span class="pos">18</span><span class="nom">Alonso</span><span class="barra"><i style="width:' + (7 / max * 100) + '%"></i></span><span class="pts">7</span></div>';
+    return h + pie("Datos: RaceFans, PlanetF1, Yahoo Sports");
+  }
+  function gTercero(compacto) {
+    var D = [["Russell",282],["Hamilton",275],["Norris",274],["Leclerc",256]], lo = 250, hi = 310;
+    function pc(v) { return ((v - lo) / (hi - lo) * 100).toFixed(2); }
+    var h = compacto ? "" : '<div class="ct">Tercer puesto: quién puede alcanzar a quién en Abu Dabi</div><div class="cs">Punto = puntos hoy. Barra = hasta +25, lo que da ganar la carrera</div>';
+    h += '<div class="rg-wrap" style="padding-top:22px">';
+    D.forEach(function (x) {
+      h += '<div class="rg"><span class="nm">' + x[0] + '</span><div class="tr"><span class="bar" style="left:' + pc(x[1]) + '%;width:' + (25 / (hi - lo) * 100).toFixed(2) + '%"></span><span class="dot" style="left:' + pc(x[1]) + '%"></span><span class="v1" style="left:' + pc(x[1]) + '%">' + x[1] + '</span><span class="v2" style="left:' + pc(x[1] + 25) + '%">' + (x[1] + 25) + '</span>' + (x[0] === "Leclerc" && !compacto ? '<span class="rg-nota" style="left:' + pc(288) + '%;top:6px">ni ganando alcanza a Russell (282)</span>' : "") + '</div></div>';
+    });
+    var off = compacto ? 78 : 100;
+    h += '<div class="rg-linea" style="left:calc(' + off + 'px + (100% - ' + off + 'px) * ' + ((282 - lo) / (hi - lo)).toFixed(4) + ');"><span>Russell hoy: 282</span></div>';
+    h += '<div class="rg-eje" style="margin-left:' + off + 'px">';
+    [260, 270, 280, 290, 300].forEach(function (v) { h += '<span style="left:' + pc(v) + '%">' + v + '</span>'; });
+    h += '</div></div>';
+    return h + (compacto ? "" : pie("Datos: RaceFans, PlanetF1"));
+  }
+  var ALO_TL = [
+    {m:"Marzo", t:"Australia: abandono en la vuelta 21", x:"Salió 17.º y tuvo vibraciones en la batería."},
+    {m:"Marzo", t:"China: retirada en la vuelta 33", x:"Llegó a contar que había perdido sensibilidad en manos y pies."},
+    {m:"Junio", t:"Mónaco: primeros puntos, 10.º saliendo 21.º", x:"También los primeros de Aston Martin con Honda.", k:1},
+    {m:"Julio", t:"Hungría: llega el AMR26B", x:"Más de un segundo por vuelta de mejora y primera Q2 del año. Acabó 14.º.", k:1},
+    {m:"Agosto", t:"Países Bajos: debuta el motor Honda nuevo", x:"Vuelven los puntos, ahora con ritmo real. El motor sigue siendo la incógnita."},
+    {m:"Septiembre", t:"Aston Martin confirma a Alonso y a Stroll para 2027", x:""},
+    {m:"Noviembre", t:"Honda prueba en el banco el motor de 2027", x:"Primera evolución prevista en la carrera inaugural y otra grande hacia la octava prueba, en junio.", k:1}
+  ];
+  function gAlonso() {
+    var h = '<div class="tl">';
+    ALO_TL.forEach(function (x) { h += '<div class="it' + (x.k ? " clave" : "") + '"><div class="tmes">' + x.m + '</div><div class="tt">' + x.t + '</div>' + (x.x ? '<div class="tx">' + x.x + '</div>' : "") + '</div>'; });
+    return h + '</div>';
+  }
+  function pintaCharts() {
+    document.querySelectorAll("[data-chart]").forEach(function (el) {
+      var k = el.dataset.chart;
+      el.innerHTML = k === "clas" ? gClas() : k === "tercero" ? gTercero(false) : k === "alonso" ? gAlonso() : "";
+    });
+    var ht = document.getElementById("home-tercero"); if (ht) ht.innerHTML = gTercero(true);
+  }
+  pintaMini(); pintaTabla(); pintaCharts();
+
+  /* Línea del año */
+  function pintaAnio() {
+    var host = document.getElementById("year"); if (!host) return;
+    var a = d("2027-02-24"), z = d("2027-12-12"), tot = z - a, h = '<div class="axis"></div>';
+    function pc(x) { return ((x - a) / tot * 100); }
+    for (var m = 2; m <= 11; m++) h += '<span class="m" style="left:' + pc(d("2027-" + (m < 9 ? "0" : "") + (m + 1) + "-01")) + '%">' + MESC[m] + '</span>';
+    EV.forEach(function (e) {
+      var t = e.gp + " · " + rango(e.s, e.e) + (e.sp ? " · Sprint" : "");
+      h += '<button type="button" class="dot' + (e.sp ? " sp" : "") + '" style="left:' + pc(d(e.e)) + '%" data-r="' + e.r + '" aria-label="Ronda ' + e.r + ', ' + esc(t) + '" title="' + esc(t) + '"></button>';
+    });
+    host.innerHTML = h;
+    host.querySelectorAll(".dot").forEach(function (b) { b.addEventListener("click", function () { go("#/calendario"); setTimeout(function () { selecciona(+b.dataset.r, true); }, 30); }); });
+  }
+  pintaAnio();
+
+  /* Calendario */
+  var vista = "lista", filtro = "todos", sel = null;
+  var proxR = (EV.filter(function (e) { return d(e.e) >= HOY; })[0] || {}).r;
+  function pintaLista() {
+    var h = "", all = filtro === "todos" ? [TEST].concat(EV) : EV.filter(function (e) { return e.sp; });
+    all.forEach(function (e) {
+      var pasa = d(e.e) < HOY;
+      h += '<div class="gp' + (e.test ? " test" : "") + (pasa ? " pasa" : "") + (sel === e.r && !e.test ? " sel" : "") + (proxR === e.r ? " prox" : "") + '" data-r="' + e.r + '"' + (e.test ? "" : ' tabindex="0" role="button"') + '>' +
+        '<span class="r">' + (e.test ? "T" : e.r) + '</span><span class="f">' + rango(e.s, e.e) + '<br><span class="c" style="font-family:var(--cuerpo);font-weight:400">' + (pasa ? "disputada" : (dias(d(e.s), HOY) > 0 ? "en " + dias(d(e.s), HOY) + " días" : "en curso")) + '</span></span>' +
+        '<span><span class="n">' + (e.test ? e.gp : "GP de " + e.gp) + '</span><br><span class="c">' + e.c + '</span></span>' +
+        '<span>' + (proxR === e.r ? '<span class="badge amber">Próxima</span> ' : "") + (e.sp ? '<span class="badge">Sprint</span>' : "") + (e.test ? '<span class="badge grey">Test</span>' : "") + '</span></div>';
+    });
+    var el = document.getElementById("cal-lista"); el.innerHTML = h;
+    el.querySelectorAll(".gp[role=button]").forEach(function (g) {
+      function abre() { selecciona(+g.dataset.r); }
+      g.addEventListener("click", abre);
+      g.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); abre(); } });
+    });
+  }
+  function pintaMeses() {
+    var h = "";
+    for (var m = 1; m <= 11; m++) {
+      var first = new Date(Date.UTC(2027, m, 1)), nd = new Date(Date.UTC(2027, m + 1, 0)).getUTCDate(), off = (first.getUTCDay() + 6) % 7;
+      var hay = EV.some(function (e) { return (filtro === "todos" || e.sp) && (d(e.s).getUTCMonth() === m || d(e.e).getUTCMonth() === m); }) || (m === 1 && filtro === "todos");
+      if (!hay) continue;
+      h += '<div class="mes"><h3>' + MESES[m] + ' 2027</h3><div class="dias">';
+      ["L","M","X","J","V","S","D"].forEach(function (x) { h += '<span class="dn">' + x + '</span>'; });
+      for (var i = 0; i < off; i++) h += '<span class="v"></span>';
+      for (var day = 1; day <= nd; day++) {
+        var t = Date.UTC(2027, m, day), cls = "", ev = null, r = "";
+        if (filtro === "todos" && t >= d(TEST.s) && t <= d(TEST.e)) { cls = "test"; r = "0"; }
+        EV.forEach(function (e) { if ((filtro === "todos" || e.sp) && t >= d(e.s) && t <= d(e.e)) { ev = e; cls = (t === d(e.e).getTime() ? "carrera" : "fin") + (e.sp ? " sp" : ""); r = e.r; } });
+        if (cls) h += '<button type="button" class="' + cls + '" data-r="' + r + '" title="' + (ev ? "GP de " + ev.gp : TEST.gp) + '">' + day + '</button>';
+        else h += '<span class="v">' + day + '</span>';
+      }
+      h += '</div></div>';
+    }
+    var el = document.getElementById("cal-meses"); el.innerHTML = h;
+    el.querySelectorAll("button[data-r]").forEach(function (b) { b.addEventListener("click", function () { var r = +b.dataset.r; if (r) selecciona(r); }); });
+  }
+  function selecciona(r, scroll) {
+    sel = r;
+    var e = EV.filter(function (x) { return x.r === r; })[0]; if (!e) return;
+    var dd = dias(d(e.e), HOY);
+    var h = '<p class="kicker" style="margin-bottom:4px">Ronda ' + e.r + ' de 24</p><h3>Gran Premio de ' + e.gp + '</h3><div class="meta">' +
+      '<span class="badge amber">' + rango(e.s, e.e) + ' 2027</span>' + (e.sp ? '<span class="badge">Fin de semana con Sprint</span>' : "") + '<span class="badge grey">' + e.c + '</span></div>' +
+      (e.n ? '<p style="margin:0 0 8px">' + e.n + '</p>' : "") +
+      '<p class="muted" style="margin:0">' + (dd > 0 ? "Faltan " + dd + " días para la carrera." : "Ya disputada o en curso.") + '</p>';
+    var box = document.getElementById("cal-detalle"); box.innerHTML = h; box.hidden = false;
+    if (vista === "lista") pintaLista();
+    if (scroll !== false) box.scrollIntoView({behavior: "smooth", block: "nearest"});
+  }
+  function pinta() {
+    document.getElementById("cal-lista").hidden = vista !== "lista";
+    document.getElementById("cal-meses").hidden = vista !== "meses";
+    if (vista === "lista") pintaLista(); else pintaMeses();
+  }
+  document.querySelectorAll("[data-vista]").forEach(function (b) { b.addEventListener("click", function () { vista = b.dataset.vista; document.querySelectorAll("[data-vista]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); pinta(); }); });
+  document.querySelectorAll("[data-filtro]").forEach(function (b) { b.addEventListener("click", function () { filtro = b.dataset.filtro; document.querySelectorAll("[data-filtro]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); pinta(); }); });
+  pinta();
+  (function () {
+    var n = dias(d("2027-02-24"), HOY);
+    document.getElementById("t-dias").textContent = n > 0 ? n : "0";
+    document.getElementById("t-dias-l").textContent = n > 0 ? "días para el primer test (24 feb)" : "pretemporada en marcha";
+  })();
+
+  /* Alonso: fechas */
+  (function () {
+    var rows = [
+      {f:"24–27 feb", n:"Test de pretemporada en Bahrein", c:"Primer contacto con el coche de 2027", t:"Test"},
+      {f:"12–14 mar", n:"GP de Bahrein (ronda 1)", c:"Honda planea una primera evolución del motor en la carrera inaugural", t:"Sprint"},
+      {f:"4–6 jun", n:"GP de Mónaco (ronda 8)", c:"Honda sitúa su gran evolución hacia la octava prueba, y hay Sprint", t:"Sprint"},
+      {f:"10–12 sep", n:"GP de España en Madrid (ronda 15)", c:"El Gran Premio de casa", t:""}
+    ];
+    var el = document.getElementById("alonso-fechas"); if (!el) return;
+    el.innerHTML = rows.map(function (x) {
+      return '<div class="gp" style="grid-template-columns:120px 1fr auto"><span class="f">' + x.f + '</span><span><span class="n">' + x.n + '</span><br><span class="c">' + x.c + '</span></span><span>' + (x.t ? '<span class="badge' + (x.t === "Test" ? " grey" : "") + '">' + x.t + '</span>' : "") + '</span></div>';
+    }).join("");
+  })();
+
+
+  /* Índice del informe y barra de progreso */
+  document.querySelectorAll("[data-goto]").forEach(function (b) { b.addEventListener("click", function () { var e = document.getElementById(b.dataset.goto); if (e) e.scrollIntoView({behavior: "smooth", block: "start"}); }); });
+  var prog = document.getElementById("prog");
+  function progreso() {
+    var inf = !document.querySelector('[data-view="informe-01"]').hidden;
+    if (!inf) { prog.style.width = "0"; return; }
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    prog.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + "%";
+  }
+  window.addEventListener("scroll", progreso, {passive: true});
+  window.addEventListener("hashchange", progreso);
+
+  /* Rutas */
+  var VISTAS = ["inicio", "informes", "informe-01", "clasificacion", "calendario", "alonso"];
+  var TIT = {inicio:"Informes de Fórmula 1", informes:"Informes", "informe-01":"Informe 01", clasificacion:"Clasificación", calendario:"Calendario 2027", alonso:"Fernando Alonso"};
+  function go(h) { if (location.hash !== h) location.hash = h; else ruta(); }
+  function ruta() {
+    var v = (location.hash || "#/").replace(/^#\/?/, "") || "inicio";
+    if (VISTAS.indexOf(v) < 0) v = "inicio";
+    document.querySelectorAll("[data-view]").forEach(function (s) { s.hidden = s.dataset.view !== v; });
+    var nav = v === "informe-01" ? "informes" : v;
+    document.querySelectorAll("[data-nav]").forEach(function (a) { if (a.dataset.nav === nav) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    window.scrollTo(0, 0);
+    document.title = "Contravolante · " + TIT[v];
+  }
+  window.addEventListener("hashchange", ruta);
+  ruta();
+})();
+</script>
+</body>
+</html>
