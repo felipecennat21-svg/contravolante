@@ -227,8 +227,8 @@ a.rep:hover { border-color: var(--senal); }
 .fuentes { font-size: 14px; color: var(--niebla); }
 .fuentes ol { padding-left: 20px; margin: 10px 0 0; }
 .fuentes li { margin-bottom: 4px; overflow-wrap: anywhere; }
-[data-view="informe-01"] section { margin-top: 56px; }
-[data-view="informe-01"] .tiles { margin-bottom: 8px; }
+[data-art] section { margin-top: 56px; }
+[data-art] .tiles { margin-bottom: 8px; }
 
 footer { border-top: 1px solid var(--linea); margin-top: 88px; padding: 36px 0 44px; color: var(--niebla); font-size: 14px; }
 footer .fg { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px; }
@@ -237,6 +237,26 @@ footer a { color: var(--niebla); text-decoration: none; display: block; padding:
 footer a:hover { color: var(--senal); }
 footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--linea); font-size: 13px; }
 [hidden] { display: none !important; }
+
+
+/* Técnico y vintage */
+.pila{display:grid;gap:12px;margin:6px 0 4px}
+.pf{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center}
+.pa{font-family:var(--display);font-weight:700;font-size:18px;color:var(--niebla)}
+.pb{display:flex;gap:2px;height:40px}
+.pb i{display:flex;align-items:center;padding:0 8px;font-style:normal;font-weight:600;font-size:14px;color:#0e1115;border-radius:4px;white-space:nowrap;overflow:hidden}
+.ice{background:#338ced}.ele{background:var(--senal)}
+.ley{display:flex;flex-wrap:wrap;gap:18px;margin-top:14px;font-size:13px;color:var(--niebla)}
+.ley i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.kgs{display:grid;gap:14px}
+.kf{display:grid;grid-template-columns:52px 1fr 48px;column-gap:12px;row-gap:4px;align-items:center}
+.kb i{display:block;height:26px;background:#5a6572;border-radius:0 4px 4px 0}
+.kf.hl .kb i{background:var(--senal)}
+.kf.hl .pa{color:var(--hueso)}
+.pt{font-family:var(--display);font-weight:700;font-size:18px;text-align:right}
+.kn{grid-column:2/4;font-size:12.5px;color:var(--niebla)}
+.secc2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:800px){.secc2{grid-template-columns:1fr}}
 
 @media (max-width: 800px) {
   .year .dot { width: 14px; height: 14px; top: 28px; }
@@ -272,6 +292,8 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
     <nav class="nav" aria-label="Secciones">
       <a href="#/" data-nav="inicio">Inicio</a>
       <a href="#/informes" data-nav="informes">Informes</a>
+      <a href="#/tecnico" data-nav="tecnico">Técnico</a>
+      <a href="#/vintage" data-nav="vintage">Vintage</a>
       <a href="#/clasificacion" data-nav="clasificacion">Clasificación</a>
       <a href="#/calendario" data-nav="calendario">Calendario 2027</a>
       <a href="#/alonso" data-nav="alonso">Alonso</a>
@@ -352,6 +374,14 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
       <div class="rep prox"><p class="kicker" style="margin:0">Próximo · tras Abu Dabi (6 dic)</p><h3>Cierre de 2026: clasificaciones finales y balance de Aston Martin</h3></div>
     </div>
   </section>
+
+  <section class="sec">
+    <div class="sec-head"><h2>Técnico y vintage</h2><a href="#/vintage">Invierno vintage</a></div>
+    <div class="secc2">
+      <a class="rep" href="#/tecnico-01"><p class="kicker" style="margin:0">Técnico 01</p><h3>El reglamento de 2026 en cinco piezas</h3><p class="muted" style="margin:0;font-size:15.5px">Mitad batería, adiós al MGU-H y alas que se mueven.</p></a>
+      <a class="rep" href="#/vintage-01"><p class="kicker" style="margin:0">Vintage 01</p><h3>Anderstorp, el circuito donde ganaron los coches imposibles</h3><p class="muted" style="margin:0;font-size:15.5px">Seis ruedas en 1976, un ventilador en 1978.</p></a>
+    </div>
+  </section>
 </div>
 
 <!-- ========== INFORMES ========== -->
@@ -371,13 +401,13 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
     <div class="rep prox">
       <p class="kicker" style="margin:0">Próximo informe · tras Abu Dabi (6 dic)</p>
       <h3>Cierre de 2026: clasificaciones finales y balance de Aston Martin</h3>
-      <p class="muted" style="margin:0;font-size:15.5px">Con los puntos definitivos del Mundial de pilotos y de constructores.</p>
+      <p class="muted" style="margin:0;font-size:15.5px">Con los puntos definitivos del Mundial de pilotos y de constructores. El mismo día sale el informe técnico de Abu Dabi.</p>
     </div>
   </div>
 </div>
 
 <!-- ========== INFORME 01 ========== -->
-<div data-view="informe-01" hidden>
+<div data-view="informe-01" data-art hidden>
   <p style="padding-top:30px;margin:0"><a href="#/informes">← Todos los informes</a></p>
   <p class="kicker" style="margin-top:22px">Informe 01 · 1 de diciembre de 2026</p>
   <h1>Antonelli ya es campeón, y a Alonso le toca esperar a 2027</h1>
@@ -392,7 +422,7 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
       <div class="lab">puntos de Antonelli, 111 más que Verstappen, que ya es subcampeón</div>
     </div>
     <div class="tile">
-      <div class="num">22 de 23</div>
+      <div class="num">21 de 22</div>
       <div class="lab">carreras disputadas; la última es Abu Dabi</div>
     </div>
     <div class="tile alonso">
@@ -459,6 +489,243 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
     </ol>
   </section>
 
+</div>
+
+
+<!-- ========== TÉCNICO (archivo) ========== -->
+<div data-view="tecnico" hidden>
+  <div class="pad-top">
+    <p class="kicker">Técnico</p>
+    <h1>El lado de taller</h1>
+    <p class="lead read">Piezas, motores, aerodinámica y reglamento, explicados sin humo. Aquí separo siempre lo que está confirmado de lo que es mi lectura, porque en técnica es donde más fácil se vende un rumor como si fuera un plano.</p>
+  </div>
+  <div class="listado">
+    <a class="rep" href="#/tecnico-01">
+      <p class="kicker" style="margin:0">Técnico 01 · 1 dic 2026</p>
+      <h3>El reglamento de 2026 en cinco piezas</h3>
+      <p class="muted" style="margin:0;font-size:15.5px">Mitad batería, adiós al MGU-H, coches más pequeños y alas que se mueven. Qué cambió, por qué y qué tiene que ver con Honda.</p>
+      <div class="etq"><span class="badge grey">Reglamento</span><span class="badge grey">Motor</span><span class="badge grey">2 gráficas</span></div>
+    </a>
+    <div class="rep prox">
+      <p class="kicker" style="margin:0">Próximo técnico · tras Abu Dabi</p>
+      <h3>Lo que se probó en Yas Marina y el balance técnico de Aston Martin-Honda</h3>
+      <p class="muted" style="margin:0;font-size:15.5px">Sale junto al informe general de cierre de temporada.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ========== TÉCNICO 01 ========== -->
+<div data-view="tecnico-01" data-art hidden>
+  <p style="padding-top:30px;margin:0"><a href="#/tecnico">← Todo lo técnico</a></p>
+  <p class="kicker" style="margin-top:22px">Técnico 01 · 1 de diciembre de 2026</p>
+  <h1>El reglamento de 2026 en cinco piezas</h1>
+  <p class="muted" style="margin:0 0 20px;font-size:14.5px">Publicado el 1 de diciembre de 2026 · Lectura de 5 min</p>
+  <div class="toc" role="navigation" aria-label="En este artículo"><span class="t">En este artículo</span><button type="button" data-goto="t-motor">50/50</button><button type="button" data-goto="t-mguh">MGU-H</button><button type="button" data-goto="t-peso">Tamaño y peso</button><button type="button" data-goto="t-aero">Aero activa</button><button type="button" data-goto="t-lectura">Mi lectura</button><button type="button" data-goto="t-fuentes">Fuentes</button></div>
+
+  <p class="lead read">Adrian Newey lo resumió antes de empezar: probablemente es la primera vez en la historia de la F1 que cambian a la vez el reglamento del motor y el del chasis. Si este año te ha parecido que la mitad de la parrilla iba perdida y que todo el mundo hablaba de energía, casi todo se explica con cinco piezas.</p>
+
+  <div class="tiles">
+    <div class="tile alonso"><div class="num">350 kW</div><div class="lab">de potencia eléctrica máxima del MGU-K, casi el triple que los 120 kW de 2025</div></div>
+    <div class="tile"><div class="num">768 kg</div><div class="lab">de peso mínimo, 32 menos que en 2025</div></div>
+    <div class="tile"><div class="num">5</div><div class="lab">fabricantes de motor en la parrilla</div></div>
+  </div>
+
+  <section>
+    <h2 id="t-motor">1. Mitad gasolina, mitad batería</h2>
+    <div class="read">
+      <p>El motor sigue siendo un V6 turbo de 1,6 litros, pero el reparto de la potencia ha dado la vuelta. El motor eléctrico de las ruedas traseras, el MGU-K, pasa de entregar 120 kW a 350 kW, y el motor térmico baja de unos 550 kW a unos 400. El objetivo es un reparto cercano al 50/50 entre gasolina sostenible y electricidad.</p>
+      <p>El problema es llenar esa batería: según el circuito se pueden recuperar entre 8 y 9 MJ por vuelta, sobre todo en las frenadas. Con tanta potencia eléctrica y tan poca energía para gastarla, saber cuándo usarla y cuándo guardarla pesa este año casi tanto como el coche.</p>
+    </div>
+    <figure><div class="chart">
+      <div class="ct">La parte eléctrica casi se triplica</div>
+      <div class="cs">Potencia máxima por componente, en kW. Las cifras del motor térmico son aproximadas.</div>
+      <div class="pila">
+        <div class="pf"><span class="pa">2025</span><div class="pb"><i class="ice" style="width:73.3%">Térmico ~550</i><i class="ele" style="width:16%">120</i></div></div>
+        <div class="pf"><span class="pa">2026</span><div class="pb"><i class="ice" style="width:53.3%">Térmico ~400</i><i class="ele" style="width:46.7%">Eléctrico 350</i></div></div>
+      </div>
+      <div class="ley"><span><i class="ice"></i>Motor térmico</span><span><i class="ele"></i>MGU-K (eléctrico)</span></div>
+      <div class="cf"><b>Contravolante</b><span>Datos: F1, ESPN, Silverstone</span></div>
+    </div><figcaption>La suma es solo orientativa: la potencia eléctrica máxima no está disponible toda la vuelta, depende de cuánta energía quede en la batería.</figcaption></figure>
+  </section>
+
+  <section>
+    <h2 id="t-mguh">2. Adiós al MGU-H, y el turbo vuelve a tener retraso</h2>
+    <div class="read">
+      <p>Desde 2014 había un segundo motor-generador, el MGU-H, que recuperaba energía de los gases de escape a través del turbo. Era caro, complejo y no servía para nada en un coche de calle, así que se ha eliminado. Eso ha hecho los motores más atractivos para nuevos fabricantes, y en 2026 hay cinco.</p>
+      <p>La otra cara: el MGU-H también servía para mantener el turbo girando y que respondiera al instante. Sin él vuelve el famoso turbo lag, y la propia Honda lo señalaba antes de empezar la temporada como uno de los grandes retos técnicos del nuevo motor.</p>
+    </div>
+    <p class="nota read">Dato que poca gente comenta: el coche entero pesa menos, pero el peso mínimo del motor ha subido 34 kg, con una parte eléctrica mucho más potente que mover.</p>
+  </section>
+
+  <section>
+    <h2 id="t-peso">3. Coches más pequeños y más ligeros</h2>
+    <div class="read">
+      <p>La batalla máxima baja 200 mm, hasta 3,4 metros, y el ancho baja 100 mm, hasta 1,9 metros. Las llantas siguen siendo de 18 pulgadas, pero con neumáticos más estrechos, que generan menos resistencia. Con todo eso, y sin el MGU-H, el peso mínimo pasa de 800 a 768 kg.</p>
+      <p>Es la primera vez en años que el peso baja, pero que no te engañe: sigue lejos de los coches de la era V8.</p>
+    </div>
+    <figure><div class="chart">
+      <div class="ct">El peso por fin baja, pero poco</div>
+      <div class="cs">Peso mínimo del coche con piloto, en kg</div>
+      <div class="kgs">
+        <div class="kf"><span class="pa">2013</span><span class="kb"><i style="width:80.25%"></i></span><span class="pt">642</span><span class="kn">Último año de los V8</span></div>
+        <div class="kf"><span class="pa">2025</span><span class="kb"><i style="width:100%"></i></span><span class="pt">800</span><span class="kn">Máximo histórico</span></div>
+        <div class="kf hl"><span class="pa">2026</span><span class="kb"><i style="width:96%"></i></span><span class="pt">768</span><span class="kn">−32 kg</span></div>
+      </div>
+      <div class="cf"><b>Contravolante</b><span>Datos: F1, TSN</span></div>
+    </div><figcaption>Las barras empiezan en cero para no exagerar la diferencia.</figcaption></figure>
+  </section>
+
+  <section>
+    <h2 id="t-aero">4. Alas que se mueven</h2>
+    <div class="read">
+      <p>Se acabó el DRS, el alerón trasero que se abría para adelantar y que se usaba desde 2011. En 2026 la aerodinámica activa es permanente: el alerón delantero y el trasero cambian de ángulo según la zona del circuito. En curva van cargados para dar agarre; en recta se aplanan para reducir resistencia y ganar velocidad punta.</p>
+      <p>Cuando la FIA presentó el reglamento en 2024 los llamaba modo Z (curva) y modo X (recta); en 2026 se habla del modo recta. Lo importante es la idea: un coche con menos potencia térmica necesita gastar menos energía en vencer al aire.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 id="t-lectura">5. Mi lectura para 2027</h2>
+    <div class="read">
+      <p>Esto ya no es dato, es opinión. El primer año de un reglamento lo ganan quienes entienden antes las reglas, pero el segundo suele premiar a quien mejor gestiona la energía y a quien más rápido corrige sus errores de diseño. Para Aston Martin y Honda, que empezaron 2026 muy atrás, el motor nuevo de 2027 importa tanto como el chasis: si Honda resuelve la respuesta del turbo y la recuperación de energía, Alonso puede tener por fin un coche que no pierda tiempo en las rectas.</p>
+    </div>
+    <div class="mirar">
+      <div><b>Gestión de energía</b>El que mejor recupere y reparta los 350 kW gana décimas en cada recta.</div>
+      <div><b>Respuesta del turbo</b>Sin MGU-H, salir rápido de curvas lentas es un problema de ingeniería, no solo de piloto.</div>
+      <div><b>Aerodinámica activa</b>Segundo año de alas móviles: los equipos ya saben qué funciona y lo van a copiar.</div>
+    </div>
+  </section>
+
+  <section id="t-fuentes" class="fuentes">
+    <h2>Fuentes</h2>
+    <p>Las cifras del motor térmico (unos 550 kW en 2025 y unos 400 en 2026) son aproximadas y varían según la fuente; las del MGU-K y el peso son reglamentarias.</p>
+    <ol>
+      <li><a href="https://www.formula1.com/en/latest/article/the-beginners-guide-to-the-2026-regulations.6j0tS0hrHG2T01tpmK6XYz">F1: guía para principiantes del reglamento 2026</a></li>
+      <li><a href="https://www.formula1.com/en/latest/article/from-smaller-cars-to-a-bigger-budget-cap-12-rule-changes-you-need-to-know-about-in.56uUTFhB0z5j3iZfhC0rGP">F1: 12 cambios de reglamento que hay que conocer en 2026</a></li>
+      <li><a href="https://www.formula1.com/en/latest/article/2026-regulations-explained-all-you-need-to-know-about-f1-their-new-power-units.14jfv7a36905uDJDdNyfQd">F1: los nuevos motores explicados</a></li>
+      <li><a href="https://www.formula1.com/en/latest/article/explained-2026-power-unit-regulations-fia.68izKQ2tn1voQPWvgLVMXN">F1: el reglamento de motores de 2026 (anuncio de la FIA)</a></li>
+      <li><a href="https://africa.espn.com/racing/f1/story/_/id/48090668/2026-f1-rules-whats-new-cars-how-changes-affect-racing">ESPN: qué hay de nuevo en los coches de 2026</a></li>
+      <li><a href="https://www.tsn.ca/motorsports/formula-1/article/2026-f1-rules-whats-new-on-the-cars-how-will-changes-affect-the-racing-n1-48090668/">TSN: peso mínimo del motor y evolución del peso</a></li>
+      <li><a href="https://global.honda/en/F1/features/2026_Commentary/regulations/">Honda: resumen del reglamento 2026</a></li>
+      <li><a href="https://www.silverstone.co.uk/index.php/news/five-biggest-changes-coming-f1-2026-regulations">Silverstone: los cinco grandes cambios de 2026</a></li>
+      <li><a href="https://www.autocar.co.uk/node/358409">Autocar: el reglamento 2026 para principiantes</a></li>
+      <li><a href="https://www.skysports.com/f1/news/12040/13441475/f1-2026-what-are-the-new-regulations-engine-changes-and-how-will-the-racing-be-with-no-drs">Sky Sports: reglamento 2026 y el fin del DRS</a></li>
+    </ol>
+  </section>
+</div>
+
+<!-- ========== VINTAGE (archivo) ========== -->
+<div data-view="vintage" hidden>
+  <div class="pad-top">
+    <p class="kicker">Invierno vintage</p>
+    <h1>Cuando la F1 se volvía loca</h1>
+    <p class="lead read">Sin carreras hasta marzo, toca mirar atrás: coches de seis ruedas, ventiladores, faldones y otras ideas que funcionaron demasiado bien. Cada pieza explica la historia para cualquiera y la ingeniería para los que quieren más.</p>
+  </div>
+  <div class="listado">
+    <a class="rep" href="#/vintage-01">
+      <p class="kicker" style="margin:0">Vintage 01 · 1 dic 2026</p>
+      <h3>Anderstorp, el circuito donde ganaron los coches imposibles</h3>
+      <p class="muted" style="margin:0;font-size:15.5px">El Tyrrell de seis ruedas en 1976 y el Brabham aspiradora en 1978: dos victorias que no se han vuelto a repetir.</p>
+      <div class="etq"><span class="badge grey">Historia</span><span class="badge grey">Aerodinámica</span><span class="badge grey">1 esquema</span></div>
+    </a>
+    <div class="rep prox">
+      <p class="kicker" style="margin:0">Próximo vintage · cada semana del invierno</p>
+      <h3>Otra idea que la F1 tuvo que frenar</h3>
+      <p class="muted" style="margin:0;font-size:15.5px">¿Tienes un coche raro que quieras ver aquí? Escríbenos en X.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ========== VINTAGE 01 ========== -->
+<div data-view="vintage-01" data-art hidden>
+  <p style="padding-top:30px;margin:0"><a href="#/vintage">← Todo el invierno vintage</a></p>
+  <p class="kicker" style="margin-top:22px">Vintage 01 · 1 de diciembre de 2026</p>
+  <h1>Anderstorp, el circuito donde ganaron los coches imposibles</h1>
+  <p class="muted" style="margin:0 0 20px;font-size:14.5px">Publicado el 1 de diciembre de 2026 · Lectura de 4 min</p>
+  <div class="toc" role="navigation" aria-label="En este artículo"><span class="t">En este artículo</span><button type="button" data-goto="v-p34">Seis ruedas</button><button type="button" data-goto="v-bt46b">El ventilador</button><button type="button" data-goto="v-como">Cómo funcionaba</button><button type="button" data-goto="v-casualidad">Casualidades</button><button type="button" data-goto="v-fuentes">Fuentes</button></div>
+
+  <p class="lead read">En un circuito montado sobre un aeródromo del sur de Suecia pasaron dos cosas que no se han vuelto a ver: en 1976 ganó un coche de seis ruedas, y en 1978 ganó un coche con un ventilador gigante que lo pegaba al suelo. El segundo corrió una sola carrera. La ganó.</p>
+
+  <div class="tiles">
+    <div class="tile"><div class="num">6</div><div class="lab">ruedas del Tyrrell P34, el único coche de seis ruedas que ha ganado un GP</div></div>
+    <div class="tile alonso"><div class="num">1 de 1</div><div class="lab">carreras ganadas por el Brabham BT46B, que no volvió a correr</div></div>
+    <div class="tile"><div class="num">+30 s</div><div class="lab">de ventaja de Lauda sobre el segundo en Suecia 1978</div></div>
+  </div>
+
+  <section>
+    <h2 id="v-p34">1976: el coche de seis ruedas</h2>
+    <div class="read">
+      <p>El Tyrrell P34, diseñado por Derek Gardner, llevaba delante cuatro ruedas pequeñas, de 10 pulgadas, en lugar de dos normales. La idea: que esas ruedas diminutas se escondieran detrás del alerón delantero para recortar resistencia al aire, sin perder agarre gracias a tener cuatro puntos de apoyo en vez de dos.</p>
+      <p>Debutó en el GP de España de 1976, en el Jarama, y el 13 de junio de ese año, en Anderstorp, firmó su gran día: Jody Scheckter ganó desde la pole y Patrick Depailler fue segundo, con Niki Lauda tercero en su Ferrari. Mario Andretti lideraba con el Lotus hasta que se le rompió el motor en la vuelta 46.</p>
+      <p>Fue la única victoria del P34 en sus dos años de vida. Scheckter se fue a final de temporada sin ninguna nostalgia por el coche, y con el tiempo la F1 acabó prohibiendo los coches de seis ruedas.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 id="v-bt46b">1978: el coche aspiradora</h2>
+    <div class="read">
+      <p>Dos años después, el Lotus 79 de Andretti dominaba gracias al efecto suelo: un fondo con forma de ala invertida que pegaba el coche al asfalto. Gordon Murray, en Brabham, buscó otra forma de llegar al mismo sitio y montó atrás un ventilador enorme. Oficialmente servía para refrigerar el motor. En la práctica, extraía el aire de debajo del coche.</p>
+      <p>Lo estrenó en el GP de Suecia del 17 de junio de 1978. Andretti salió primero, Lauda le pasó aprovechando un error suyo y, con el Lotus retirado por un problema de motor, el austríaco ganó con más de 30 segundos de margen.</p>
+      <p>Y aquí viene lo bueno: no lo prohibieron. La victoria se mantuvo y la FIA permitía usarlo el resto del año, pero Bernie Ecclestone, jefe de Brabham y a la vez de la asociación de equipos, lo retiró para calmar al resto de escuderías. Una carrera, una victoria, al museo.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 id="v-como">Cómo funcionaba, en un esquema</h2>
+    <figure><div class="chart">
+      <div class="ct">Un ventilador que convertía el coche en una ventosa</div>
+      <div class="cs">Esquema lateral simplificado del Brabham BT46B. No está a escala.</div>
+      <svg viewBox="0 70 680 244" role="img" aria-label="Esquema: el ventilador trasero extrae el aire de debajo del coche, los faldones sellan los laterales y la baja presión empuja el coche contra el suelo" style="width:100%;height:auto;display:block">
+        <defs><marker id="fl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#338ced"/></marker><marker id="fa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#ffb81c"/></marker></defs>
+        <line x1="20" y1="250" x2="660" y2="250" stroke="#2a313b" stroke-width="2"/>
+        <rect x="28" y="212" width="62" height="8" rx="2" fill="#14181d" stroke="#9aa3ad" stroke-width="2"/>
+        <path d="M70 212 L120 202 L215 194 L240 170 L300 164 L330 176 L520 176 L540 160 L558 160 L558 222 L80 222 Z" fill="#14181d" stroke="#9aa3ad" stroke-width="2.5" stroke-linejoin="round"/>
+        <circle cx="284" cy="157" r="10" fill="#0e1115" stroke="#9aa3ad" stroke-width="2"/>
+        <line x1="528" y1="136" x2="528" y2="160" stroke="#9aa3ad" stroke-width="2.5"/>
+        <rect x="500" y="128" width="54" height="8" rx="2" fill="#14181d" stroke="#9aa3ad" stroke-width="2"/>
+        <rect x="190" y="222" width="242" height="22" fill="none" stroke="#ece8df" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <g stroke="#338ced" stroke-width="2.5" fill="none" marker-end="url(#fl)"><path d="M200 234 H300"/><path d="M318 234 H420"/><path d="M512 234 H530 Q552 234 560 216"/></g>
+        <circle cx="150" cy="214" r="36" fill="#0e1115" stroke="#5a6572" stroke-width="3"/><circle cx="150" cy="214" r="12" fill="none" stroke="#2a313b" stroke-width="2"/>
+        <circle cx="470" cy="214" r="36" fill="#0e1115" stroke="#5a6572" stroke-width="3"/><circle cx="470" cy="214" r="12" fill="none" stroke="#2a313b" stroke-width="2"/>
+        <circle cx="592" cy="196" r="34" fill="#0e1115" stroke="#ffb81c" stroke-width="3"/>
+        <g stroke="#ffb81c" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="M600.0 196.0 Q620.0 196.0 614.9 213.9"/><path d="M596.0 202.9 Q606.0 220.2 588.0 224.7"/><path d="M588.0 202.9 Q578.0 220.2 565.1 206.9"/><path d="M584.0 196.0 Q564.0 196.0 569.1 178.1"/><path d="M588.0 189.1 Q578.0 171.8 596.0 167.3"/><path d="M596.0 189.1 Q606.0 171.8 618.9 185.1"/></g>
+        <circle cx="592" cy="196" r="5" fill="#ffb81c"/>
+        <path d="M630 196 H672" stroke="#338ced" stroke-width="2.5" marker-end="url(#fl)"/>
+        <g stroke="#ffb81c" stroke-width="2.5" marker-end="url(#fa)"><path d="M380 104 V166"/><path d="M450 104 V166"/></g>
+        <text x="415" y="92" fill="#ece8df" font-size="15" text-anchor="middle" font-family="Fira Sans, sans-serif">La presión del aire de arriba aplasta el coche contra el suelo</text>
+        <text x="676" y="272" fill="#ffb81c" font-size="14" text-anchor="end" font-family="Fira Sans, sans-serif">Ventilador <tspan fill="#9aa3ad" font-size="12.5">(oficialmente, para refrigerar)</tspan></text>
+        
+        <text x="190" y="272" fill="#ece8df" font-size="12.5" font-family="Fira Sans, sans-serif">Faldón: sella el lateral</text>
+        <text x="340" y="300" fill="#338ced" font-size="14" text-anchor="middle" font-family="Fira Sans, sans-serif">El aire de debajo se extrae hacia atrás y ahí abajo queda baja presión</text>
+      </svg>
+      <div class="cf"><b>Contravolante</b><span>Basado en Motorsport.com y Motor Sport Magazine</span></div>
+    </div></figure>
+    <p class="nota read">El ventilador generaba agarre aunque el coche fuera despacio. Un alerón solo empuja hacia abajo cuando hay velocidad. Por eso los rivales lo vieron como una trampa que lo cambiaba todo.</p>
+  </section>
+
+  <section>
+    <h2 id="v-casualidad">Las casualidades de Anderstorp</h2>
+    <div class="mirar">
+      <div><b>Andretti, dos veces</b>En 1976 y en 1978 lideró con un Lotus y acabó retirado por el motor.</div>
+      <div><b>Lauda, dos podios</b>Tercero en 1976 con Ferrari y ganador en 1978 con el ventilador.</div>
+      <div><b>El último GP de Suecia</b>La carrera del ventilador de 1978 fue la última de la F1 en Suecia hasta hoy.</div>
+    </div>
+  </section>
+
+  <section id="v-fuentes" class="fuentes">
+    <h2>Fuentes</h2>
+    <ol>
+      <li><a href="https://www.formula1.com/en/latest/article/six-fascinating-facts-tyrrell-p34.5Eqy5lE9SsSLmF9an1Ak5g">F1: seis datos sobre el Tyrrell de seis ruedas</a></li>
+      <li><a href="https://www.autosport.com/f1/feature/9015/the-incredible-story-of-f1-only-sixwheeled-winner">Autosport: la historia del único ganador de seis ruedas</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Tyrrell_P34">Wikipedia: Tyrrell P34</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/1976_Swedish_Grand_Prix">Wikipedia: GP de Suecia 1976</a></li>
+      <li><a href="https://www.motorsportmagazine.com/archive/article/july-1976/23/swedish-grand-prix-4/">Motor Sport Magazine: crónica del GP de Suecia 1976</a></li>
+      <li><a href="https://www.motorsport.com/f1/news/banned-tech-brabham-bt46b-fan/4808234/">Motorsport.com: la historia completa del Brabham ventilador</a></li>
+      <li><a href="https://www.motorsportmagazine.com/archive/article/july-1978/25/swedish-grand-prix-6">Motor Sport Magazine: crónica del GP de Suecia 1978</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Brabham_BT46">Wikipedia: Brabham BT46</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/1978_Swedish_Grand_Prix">Wikipedia: GP de Suecia 1978</a></li>
+      <li><a href="https://www.motorsportmagazine.com/articles/single-seaters/f1/the-practical-joke-that-won-a-gp-and-the-other-six-wheeled-cars-that-f1-banned/">Motor Sport Magazine: los coches de seis ruedas que la F1 prohibió</a></li>
+    </ol>
+  </section>
 </div>
 
 <!-- ========== CLASIFICACIÓN ========== -->
@@ -544,7 +811,7 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
         <a class="brandlink" href="#/" style="margin-bottom:12px"><svg class="mk" width="30" height="30"><use href="#logo"/></svg><span class="brand" style="font-size:18px">Contravolante</span></a>
         <p style="margin:0;max-width:40ch">Informes de Fórmula 1 con Alonso al volante y toda la parrilla alrededor. Datos, gráficas y lo que no sale en la tele.</p>
       </div>
-      <nav aria-label="Secciones del pie"><h4>Secciones</h4><a href="#/informes">Informes</a><a href="#/clasificacion">Clasificación</a><a href="#/calendario">Calendario 2027</a><a href="#/alonso">Alonso</a></nav>
+      <nav aria-label="Secciones del pie"><h4>Secciones</h4><a href="#/informes">Informes</a><a href="#/tecnico">Técnico</a><a href="#/vintage">Vintage</a><a href="#/clasificacion">Clasificación</a><a href="#/calendario">Calendario 2027</a><a href="#/alonso">Alonso</a></nav>
       <div><h4>Método</h4><p style="margin:0">Cada cifra lleva su fuente. Cuando los medios difieren, se usa la cifra que repiten más. Los puntos se actualizan tras cada carrera.</p></div>
     </div>
     <div class="fin">Contravolante es una publicación independiente y no está afiliada a la Fórmula 1, la FIA ni a ningún equipo.</div>
@@ -631,7 +898,7 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
   /* Gráficas nativas */
   function pie(src) { return '<div class="cf"><b>Contravolante</b><span>' + src + '</span></div>'; }
   function gClas() {
-    var max = 427, h = '<div class="ct">Antonelli ya es campeón y Alonso cierra 18.º</div><div class="cs">Mundial de pilotos 2026 tras el GP de Qatar, 22 de 23 carreras</div>';
+    var max = 427, h = '<div class="ct">Antonelli ya es campeón y Alonso cierra 18.º</div><div class="cs">Mundial de pilotos 2026 tras el GP de Qatar, 21 de 22 carreras</div>';
     CLAS.forEach(function (c, i) { h += '<div class="fila" style="grid-template-columns:34px 110px 1fr 54px;padding:6px 0"><span class="pos">' + (i + 1) + '</span><span class="nom">' + c[0] + '</span><span class="barra"><i style="width:' + (c[1] / max * 100) + '%"></i></span><span class="pts">' + c[1] + '</span></div>'; });
     h += '<div class="fila sep"><span></span><span>…</span></div><div class="fila alonso" style="grid-template-columns:34px 110px 1fr 54px;padding:6px 0"><span class="pos">18</span><span class="nom">Alonso</span><span class="barra"><i style="width:' + (7 / max * 100) + '%"></i></span><span class="pts">7</span></div>';
     return h + pie("Datos: RaceFans, PlanetF1, Yahoo Sports");
@@ -774,7 +1041,7 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
   document.querySelectorAll("[data-goto]").forEach(function (b) { b.addEventListener("click", function () { var e = document.getElementById(b.dataset.goto); if (e) e.scrollIntoView({behavior: "smooth", block: "start"}); }); });
   var prog = document.getElementById("prog");
   function progreso() {
-    var inf = !document.querySelector('[data-view="informe-01"]').hidden;
+    var inf = !!document.querySelector("[data-art]:not([hidden])");
     if (!inf) { prog.style.width = "0"; return; }
     var h = document.documentElement.scrollHeight - window.innerHeight;
     prog.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + "%";
@@ -783,14 +1050,14 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
   window.addEventListener("hashchange", progreso);
 
   /* Rutas */
-  var VISTAS = ["inicio", "informes", "informe-01", "clasificacion", "calendario", "alonso"];
-  var TIT = {inicio:"Informes de Fórmula 1", informes:"Informes", "informe-01":"Informe 01", clasificacion:"Clasificación", calendario:"Calendario 2027", alonso:"Fernando Alonso"};
+  var VISTAS = ["inicio", "informes", "informe-01", "tecnico", "tecnico-01", "vintage", "vintage-01", "clasificacion", "calendario", "alonso"];
+  var TIT = {inicio:"Informes de Fórmula 1", informes:"Informes", "informe-01":"Informe 01", tecnico:"Técnico", "tecnico-01":"Técnico 01 · Reglamento 2026", vintage:"Invierno vintage", "vintage-01":"Vintage 01 · Anderstorp", clasificacion:"Clasificación", calendario:"Calendario 2027", alonso:"Fernando Alonso"};
   function go(h) { if (location.hash !== h) location.hash = h; else ruta(); }
   function ruta() {
     var v = (location.hash || "#/").replace(/^#\/?/, "") || "inicio";
     if (VISTAS.indexOf(v) < 0) v = "inicio";
     document.querySelectorAll("[data-view]").forEach(function (s) { s.hidden = s.dataset.view !== v; });
-    var nav = v === "informe-01" ? "informes" : v;
+    var nav = v.split("-")[0]; if (nav === "informe") nav = "informes";
     document.querySelectorAll("[data-nav]").forEach(function (a) { if (a.dataset.nav === nav) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     window.scrollTo(0, 0);
     document.title = "Contravolante · " + TIT[v];
