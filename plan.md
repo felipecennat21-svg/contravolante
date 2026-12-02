@@ -41,7 +41,7 @@ Si algo no se puede verificar, no se publica o se atribuye ("según Marca").
 
 ## 5. El bot de carrera (diseño)
 
-Restricción dura: X prohíbe la automatización que no pase por su API ("scripting the X website" puede acabar en suspensión permanente). Por tanto el bot publica solo por la API oficial (pago por uso: unos 0,015 $ por post y 0,20 $ si lleva enlace), con la etiqueta "Automated" activada y el responsable indicado en la bio. Respuestas automáticas solo a quien nos ha respondido antes, una por interacción. Nada de likes ni follows automáticos.
+Decisión de Feleps (2 dic 2026): se sigue publicando desde su Chrome con Claude in Chrome, sabiendo que las normas de X prohíben la automatización fuera de la API ("scripting the X website") y que puede acabar en suspensión. Es su cuenta y su decisión; no se vuelve a plantear salvo que X avise o cambie algo. Para reducir riesgo: ritmo humano (máximo 3 posts propios al día fuera de carrera y unos 6 en día de carrera), nada de likes ni follows automáticos, respuestas solo a quien nos escribe primero. La API oficial (unos 0,015 $ por post, etiqueta "Automated") queda como plan B si X da cualquier aviso.
 
 Arquitectura:
 - Datos: Jolpica (sucesora de Ergast, gratis) para resultados y clasificaciones; OpenF1 (histórico gratis, tiempo real de pago por uso) para posiciones, paradas, banderas y mensajes de dirección de carrera.
