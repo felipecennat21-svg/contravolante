@@ -1,0 +1,84 @@
+# Contravolante · plan a un año (dic 2026 → dic 2027)
+
+Documento interno. Toda ejecución (manual o programada) lo lee antes de trabajar y anota lo que hace en `registro.md`. Lo mantiene Claude; Feleps es el dueño y decide sobre dinero, cuentas y permisos.
+
+## 1. Qué queremos ser
+
+La referencia en español para seguir a Alonso y la F1 con datos: gráficas propias, explicaciones claras y cero errores. No competimos en exclusivas ni en velocidad de noticia: competimos en el mejor dato explicado en español, rápido.
+
+Metas a 12 meses (se revisan cada trimestre; son ambiciosas a propósito):
+- Calidad: ninguna cifra publicada sin fuente; cualquier error corregido en menos de 24 h y anotado en la web.
+- Web: 24 informes de carrera de 2027 publicados como tarde el lunes siguiente; una mejora visible cada semana.
+- X: de 4 seguidores (2 dic 2026) a 100 en el test de febrero, 300 tras Mónaco (junio) y 1.000 en Abu Dabi 2027.
+- Medición: visitas de la web medidas desde diciembre (necesita Vercel Web Analytics, decisión de Feleps).
+
+## 2. Lección del 2 de diciembre (no repetir)
+
+La web decía "21 de 22 carreras" (eran 23), "mejor resultado: 10.º en Mónaco" (fue 8.º en Sepang) y un abandono "en la vuelta 21" (fueron las vueltas 14 y 35). Causa raíz: los prompts de las tareas programadas llevaban un dato base falso ("Baréin y Arabia Saudí canceladas"; en realidad Baréin se corrió en Sepang, ronda 16) y nadie auditaba lo ya publicado cuando llegaban resultados nuevos.
+
+Reglas que salen de ahí:
+1. Calendario, resultados y clasificaciones: siempre de formula1.com (o documentos FIA), nunca de memoria ni de un prompt.
+2. Cuando cambia un dato, buscar todas sus apariciones en la web (`grep`) y cambiarlas todas.
+3. Auditoría completa de la web una vez por semana, no solo de lo nuevo.
+
+Datos base verificados (formula1.com, 2 dic 2026): 2026 = 23 rondas; Arabia Saudí cancelada; Baréin corrido en Sepang el 4 oct; Abu Dabi = ronda 23 (4–6 dic). 2027 = 24 rondas y 10 Sprints (Baréin, Australia, Japón, Canadá, Mónaco, Gran Bretaña, Italia, Brasil, Catar y Abu Dabi); test 24–27 feb en Baréin.
+
+## 3. Control de calidad (cinco pasadas, obligatorio)
+
+1. Cifras contra la fuente oficial (y una segunda fuente independiente para todo lo que no sea oficial).
+2. Nombres, fechas y horas. Horas siempre en hora peninsular; ojo a los cambios de hora: 28 mar 2027 (pasa a UTC+2) y 31 oct 2027 (vuelve a UTC+1, el mismo domingo del GP de México).
+3. Coherencia interna: el mismo dato dicho igual en todas las secciones de la web y en X.
+4. Redacción: español de España, sin relleno, lo que es opinión marcado como opinión.
+5. En producción: abrir la web desplegada (o el post publicado) y comprobarlo con los ojos. Gráficas con eje desde cero, fuente en la imagen y sin solapes.
+
+Si algo no se puede verificar, no se publica o se atribuye ("según Marca").
+
+## 4. Competencia: en qué nos ganan y cómo les ganamos
+
+- Medios grandes (Marca Motor, AS, Motorpasión, Motor.es, Motorsport.com, SoyMotor, DAZN): nos ganan en velocidad de noticia, acceso al paddock, vídeo y volumen. No vamos a esa guerra.
+- Cuentas de datos internacionales (TracingInsights y similares): sacan telemetría y gráficas unos 30 minutos después de cada sesión, interactivas y con años de histórico. Su debilidad para nuestro público: en inglés, genéricas, sin foco en Alonso ni explicación.
+- Nuestro hueco: dato verificado + explicación en español + foco Alonso/Aston Martin/Honda + diseño propio. Objetivo operativo: gráfica de Alonso publicada en menos de 45 minutos tras cada clasificación y carrera de 2027.
+
+## 5. El bot de carrera (diseño)
+
+Restricción dura: X prohíbe la automatización que no pase por su API ("scripting the X website" puede acabar en suspensión permanente). Por tanto el bot publica solo por la API oficial (pago por uso: unos 0,015 $ por post y 0,20 $ si lleva enlace), con la etiqueta "Automated" activada y el responsable indicado en la bio. Respuestas automáticas solo a quien nos ha respondido antes, una por interacción. Nada de likes ni follows automáticos.
+
+Arquitectura:
+- Datos: Jolpica (sucesora de Ergast, gratis) para resultados y clasificaciones; OpenF1 (histórico gratis, tiempo real de pago por uso) para posiciones, paradas, banderas y mensajes de dirección de carrera.
+- Motor: GitHub Actions (gratis en repo público, trabajos de hasta 6 h) arranca el bot al empezar cada clasificación, Sprint y carrera. Detecta eventos: salida (quién lidera y qué ha hecho Alonso), cambios de posición de Alonso, coche de seguridad, bandera roja, abandonos, paradas de los que se juegan algo y resultado final.
+- Redacción: plantillas propias para lo rápido; Claude redacta las piezas con contexto (salida, mitad, final) y las gráficas.
+- Publicación: cola en el repo (`cola/`), una Action la publica en X por la API con las claves guardadas como secretos de GitHub (las pone Feleps, nunca Claude).
+- Web: página "En directo" que lee un JSON que el bot actualiza cada 2–3 minutos.
+- Seguridad: máximo de posts por sesión, nada sin dato oficial, y un modo "sombra" (redacta pero no publica) para probarlo.
+
+Calendario del bot: diseño y código en diciembre–enero; pruebas en sombra con datos de 2026; ensayo real en el test de Baréin (24–27 feb); en vivo desde el GP de Baréin (12–14 mar 2027). Coste estimado de X: menos de 15 $ al mes en temporada.
+
+## 6. Hoja de ruta
+
+Diciembre 2026: cerrar 2026 sin errores (clasificación final, informes 02 y 03, "Alonso contra todos"); migrar la publicación a la API; mover los datos de la web a archivos JSON con un comprobador automático; página de correcciones; tarjeta propia por informe al compartir en X.
+Enero 2027: plantilla de informe de carrera; calendario 2027 con horarios en hora peninsular en cuanto F1 los publique; panel de Alonso vivo (duelo con Stroll, puntos acumulados frente a 2026); bot en modo sombra.
+Febrero: presentación del AMR27 (pieza técnica propia); test de Baréin día a día; previa "2027 en 10 claves"; ensayo del bot.
+Marzo–julio: informe por carrera, bot en directo, seguimiento de la evolución de Honda (ronda 1 y la grande hacia Mónaco, ronda 8); 29 jul, Alonso cumple 46 (pieza de longevidad: puntuaría con 46 años, algo que no se ve desde Trintignant en 1964, a verificar entonces).
+Agosto: balance de media temporada y lavado de cara de la web.
+Septiembre–diciembre: cobertura especial del GP de España en Madrid (10–12 sep); cierre de 2027 con anuario y balance del primer año del proyecto.
+
+Mejoras de la web en cola (una por semana, por orden): datos en JSON + comprobador; horarios con cuenta atrás por sesión; página por carrera; panel de Alonso vivo; tarjetas para compartir; archivo por etiquetas; RSS; página "En directo"; comparador de pilotos; telemetría con FastF1.
+
+## 7. Sistema de tareas programadas
+
+Existentes: diaria con recuperación (10:37–22:37), revisión semanal (domingo 21:43), reacciones y directos de Abu Dabi, informes 02 y 03 (7 dic), "Alonso contra todos" (9 dic). Pendiente: corregir el dato base de la diaria y de la reacción a la carrera (dicen "22 carreras / ronda 22"); cambiar un prompt de una tarea ligada al ordenador necesita la aprobación de Feleps. Una línea "diaria" en el registro solo vale si dice qué se publicó o por qué no; "lanzada" no cuenta.
+
+## 8. Lo que necesito de Feleps
+
+- Decidir el paso a la API de X (crear la cuenta de desarrollador, cargar unos 10 $ de crédito, activar la etiqueta "Automated" y guardar las claves como secretos de GitHub).
+- Permiso de escritura en el repositorio para trabajar sin depender de su Chrome.
+- Activar Vercel Web Analytics.
+- Aprobar las correcciones de los prompts de las tareas.
+- Opcional: dominio propio y 2FA en Vercel.
+
+## 9. Manual de operaciones
+
+- Repo: github.com/felipecennat21-svg/contravolante, rama main; Vercel despliega solo en menos de un minuto.
+- Editar sin acceso al repo: en el Chrome de Feleps abrir `/edit/main/index.html`, obtener el editor con `document.querySelector('.cm-content').cmTile.view`, aplicar sustituciones exactas comprobando que cada texto aparece las veces esperadas, y hacer commit (el mensaje lo rellena Copilot: seleccionarlo todo y reescribirlo).
+- Comprobar producción: desde la propia web, `fetch('/?x='+Date.now(),{cache:'no-store'})` y buscar los textos nuevos (el shell no llega a vercel.app).
+- Gráficas: matplotlib, 1600x900, fondo #0e1115, texto #ece8df, gris #9aa3ad, amarillo #ffb81c (Alonso), azul #338ced, eje desde cero, pie "Contravolante · contravolante.vercel.app".
