@@ -331,6 +331,7 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
       <p class="kicker" style="margin:0 0 4px">Próxima cita</p>
       <h3 style="margin:0">Gran Premio de Abu Dabi</h3>
       <div class="muted" style="font-size:14px">Yas Marina · 4 a 6 de diciembre de 2026 · final de temporada</div>
+      <div style="font-size:14px;margin-top:6px">Hora peninsular: Libres 1 vie 10:30 · Libres 2 vie 14:00 · Libres 3 sáb 11:30 · <b>Clasificación sáb 15:00</b> · <b>Carrera dom 14:00</b></div>
     </div>
     <div class="count" id="count-prox"></div>
     <a class="btn ghost" href="#/calendario">Calendario 2027</a>
@@ -354,7 +355,7 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
       <div>
         <p class="kicker">Fernando Alonso · Aston Martin Honda</p>
         <h2>Un año de reconstrucción, con la mirada en 2027</h2>
-        <p class="muted" style="margin:0 0 16px;max-width:56ch">Doble abandono en Australia y China, primeros puntos en Mónaco, chasis nuevo en Hungría, motor Honda nuevo en Zandvoort y un octavo puesto en Sepang. Lo que importa de verdad es lo que viene.</p>
+        <p class="muted" style="margin:0 0 16px;max-width:56ch">Abandonos en Australia y China, primer punto en Mónaco, chasis nuevo en Hungría, motor Honda nuevo en Zandvoort y un octavo puesto en Sepang. Lo que importa de verdad es lo que viene.</p>
         <a class="btn" href="#/alonso">Ver el panel de Alonso</a>
       </div>
     </div>
@@ -470,6 +471,7 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
   <section id="s-fuentes" class="fuentes">
     <h2>Fuentes</h2>
     <p>Los puntos son los de tras el GP de Qatar y se actualizarán en el próximo informe, tras Abu Dabi. Cuando las fuentes difieren en una cifra, uso la que repiten más medios (por ejemplo, 256 puntos de Leclerc).</p>
+    <p><b>Corrección del 2 de diciembre de 2026:</b> este informe decía que se habían disputado 21 de 22 carreras (son 22 de 23), situaba el mejor resultado de Alonso en Mónaco (fue el 8.º de Sepang) y daba detalles de la carrera de Qatar y de los abandonos de Australia y China que no se sostenían en las fuentes. Ya está corregido.</p>
     <ol>
       <li><a href="https://www.racefans.net/2026/11/29/2026-qatar-grand-prix-race-result-and-championship-points/">RaceFans: resultado de Qatar y puntos del campeonato</a></li>
       <li><a href="https://www.planetf1.com/news/f1-championship-standings-2026-qatar-grand-prix">PlanetF1: clasificación tras Qatar</a></li>
@@ -770,7 +772,7 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
   <div id="cal-meses" class="meses" hidden></div>
   <div id="cal-detalle" class="card detalle" hidden></div>
   <section class="sec fuentes">
-    <p>Las fechas son las del calendario oficial anunciado el 16 de septiembre de 2026. Bahrein y Arabia Saudí figuran con asterisco por la situación en Oriente Medio y Turquía está sujeta a la homologación de la FIA. Los test de pretemporada son del 24 al 27 de febrero en Bahrein.</p>
+    <p>Las fechas son las del calendario oficial anunciado el 16 de septiembre de 2026. Bahrein y Arabia Saudí dependen de la situación en Oriente Medio (en 2026 Arabia Saudí se canceló y Baréin se corrió en Sepang) y Turquía está sujeta a la homologación de la FIA. Los test de pretemporada son del 24 al 27 de febrero en Bahrein.</p>
     <ol>
       <li><a href="https://www.formula1.com/en/racing/2027">Formula 1: calendario 2027</a></li>
       <li><a href="https://www.espn.com/story/_/id/49955561">ESPN: calendario 2027 con Sprints y circuitos</a></li>
@@ -834,8 +836,8 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
     return x.getUTCDate() + " " + MESC[x.getUTCMonth()] + "–" + y.getUTCDate() + " " + MESC[y.getUTCMonth()];
   }
   var EV = [
-    {r:1, gp:"Bahrein", c:"Sakhir", s:"2027-03-12", e:"2027-03-14", sp:1, n:"Fecha con asterisco por la situación en Oriente Medio."},
-    {r:2, gp:"Arabia Saudí", c:"Yeda", s:"2027-03-19", e:"2027-03-21", n:"Fecha con asterisco por la situación en Oriente Medio."},
+    {r:1, gp:"Bahrein", c:"Sakhir", s:"2027-03-12", e:"2027-03-14", sp:1, n:"Pendiente de la situación en Oriente Medio: en 2026 Arabia Saudí se canceló y Baréin se corrió en Sepang."},
+    {r:2, gp:"Arabia Saudí", c:"Yeda", s:"2027-03-19", e:"2027-03-21", n:"Pendiente de la situación en Oriente Medio: en 2026 Arabia Saudí se canceló y Baréin se corrió en Sepang."},
     {r:3, gp:"Australia", c:"Melbourne", s:"2027-04-02", e:"2027-04-04", sp:1},
     {r:4, gp:"Japón", c:"Suzuka", s:"2027-04-09", e:"2027-04-11", sp:1},
     {r:5, gp:"China", c:"Shanghái", s:"2027-04-16", e:"2027-04-18"},
@@ -925,7 +927,7 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
   var ALO_TL = [
     {m:"Marzo", t:"Australia: se retira dos veces, en la vuelta 14 y ya definitivamente en la 35", x:"Aston Martin lo retiró para conservar componentes."},
     {m:"Marzo", t:"China: se retira tras unas 33 vueltas", x:"Llegó a contar que había perdido sensibilidad en manos y pies."},
-    {m:"Junio", t:"Mónaco: primeros puntos, 10.º saliendo 21.º", x:"También los primeros de Aston Martin con Honda.", k:1},
+    {m:"Junio", t:"Mónaco: primer punto, 10.º saliendo 21.º", x:"También el primero de Aston Martin con Honda, tras una sanción a Pérez.", k:1},
     {m:"Julio", t:"Hungría: llega el AMR26B", x:"Más de un segundo por vuelta de mejora y primera Q2 del año. Acabó 14.º.", k:1},
     {m:"Agosto", t:"Países Bajos: debuta el motor Honda nuevo", x:"Noveno saliendo 18.º y dos puntos. El motor sigue siendo la incógnita."},
     {m:"Octubre", t:"Bahréin (Sepang): 8.º, su mejor resultado del año", x:"Salió 12.º y aguantó a Norris hasta el final. Cuatro puntos, hasta los 7.", k:1},
