@@ -872,7 +872,7 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
   /* Cuenta atrás */
   function pintaCuenta() {
     var host = document.getElementById("count-prox"); if (!host) return;
-    var ms = d("2026-12-06").getTime() + 14 * 3600000 - Date.now();
+    var ms = d("2026-12-06").getTime() + 13 * 3600000 - Date.now(); /* salida: 13:00 UTC = 14:00 en Madrid */
     if (ms < 0) { host.innerHTML = '<div><b>En pista</b><span>o ya disputado</span></div>'; return; }
     var dd = Math.floor(ms / 86400000), hh = Math.floor(ms % 86400000 / 3600000), mm = Math.floor(ms % 3600000 / 60000);
     host.innerHTML = '<div><b>' + dd + '</b><span>días</span></div><div><b>' + hh + '</b><span>horas</span></div><div><b>' + mm + '</b><span>min</span></div>';
