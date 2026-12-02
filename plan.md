@@ -71,7 +71,7 @@ Existentes: diaria con recuperación (10:37–22:37), revisión semanal (domingo
 ## 8. Lo que necesito de Feleps
 
 - Hecho: decidió seguir publicando en X desde su Chrome (plan B: API con la etiqueta "Automated" y unos 10 $ de crédito).
-- Pendiente: vincular su cuenta de GitHub a Claude (conectores de claude.ai) para escribir en el repositorio sin depender de su Chrome.
+- Hecho el 2 dic: cuenta de GitHub vinculada y repositorio conectado a Claude (lectura y prueba de escritura correctas). Pendiente de comprobar si las tareas programadas, que arrancan sesiones nuevas, también pueden escribir sin pasar por su Chrome.
 - Pendiente: portátil encendido con Chrome abierto y X iniciado, sobre todo el domingo 6 dic de 14:00 a 16:30 (hora de Madrid).
 - Hecho: Vercel Web Analytics activo; correcciones de los prompts aprobadas y aplicadas.
 - Opcional: dominio propio y 2FA en Vercel.
@@ -82,3 +82,18 @@ Existentes: diaria con recuperación (10:37–22:37), revisión semanal (domingo
 - Editar sin acceso al repo: en el Chrome de Feleps abrir `/edit/main/index.html`, obtener el editor con `document.querySelector('.cm-content').cmTile.view`, aplicar sustituciones exactas comprobando que cada texto aparece las veces esperadas, y hacer commit (el mensaje lo rellena Copilot: seleccionarlo todo y reescribirlo).
 - Comprobar producción: desde la propia web, `fetch('/?x='+Date.now(),{cache:'no-store'})` y buscar los textos nuevos (el shell no llega a vercel.app).
 - Gráficas: matplotlib, 1600x900, fondo #0e1115, texto #ece8df, gris #9aa3ad, amarillo #ffb81c (Alonso), azul #338ced, eje desde cero, pie "Contravolante · contravolante.vercel.app".
+
+## 10. Herramientas que aprovechar (el origen de todo esto)
+
+Todo empezó como un experimento con las herramientas de Claude; el proyecto tiene que seguir exprimiéndolas, no solo usarlas. Regla: antes de hacer algo a mano, mirar si alguna de estas lo hace mejor o por sí sola.
+
+- Git directo al repositorio (cuando la sesión lo tiene): cambios en varios archivos, revisión de diferencias y commits limpios en lugar de editar a ciegas en el navegador. Es el camino preferente para la web.
+- Tareas programadas: el motor del día a día. Revisar cada semana cuáles fallan, cuáles se pueden fusionar y cuáles faltan.
+- Claude in Chrome: publicar en X y leer métricas con la sesión de Feleps. Es la parte frágil (depende de su portátil); por eso el bot de carrera deja cola de borradores en el repo.
+- GitHub Actions (gratuito): datos en directo, comprobador automático de cifras de la web y generación de gráficas sin depender del portátil. Es la base del bot completo.
+- Datos abiertos: Jolpica (resultados y clasificaciones), OpenF1 (sesiones y vueltas) y FastF1 (telemetría y gráficas propias de Alonso, que es lo que no tienen los medios en español).
+- Artefactos de claude.ai: copia pública de la web y futuras piezas interactivas; se sincronizan con index.html tras cada cambio importante.
+- Skills propias: una skill "contravolante" con el control de calidad, la voz y el estilo de las gráficas, para que cualquier sesión nueva arranque con las mismas reglas (pendiente de que Feleps guarde la propuesta).
+- Memoria de Claude: reglas fijas y decisiones de Feleps; el plan manda sobre ella si hay conflicto.
+- Vercel Web Analytics: ya activo; la revisión semanal mide qué páginas se leen y ajusta la cola de mejoras.
+- Conectores y plugins: cada trimestre, buscar si hay alguno útil (analítica de X, programación de publicaciones) antes de construirlo a mano.
