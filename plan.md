@@ -55,7 +55,7 @@ Calendario del bot: diseño y código en diciembre–enero; pruebas en sombra co
 
 ## 6. Hoja de ruta
 
-Diciembre 2026: cerrar 2026 sin errores (clasificación final, informes 02 y 03, "Alonso contra todos"); migrar la publicación a la API; mover los datos de la web a archivos JSON con un comprobador automático; página de correcciones; tarjeta propia por informe al compartir en X.
+Diciembre 2026: cerrar 2026 sin errores (clasificación final, informes 02 y 03, "Alonso contra todos"); seguir publicando desde el Chrome de Feleps (decisión suya del 2 dic; la API de X queda como plan B si X avisa o suspende); mover los datos de la web a archivos JSON con un comprobador automático; página de correcciones; tarjeta propia por informe al compartir en X.
 Enero 2027: plantilla de informe de carrera; calendario 2027 con horarios en hora peninsular en cuanto F1 los publique; panel de Alonso vivo (duelo con Stroll, puntos acumulados frente a 2026); bot en modo sombra.
 Febrero: presentación del AMR27 (pieza técnica propia); test de Baréin día a día; previa "2027 en 10 claves"; ensayo del bot.
 Marzo–julio: informe por carrera, bot en directo, seguimiento de la evolución de Honda (ronda 1 y la grande hacia Mónaco, ronda 8); 29 jul, Alonso cumple 46 (pieza de longevidad: puntuaría con 46 años, algo que no se ve desde Trintignant en 1964, a verificar entonces).
@@ -66,14 +66,14 @@ Mejoras de la web en cola (una por semana, por orden): datos en JSON + comprobad
 
 ## 7. Sistema de tareas programadas
 
-Existentes: diaria con recuperación (10:37–22:37), revisión semanal (domingo 21:43), reacciones y directos de Abu Dabi, informes 02 y 03 (7 dic), "Alonso contra todos" (9 dic). Pendiente: corregir el dato base de la diaria y de la reacción a la carrera (dicen "22 carreras / ronda 22"); cambiar un prompt de una tarea ligada al ordenador necesita la aprobación de Feleps. Una línea "diaria" en el registro solo vale si dice qué se publicó o por qué no; "lanzada" no cuenta.
+Existentes: diaria con recuperación (10:37–22:37), revisión semanal (domingo 21:43), reacciones y directos de Abu Dabi, informes 02 y 03 (7 dic), "Alonso contra todos" (9 dic). Corregido el 2 dic: todas las tareas de Abu Dabi, la diaria, los informes 02/03, "Alonso contra todos" y la revisión semanal llevan ya el dato base verificado (23 carreras, Baréin en Sepang, Arabia Saudí cancelada) y leen este plan. Además hay una tarea semanal de web (jueves 20:49) que audita y mejora. Cambiar un prompt de una tarea ligada al ordenador necesita la aprobación de Feleps. Una línea "diaria" en el registro solo vale si dice qué se publicó o por qué no; "lanzada" no cuenta.
 
 ## 8. Lo que necesito de Feleps
 
-- Decidir el paso a la API de X (crear la cuenta de desarrollador, cargar unos 10 $ de crédito, activar la etiqueta "Automated" y guardar las claves como secretos de GitHub).
-- Permiso de escritura en el repositorio para trabajar sin depender de su Chrome.
-- Activar Vercel Web Analytics.
-- Aprobar las correcciones de los prompts de las tareas.
+- Hecho: decidió seguir publicando en X desde su Chrome (plan B: API con la etiqueta "Automated" y unos 10 $ de crédito).
+- Pendiente: vincular su cuenta de GitHub a Claude (conectores de claude.ai) para escribir en el repositorio sin depender de su Chrome.
+- Pendiente: portátil encendido con Chrome abierto y X iniciado, sobre todo el domingo 6 dic de 14:00 a 16:30 (hora de Madrid).
+- Hecho: Vercel Web Analytics activo; correcciones de los prompts aprobadas y aplicadas.
 - Opcional: dominio propio y 2FA en Vercel.
 
 ## 9. Manual de operaciones
