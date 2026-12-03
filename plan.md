@@ -62,7 +62,8 @@ Marzo–julio: informe por carrera, bot en directo, seguimiento de la evolución
 Agosto: balance de media temporada y lavado de cara de la web.
 Septiembre–diciembre: cobertura especial del GP de España en Madrid (10–12 sep); cierre de 2027 con anuario y balance del primer año del proyecto.
 
-Mejoras de la web en cola (una por semana, por orden): datos en JSON + comprobador; horarios con cuenta atrás por sesión; página por carrera; panel de Alonso vivo; tarjetas para compartir; archivo por etiquetas; RSS; página "En directo"; comparador de pilotos; telemetría con FastF1.
+Mejoras de la web en cola (una por semana, por orden): página por carrera; panel de Alonso vivo; tarjetas para compartir; archivo por etiquetas; RSS; página "En directo"; comparador de pilotos; telemetría con FastF1. Datos en JSON + comprobador: se hace en cuanto la tarea de web tenga escritura por git (son varios archivos y una Action; no es una mejora visible, así que no ocupa el turno semanal).
+Hechas: 3 dic, horario por sesión con cuenta atrás (tarjeta "Próxima cita": estado de cada sesión en hora peninsular y, al acabar Abu Dabi, pasa sola al test del 24 feb).
 
 ## 7. Sistema de tareas programadas
 
@@ -71,7 +72,8 @@ Existentes: diaria con recuperación (10:37–22:37), revisión semanal (domingo
 ## 8. Lo que necesito de Feleps
 
 - Hecho: decidió seguir publicando en X desde su Chrome (plan B: API con la etiqueta "Automated" y unos 10 $ de crédito).
-- Hecho el 2 dic: cuenta de GitHub vinculada y repositorio conectado a Claude (lectura y prueba de escritura correctas). Pendiente de comprobar si las tareas programadas, que arrancan sesiones nuevas, también pueden escribir sin pasar por su Chrome.
+- Hecho el 2 dic: cuenta de GitHub vinculada y repositorio conectado a Claude en el chat.
+- Pendiente (comprobado el 3 dic): las tareas programadas no tienen escritura en el repo; el proxy dice que contravolante no está en los repositorios autorizados de la tarea. Arreglo: en un chat nuevo de claude.ai, pedir a Claude que añada el repositorio felipecennat21-svg/contravolante y que vuelva a crear desde ese chat las tareas que editan la web (como mínimo la semanal de web). Mientras tanto se edita desde su Chrome.
 - Pendiente: portátil encendido con Chrome abierto y X iniciado, sobre todo el domingo 6 dic de 14:00 a 16:30 (hora de Madrid).
 - Hecho: Vercel Web Analytics activo; correcciones de los prompts aprobadas y aplicadas.
 - Opcional: dominio propio y 2FA en Vercel.
@@ -81,6 +83,8 @@ Existentes: diaria con recuperación (10:37–22:37), revisión semanal (domingo
 - Repo: github.com/felipecennat21-svg/contravolante, rama main; Vercel despliega solo en menos de un minuto.
 - Editar sin acceso al repo: en el Chrome de Feleps abrir `/edit/main/index.html`, obtener el editor con `document.querySelector('.cm-content').cmTile.view`, aplicar sustituciones exactas comprobando que cada texto aparece las veces esperadas, y hacer commit (el mensaje lo rellena Copilot: seleccionarlo todo y reescribirlo).
 - Comprobar producción: desde la propia web, `fetch('/?x='+Date.now(),{cache:'no-store'})` y buscar los textos nuevos (el shell no llega a vercel.app).
+- Probar la tarjeta de horarios en otro momento: añadir `?ahora=2026-12-05T14:20:00Z` a la URL (simula esa hora; sin el parámetro usa la hora real). Al preparar el siguiente fin de semana, cambiar el array `SES` y los textos de `prox-*` en index.html.
+- Grafía: "Baréin" (Fundéu) en toda la web.
 - Gráficas: matplotlib, 1600x900, fondo #0e1115, texto #ece8df, gris #9aa3ad, amarillo #ffb81c (Alonso), azul #338ced, eje desde cero, pie "Contravolante · contravolante.vercel.app".
 
 ## 10. Herramientas que aprovechar (el origen de todo esto)
