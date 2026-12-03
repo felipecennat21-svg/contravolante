@@ -111,7 +111,26 @@ figcaption { color: var(--niebla); font-size: 14px; margin-top: 10px; }
 .podio .p b { font-family: var(--display); font-size: 22px; letter-spacing: .02em; }
 .podio .p span.s { font-family: var(--display); font-weight: 700; font-size: 26px; }
 .podio .p small { display: block; color: var(--niebla); font-size: 13px; font-family: var(--cuerpo); font-weight: 400; }
-.proxima { display: grid; grid-template-columns: auto 1fr auto; gap: 22px; align-items: center; margin-top: 40px; }
+.proxima { display: grid; grid-template-columns: 1fr auto auto; gap: 18px 22px; align-items: center; margin-top: 40px; }
+.count-l { margin: 0 0 6px; font-size: 11.5px; color: var(--niebla); text-transform: uppercase; letter-spacing: .1em; text-align: center; }
+.ses { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.ses li { background: var(--asfalto); border: 1px solid var(--linea); border-radius: 8px; padding: 9px 12px; line-height: 1.25; min-width: 0; }
+.ses .e { display: block; font-size: 11px; color: var(--niebla); text-transform: uppercase; letter-spacing: .08em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ses .nm { display: block; font-family: var(--display); font-weight: 600; font-size: 16px; margin-top: 3px; }
+.ses .h { display: block; font-size: 14px; color: var(--niebla); }
+.ses .h b { font-family: var(--display); font-size: 18px; color: var(--hueso); font-weight: 700; }
+.ses li.clave .nm { color: var(--senal); }
+.ses li.hecha { opacity: .5; }
+.ses li.hecha .e::before { content: "✓ "; color: var(--azul); }
+.ses li.prox { border-color: var(--senal); }
+.ses li.prox .e { color: var(--senal); }
+.ses li.vivo { border-color: var(--senal); background: rgba(255, 184, 28, .08); }
+.ses li.vivo .e { color: var(--senal); }
+.ses li.vivo .e::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--senal); margin-right: 6px; vertical-align: 1px; animation: latido 1.4s ease-in-out infinite; }
+@keyframes latido { 50% { opacity: .25; } }
+.ses-nota { grid-column: 1 / -1; margin: 0; font-size: 14px; color: var(--niebla); }
+@media (max-width: 800px) { .ses { grid-template-columns: repeat(3, minmax(0, 1fr)); } .count-l { text-align: left; } .ses, .ses-nota { order: 2; } .proxima > .btn { order: 3; justify-self: start; } }
+@media (max-width: 460px) { .ses { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ses li:last-child { grid-column: 1 / -1; } }
 .count { display: flex; gap: 10px; }
 .count div { text-align: center; background: var(--asfalto); border: 1px solid var(--linea); border-radius: 8px; padding: 8px 12px; min-width: 66px; }
 .count b { font-family: var(--display); font-size: 30px; display: block; line-height: 1.1; }
@@ -329,13 +348,19 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
 
   <div class="card proxima">
     <div>
-      <p class="kicker" style="margin:0 0 4px">Próxima cita</p>
-      <h3 style="margin:0">Gran Premio de Abu Dabi</h3>
-      <div class="muted" style="font-size:14px">Yas Marina · 4 a 6 de diciembre de 2026 · final de temporada</div>
-      <div style="font-size:14px;margin-top:6px">Hora peninsular: Libres 1 vie 10:30 · Libres 2 vie 14:00 · Libres 3 sáb 11:30 · <b>Clasificación sáb 15:00</b> · <b>Carrera dom 14:00</b></div>
+      <p class="kicker" style="margin:0 0 4px" id="prox-k">Próxima cita</p>
+      <h3 style="margin:0" id="prox-t">Gran Premio de Abu Dabi</h3>
+      <div class="muted" style="font-size:14px" id="prox-s">Yas Marina · 4 a 6 de diciembre de 2026 · final de temporada · horarios en hora peninsular</div>
     </div>
-    <div class="count" id="count-prox"></div>
+    <div><p class="count-l" id="count-l"></p><div class="count" id="count-prox" aria-live="off"></div></div>
     <a class="btn ghost" href="#/calendario">Calendario 2027</a>
+    <ul class="ses" id="ses" aria-label="Horario del fin de semana en hora peninsular">
+      <li><span class="e">vie 4</span><span class="nm">Libres 1</span><span class="h"><b>10:30</b></span></li>
+      <li><span class="e">vie 4</span><span class="nm">Libres 2</span><span class="h"><b>14:00</b></span></li>
+      <li><span class="e">sáb 5</span><span class="nm">Libres 3</span><span class="h"><b>11:30</b></span></li>
+      <li class="clave"><span class="e">sáb 5</span><span class="nm">Clasificación</span><span class="h"><b>15:00</b></span></li>
+      <li class="clave"><span class="e">dom 6</span><span class="nm">Carrera</span><span class="h"><b>14:00</b></span></li>
+    </ul>
   </div>
 
   <section class="sec">
@@ -429,7 +454,7 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
     </div>
     <div class="tile alonso">
       <div class="num">7</div>
-      <div class="lab">puntos de Alonso, 18º del Mundial</div>
+      <div class="lab">puntos de Alonso, 18.º del Mundial</div>
     </div>
   </div>
 
@@ -757,7 +782,7 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
   <div class="pad-top">
     <p class="kicker">Temporada 2027</p>
     <h1>Calendario</h1>
-    <p class="lead read">24 Grandes Premios en 22 países y 10 fines de semana con Sprint. Empieza en Bahrein el 12 de marzo y termina en Abu Dabi el 12 de diciembre. Vuelven Portugal y Turquía; se caen Países Bajos y Barcelona, y Madrid ya es el Gran Premio de España.</p>
+    <p class="lead read">24 Grandes Premios en 22 países y 10 fines de semana con Sprint. Empieza en Baréin el 12 de marzo y termina en Abu Dabi el 12 de diciembre. Vuelven Portugal y Turquía; se caen Países Bajos y Barcelona, y Madrid ya es el Gran Premio de España.</p>
   </div>
   <div class="tiles">
     <div class="tile"><div class="num">24</div><div class="lab">Grandes Premios</div></div>
@@ -773,7 +798,7 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
   <div id="cal-meses" class="meses" hidden></div>
   <div id="cal-detalle" class="card detalle" hidden></div>
   <section class="sec fuentes">
-    <p>Las fechas son las del calendario oficial anunciado el 16 de septiembre de 2026. Bahrein y Arabia Saudí dependen de la situación en Oriente Medio (en 2026 Arabia Saudí se canceló y Baréin se corrió en Sepang) y Turquía está sujeta a la homologación de la FIA. Los test de pretemporada son del 24 al 27 de febrero en Bahrein.</p>
+    <p>Las fechas son las del calendario oficial anunciado el 16 de septiembre de 2026. Baréin y Arabia Saudí dependen de la situación en Oriente Medio (en 2026 Arabia Saudí se canceló y Baréin se corrió en Sepang) y Turquía está sujeta a la homologación de la FIA. Los test de pretemporada son del 24 al 27 de febrero en Baréin.</p>
     <ol>
       <li><a href="https://www.formula1.com/en/racing/2027">Formula 1: calendario 2027</a></li>
       <li><a href="https://www.espn.com/story/_/id/49955561">ESPN: calendario 2027 con Sprints y circuitos</a></li>
@@ -793,7 +818,7 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
   <div class="tiles">
     <div class="tile alonso"><div class="num">7</div><div class="lab">puntos en 2026</div></div>
     <div class="tile"><div class="num">18.º</div><div class="lab">en el Mundial de pilotos</div></div>
-    <div class="tile"><div class="num">8.º</div><div class="lab">mejor resultado: Bahréin (Sepang), saliendo 12.º</div></div>
+    <div class="tile"><div class="num">8.º</div><div class="lab">mejor resultado: Baréin (Sepang), saliendo 12.º</div></div>
     <div class="tile"><div class="num">+50 CV</div><div class="lab">objetivo del motor Honda de 2027, según Marca</div></div>
   </div>
   <section class="sec">
@@ -837,7 +862,7 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
     return x.getUTCDate() + " " + MESC[x.getUTCMonth()] + "–" + y.getUTCDate() + " " + MESC[y.getUTCMonth()];
   }
   var EV = [
-    {r:1, gp:"Bahrein", c:"Sakhir", s:"2027-03-12", e:"2027-03-14", sp:1, n:"Pendiente de la situación en Oriente Medio: en 2026 Arabia Saudí se canceló y Baréin se corrió en Sepang."},
+    {r:1, gp:"Baréin", c:"Sakhir", s:"2027-03-12", e:"2027-03-14", sp:1, n:"Pendiente de la situación en Oriente Medio: en 2026 Arabia Saudí se canceló y Baréin se corrió en Sepang."},
     {r:2, gp:"Arabia Saudí", c:"Yeda", s:"2027-03-19", e:"2027-03-21", n:"Pendiente de la situación en Oriente Medio: en 2026 Arabia Saudí se canceló y Baréin se corrió en Sepang."},
     {r:3, gp:"Australia", c:"Melbourne", s:"2027-04-02", e:"2027-04-04", sp:1},
     {r:4, gp:"Japón", c:"Suzuka", s:"2027-04-09", e:"2027-04-11", sp:1},
@@ -862,7 +887,7 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
     {r:23, gp:"Catar", c:"Lusail", s:"2027-12-03", e:"2027-12-05", sp:1},
     {r:24, gp:"Abu Dabi", c:"Yas Marina", s:"2027-12-10", e:"2027-12-12", sp:1, n:"Cierre de temporada, con Sprint."}
   ];
-  var TEST = {r:0, gp:"Test de pretemporada", c:"Sakhir (Bahrein)", s:"2027-02-24", e:"2027-02-27", test:1};
+  var TEST = {r:0, gp:"Test de pretemporada", c:"Sakhir (Baréin)", s:"2027-02-24", e:"2027-02-27", test:1};
   var HOY = new Date(); HOY = new Date(Date.UTC(HOY.getFullYear(), HOY.getMonth(), HOY.getDate()));
   function dias(a, b) { return Math.round((a - b) / 86400000); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
@@ -871,14 +896,56 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
   (function () { var el = document.getElementById("estado-hoy"); if (el) el.textContent = "Hoy: " + HOY.getUTCDate() + " " + MESES[HOY.getUTCMonth()] + " " + HOY.getUTCFullYear(); })();
 
   /* Cuenta atrás */
-  function pintaCuenta() {
-    var host = document.getElementById("count-prox"); if (!host) return;
-    var ms = d("2026-12-06").getTime() + 13 * 3600000 - Date.now(); /* salida: 13:00 UTC = 14:00 en Madrid */
-    if (ms < 0) { host.innerHTML = '<div><b>En pista</b><span>o ya disputado</span></div>'; return; }
+  /* Horario por sesión (formula1.com; UTC, se muestra en hora peninsular, UTC+1 en diciembre) */
+  var SES = [
+    {n:"Libres 1", a:"los Libres 1", d:"vie 4", h:"10:30", s:"2026-12-04T09:30:00Z", m:60},
+    {n:"Libres 2", a:"los Libres 2", d:"vie 4", h:"14:00", s:"2026-12-04T13:00:00Z", m:60},
+    {n:"Libres 3", a:"los Libres 3", d:"sáb 5", h:"11:30", s:"2026-12-05T10:30:00Z", m:60},
+    {n:"Clasificación", a:"la clasificación", d:"sáb 5", h:"15:00", s:"2026-12-05T14:00:00Z", m:60, k:1},
+    {n:"Carrera", a:"la carrera", d:"dom 6", h:"14:00", s:"2026-12-06T13:00:00Z", m:120, k:1}
+  ];
+  var PRUEBA = /[?&]ahora=([^&#]+)/.exec(location.search); /* control de calidad: ?ahora=2026-12-05T14:30:00Z */
+  function ahora() { var t = PRUEBA ? Date.parse(decodeURIComponent(PRUEBA[1])) : NaN; return isNaN(t) ? Date.now() : t; }
+  function falta(ms) {
     var dd = Math.floor(ms / 86400000), hh = Math.floor(ms % 86400000 / 3600000), mm = Math.floor(ms % 3600000 / 60000);
-    host.innerHTML = '<div><b>' + dd + '</b><span>días</span></div><div><b>' + hh + '</b><span>horas</span></div><div><b>' + mm + '</b><span>min</span></div>';
+    return dd > 0 ? dd + " d " + hh + " h" : hh > 0 ? hh + " h " + mm + " min" : Math.max(mm, 1) + " min";
   }
-  pintaCuenta(); setInterval(pintaCuenta, 60000);
+  function caja(n, l) { return '<div><b>' + n + '</b><span>' + l + '</span></div>'; }
+  function pintaCuenta() {
+    var host = document.getElementById("count-prox"), lab = document.getElementById("count-l"), ul = document.getElementById("ses");
+    if (!host) return;
+    var t = ahora(), prox = null, vivo = null;
+    var html = SES.map(function (x) {
+      var ini = Date.parse(x.s), fin = ini + x.m * 60000, cls = x.k ? "clave" : "", est;
+      if (t >= fin) { cls += " hecha"; est = "Terminada"; }
+      else if (t >= ini) { cls += " vivo"; est = "En pista"; vivo = x; }
+      else if (!prox) { prox = x; cls += " prox"; est = "En " + falta(ini - t); }
+      else { est = x.d; }
+      return '<li class="' + cls.trim() + '"><span class="e">' + est + '</span><span class="nm">' + x.n + '</span><span class="h">' + (est === x.d ? "" : x.d + " ") + '<b>' + x.h + '</b></span></li>';
+    }).join("");
+    var fin = SES[SES.length - 1], finMs = Date.parse(fin.s) + 3 * 3600000;
+    if (t >= finMs) {
+      /* Abu Dabi terminado: la tarjeta pasa sola a la siguiente cita */
+      document.getElementById("prox-k").textContent = "Siguiente cita";
+      document.getElementById("prox-t").textContent = "Test de pretemporada 2027";
+      document.getElementById("prox-s").textContent = "Sakhir (Baréin) · 24 a 27 de febrero de 2027 · primer contacto con los coches de 2027";
+      if (ul) ul.outerHTML = '<p class="ses-nota" id="ses">Abu Dabi cerró la temporada 2026 el 6 de diciembre. Los puntos finales, en el próximo informe.</p>';
+      var n = dias(d("2027-02-24"), HOY);
+      lab.textContent = "Hasta el test";
+      host.innerHTML = n > 0 ? caja(n, n === 1 ? "día" : "días") : caja("Ya", "en pista");
+      return;
+    }
+    if (ul) ul.innerHTML = html;
+    if (prox) {
+      var ms = Date.parse(prox.s) - t;
+      lab.textContent = (vivo ? "En pista: " + vivo.n + " · hasta " : "Hasta ") + prox.a;
+      host.innerHTML = caja(Math.floor(ms / 86400000), "días") + caja(Math.floor(ms % 86400000 / 3600000), "horas") + caja(Math.floor(ms % 3600000 / 60000), "min");
+    } else {
+      lab.textContent = vivo ? "En pista ahora" : "Carrera disputada";
+      host.innerHTML = vivo ? caja("En", "directo") : caja("✓", "terminada");
+    }
+  }
+  pintaCuenta(); setInterval(pintaCuenta, 30000);
 
   /* Datos del Mundial */
   var CLAS = [["Antonelli",427],["Verstappen",316],["Russell",282],["Hamilton",275],["Norris",274],["Leclerc",256],["Piastri",182],["Hadjar",126],["Lawson",91],["Gasly",52]];
@@ -927,12 +994,12 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
   }
   var ALO_TL = [
     {m:"Marzo", t:"Australia: se retira dos veces, en la vuelta 14 y ya definitivamente en la 35", x:"Aston Martin lo retiró para conservar componentes."},
-    {m:"Marzo", t:"China: se retira tras unas 33 vueltas", x:"Llegó a contar que había perdido sensibilidad en manos y pies."},
+    {m:"Marzo", t:"China: abandona tras completar 32 vueltas", x:"Llegó a contar que había perdido sensibilidad en manos y pies."},
     {m:"Junio", t:"Mónaco: primer punto, 10.º saliendo 21.º", x:"También el primero de Aston Martin con Honda, tras una sanción a Pérez.", k:1},
     {m:"Julio", t:"Hungría: llega el AMR26B", x:"Más de un segundo por vuelta de mejora y primera Q2 del año. Acabó 14.º.", k:1},
     {m:"Agosto", t:"Países Bajos: debuta el motor Honda nuevo", x:"Noveno saliendo 18.º y dos puntos. El motor sigue siendo la incógnita."},
-    {m:"Octubre", t:"Bahréin (Sepang): 8.º, su mejor resultado del año", x:"Salió 12.º y aguantó a Norris hasta el final. Cuatro puntos, hasta los 7.", k:1},
     {m:"Septiembre", t:"Aston Martin confirma a Alonso y a Stroll para 2027", x:""},
+    {m:"Octubre", t:"Baréin (Sepang): 8.º, su mejor resultado del año", x:"Salió 12.º y aguantó a Norris hasta el final. Cuatro puntos, hasta los 7.", k:1},
     {m:"Noviembre", t:"Honda prueba en el banco el motor de 2027", x:"Primera evolución prevista en la carrera inaugural y otra grande hacia la octava prueba, en junio.", k:1}
   ];
   function gAlonso() {
@@ -1033,8 +1100,8 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
   /* Alonso: fechas */
   (function () {
     var rows = [
-      {f:"24–27 feb", n:"Test de pretemporada en Bahrein", c:"Primer contacto con el coche de 2027", t:"Test"},
-      {f:"12–14 mar", n:"GP de Bahrein (ronda 1)", c:"Honda planea una primera evolución del motor en la carrera inaugural", t:"Sprint"},
+      {f:"24–27 feb", n:"Test de pretemporada en Baréin", c:"Primer contacto con el coche de 2027", t:"Test"},
+      {f:"12–14 mar", n:"GP de Baréin (ronda 1)", c:"Honda planea una primera evolución del motor en la carrera inaugural", t:"Sprint"},
       {f:"4–6 jun", n:"GP de Mónaco (ronda 8)", c:"Honda sitúa su gran evolución hacia la octava prueba, y hay Sprint", t:"Sprint"},
       {f:"10–12 sep", n:"GP de España en Madrid (ronda 15)", c:"El Gran Premio de casa", t:""}
     ];
