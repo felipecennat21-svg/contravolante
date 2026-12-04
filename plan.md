@@ -101,3 +101,15 @@ Todo empezó como un experimento con las herramientas de Claude; el proyecto tie
 - Memoria de Claude: reglas fijas y decisiones de Feleps; el plan manda sobre ella si hay conflicto.
 - Vercel Web Analytics: ya activo; la revisión semanal mide qué páginas se leen y ajusta la cola de mejoras.
 - Conectores y plugins: cada trimestre, buscar si hay alguno útil (analítica de X, programación de publicaciones) antes de construirlo a mano.
+
+## 11. Marca y diseño (decisión de gestión, 4 dic 2026)
+
+Feleps me deja decidir cuándo y cuánto cambiar. Criterio: que todo suba de nivel sin que la marca parezca otra cada semana. La coherencia vale más que la novedad.
+
+- Logo (rueda en C amarilla con flecha azul): se mantiene durante toda la temporada 2027. Es sencillo, se lee a tamaño pequeño y ya aparece en la web, el avatar y las gráficas. Solo se retoca si falla en pequeño o si la marca crece y lo pide.
+- Banner de X e imagen para compartir (og.png): se renuevan en febrero de 2027, con la pretemporada y el nuevo coche de Alonso, y se revisan otra vez en agosto. Entre medias, nada de cambios sueltos.
+- Gráficas: todas salen de graficas/estilo.py (mismo fondo, tipografía Fira Sans, amarillo para el protagonista, azul para el resto, marca y fuente en el pie). Un solo mensaje por gráfica. Tarjetas ya hechas: graficas/tarjeta_horarios.py. Cada trimestre se revisa el estilo en conjunto, no gráfica a gráfica.
+- Web: una mejora visible por semana (tarea del jueves). El rediseño grande de la portada se decide como máximo una vez por trimestre y solo con datos de lectura delante.
+- Lista de comprobación estética antes de publicar cualquier imagen: nada se solapa ni se corta, contraste legible en móvil, números alineados, ejes desde cero, sin logotipos ajenos, marca y fuente visibles.
+- Pendiente de estrenar en febrero: avatar 400x400 y banner 1500x500 acordes a la temporada 2027.
+
