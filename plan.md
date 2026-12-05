@@ -113,3 +113,6 @@ Feleps me deja decidir cuándo y cuánto cambiar. Criterio: que todo suba de niv
 - Lista de comprobación estética antes de publicar cualquier imagen: nada se solapa ni se corta, contraste legible en móvil, números alineados, ejes desde cero, sin logotipos ajenos, marca y fuente visibles.
 - Pendiente de estrenar en febrero: avatar 400x400 y banner 1500x500 acordes a la temporada 2027.
 
+
+## 12. Libres en los tweets (decisión de Feleps, 5 dic 2026)
+En cada fin de semana de carrera se publica un tweet con gráfica por cada sesión de libres relevante (tras Libres 2 y tras Libres 3; en fin de semana Sprint, tras la única sesión de libres). Contenido: top 10 por diferencia con el mejor tiempo y Alonso resaltado, con una frase sobre qué anticipa para la clasificación. Script: graficas/tarjeta_libres.py. Datos solo de formula1.com/en/results/AÑO/races/ID/CIRCUITO/practice/N (comprobar que pone el año correcto: las búsquedas devuelven mucho resultado del año anterior) y contraste con una segunda fuente. Los datos de libres no son rendimiento real (cargas de combustible y gomas distintas): decirlo cuando importe.
