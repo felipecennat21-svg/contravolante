@@ -2,14 +2,14 @@
 Uso: python tarjeta_libres.py  (edita DATOS). Barras = diferencia en segundos (0 = mejor)."""
 from estilo import *
 
-SESION = "Libres 2"
-TITULO = "Libres 2 en Abu Dabi: Norris manda y Alonso queda 18.º"
-SUB = "Diferencia con el mejor tiempo (s) · mejor: Norris, 1:25.178"
+SESION = "Libres 3"
+TITULO = "Libres 3 en Abu Dabi: Norris repite y Alonso queda 19.º"
+SUB = "Diferencia con el mejor tiempo (s) · mejor: Norris, 1:24.902"
 DATOS = [  # (pos, piloto, diferencia s)
-    (1, "Norris", 0.000), (2, "Verstappen", 0.141), (3, "Russell", 0.592),
-    (4, "Leclerc", 0.676), (5, "Antonelli", 0.812), (6, "Hadjar", 0.836),
-    (7, "Piastri", 0.877), (8, "Hamilton", 0.951), (9, "Gasly", 1.076),
-    (10, "Hülkenberg", 1.206), (18, "Alonso", 2.132),
+    (1, "Norris", 0.000), (2, "Russell", 0.160), (3, "Piastri", 0.202),
+    (4, "Verstappen", 0.253), (5, "Antonelli", 0.394), (6, "Hadjar", 0.442),
+    (7, "Hamilton", 0.463), (8, "Leclerc", 0.570), (9, "Lindblad", 0.729),
+    (10, "Bortoleto", 0.844), (19, "Alonso", 2.182),
 ]
 fig, ax = nueva_figura(TITULO, SUB)
 n = len(DATOS)
