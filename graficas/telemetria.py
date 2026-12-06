@@ -113,7 +113,10 @@ def curvas_circuito(circuit_key, anio, tel):
     for c in cs:
         px, py = c["trackPosition"]["x"], c["trackPosition"]["y"]
         i = int(np.argmin((tel["x"] - px) ** 2 + (tel["y"] - py) ** 2))
-        out.append({"n": f"{c['number']}{c.get('letter') or ''}", "d": float(tel["dl"][i])})
+        d = float(tel["dl"][i])
+        if d < 0.05 * tel["dl"].max() and c["number"] > len(cs) / 2:  # última curva pegada a la meta
+            d = float(tel["dl"].max())
+        out.append({"n": f"{c['number']}{c.get('letter') or ''}", "d": d})
     return sorted(out, key=lambda c: c["d"])
 
 
@@ -238,17 +241,23 @@ def main():
             m2 = (tr["d"] >= bordes[i]) & (tr["d"] < bordes[i + 1])
             gana.append(1 if tp["v"][m1].mean() >= tr["v"][m2].mean() else 0)
         idx = np.clip(np.searchsorted(bordes, tp["dl"], side="right") - 1, 0, n - 1)
-        pts = np.array([tp["x"], tp["y"]]).T.reshape(-1, 1, 2)
+        xy = np.c_[tp["x"], tp["y"]] - np.c_[tp["x"], tp["y"]].mean(0)
+        rot = np.linalg.eigh(np.cov(xy.T))[1][:, ::-1]  # eje largo del circuito en horizontal
+        if np.linalg.det(rot) < 0:
+            rot[:, 1] *= -1  # girar sin reflejar
+        pts = (xy @ rot).reshape(-1, 1, 2)
         segs = np.concatenate([pts[:-1], pts[1:]], axis=1)
         datos["minisectores_ganados"] = {piloto: int(sum(gana)), rival: int(n - sum(gana)), "total": n}
         fig, _ = nueva_figura(f"Dónde es más rápido cada uno: {piloto} contra {rival}",
                               f"{gp} {a.anio} · {etiqueta} · {n} minisectores, velocidad media en su mejor vuelta", ejes=False)
-        ax = fig.add_axes([0.05, 0.12, 0.9, 0.64]); ax.axis("off"); ax.set_aspect("equal")
+        ax = fig.add_axes([0.05, 0.10, 0.9, 0.66]); ax.axis("off"); ax.set_aspect("equal")
         ax.add_collection(LineCollection(segs, colors=[AMARILLO if gana[i] else AZUL for i in idx[:-1]],
                                          linewidths=7, capstyle="round"))
         ax.autoscale()
-        fig.text(0.05, 0.78, f"■ {piloto} más rápido ({sum(gana)})", color=AMARILLO, fontsize=18)
-        fig.text(0.32, 0.78, f"■ {rival} más rápido ({n - sum(gana)})", color=AZUL, fontsize=18)
+        from matplotlib.patches import Rectangle
+        for x0, col, txt in ((0.05, AMARILLO, f"{piloto} más rápido ({sum(gana)})"), (0.32, AZUL, f"{rival} más rápido ({n - sum(gana)})")):
+            fig.patches.append(Rectangle((x0, 0.779), 0.016, 0.026, transform=fig.transFigure, color=col))
+            fig.text(x0 + 0.024, 0.78, txt, color=col, fontsize=18)
         cerrar(fig, os.path.join(out, "mapa.png"), FUENTE)
 
     # 5) Velocidad mínima en cada curva
