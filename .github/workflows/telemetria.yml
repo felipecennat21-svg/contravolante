@@ -1,0 +1,64 @@
+name: Telemetría FastF1
+
+on:
+  workflow_dispatch:
+    inputs:
+      anio:
+        description: "Temporada"
+        default: "2026"
+      gp:
+        description: "Gran Premio (nombre en inglés o número de ronda)"
+        default: "Abu Dhabi"
+      sesion:
+        description: "FP1, FP2, FP3, SQ, S, Q o R"
+        default: "Q"
+      piloto:
+        description: "Protagonista (código de 3 letras)"
+        default: "ALO"
+      rival:
+        description: "Rival (código) o auto"
+        default: "auto"
+      test:
+        description: "Número de test de pretemporada (0 si no es test)"
+        default: "0"
+      dia:
+        description: "Día del test"
+        default: "1"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: telemetria
+  cancel-in-progress: false
+
+jobs:
+  graficas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fira Sans
+        run: |
+          d=/usr/share/fonts/truetype/google-fonts/ofl/firasans
+          sudo mkdir -p $d
+          for w in Regular Medium SemiBold Bold; do
+            sudo curl -sL -o $d/FiraSans-$w.ttf https://github.com/google/fonts/raw/main/ofl/firasans/FiraSans-$w.ttf
+          done
+      - name: Dependencias
+        run: pip install fastf1 matplotlib numpy
+      - name: Gráficas
+        run: >
+          python graficas/telemetria.py --anio "${{ inputs.anio }}" --gp "${{ inputs.gp }}"
+          --sesion "${{ inputs.sesion }}" --piloto "${{ inputs.piloto }}" --rival "${{ inputs.rival }}"
+          --test "${{ inputs.test }}" --dia "${{ inputs.dia }}"
+      - name: Guardar en el repo
+        run: |
+          git config user.name "contravolante-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add graficas/salida
+          git commit -m "Telemetría ${{ inputs.anio }} ${{ inputs.gp }} ${{ inputs.sesion }} (${{ inputs.piloto }})" || echo "Sin cambios"
+          git pull --rebase && git push
