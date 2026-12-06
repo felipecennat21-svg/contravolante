@@ -147,3 +147,8 @@ Siguiente paso: lanzar la Action sola al acabar cada sesión de 2027 (cron en Gi
 ## 16. Noticias: volumen y ritmo (decisión de Feleps, 6 dic 2026)
 
 Se publican todas las noticias importantes, sean del tipo que sean (declaraciones, entrevistas, anuncios, fichajes, sanciones, decisiones FIA, técnica, calendario), con prioridad para Alonso, Aston Martin y Honda. Mínimo dos noticias de F1 al día: si no hay nada importante de Alonso/Aston/Honda, las dos más importantes de la parrilla. Dos búsquedas hiperprofundas al día (pasada 1 por la mañana, pasada 2 desde las 19:37). Para que no vayan seguidas: al menos 2 horas entre publicaciones propias; lo que sobre se programa con tareas de un solo disparo, nunca entre las 0:00 y las 9:00. Sustituye al tope anterior de 3 publicaciones al día. El rigor no cambia: fuente citada, cifras en dos fuentes o la oficial, rumor etiquetado, nada repetido, imagen propia en cada post.
+
+## 17. Aprendizajes de X
+
+- 2026-12-06: Tras la carrera arrasan las citas textuales con vídeo de las cuentas de noticias: Fórmula Directa, «Antonelli CARGA contra Alonso», 488.000 vistas y 2.000 me gusta; Alonso sobre Cámara, 210.000 vistas. El gancho es un verbo fuerte en mayúsculas más la cita entre comillas. Nuestro post con esa misma cita (17:48) no lo usaba: en los titulares de declaraciones, verbo fuerte y cita literal, sin exagerar lo que se dijo.
+- 2026-12-06: Nachez98 («LE DIO REBUFO A VERSTAPPEN», 19:21, 2.000 me gusta, 200.000 vistas) gana dando la vuelta a la polémica a favor de Alonso. Nuestro hueco es meter en esos hilos el dato que nadie pone (sectores y speed trap de OpenF1). Primeras 3 respuestas con dato: medir en la siguiente pasada si traen vistas, me gusta o seguidores.
