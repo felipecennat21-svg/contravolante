@@ -285,8 +285,8 @@ def main():
                                    f"{gp} {a.anio} · vueltas limpias (fuera la 1.ª, entradas a boxes y neutralizaciones), en segundos")
             ax.plot(xr, yr, "o-", color=AZUL, ms=4, lw=1.5, label=rival)
             ax.plot(xp, yp, "o-", color=AMARILLO, ms=4, lw=1.8, label=piloto)
-            lo, hi = np.percentile(np.r_[yp, yr], [1, 99])
-            ax.set_ylim(lo - 0.5, hi + 0.5)  # serie de tiempos: el eje no parte de cero a propósito
+            lo, hi = np.r_[yp, yr].min(), np.r_[yp, yr].max()
+            ax.set_ylim(lo - 0.3, hi + 0.3)  # serie de tiempos: el eje no parte de cero a propósito
             ax.set_xlabel("Vuelta", fontsize=15); ax.grid(axis="y", color=LINEA)
             ax.legend(frameon=False, fontsize=15, labelcolor=TXT); ax.tick_params(labelsize=13)
             cerrar(fig, os.path.join(out, "ritmo.png"), FUENTE)
