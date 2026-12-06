@@ -10,7 +10,7 @@ Metas a 12 meses (se revisan cada trimestre; son ambiciosas a propósito):
 - Calidad: ninguna cifra publicada sin fuente; cualquier error corregido en menos de 24 h y anotado en la web.
 - Web: 24 informes de carrera de 2027 publicados como tarde el lunes siguiente; una mejora visible cada semana.
 - X: de 4 seguidores (2 dic 2026) a 100 en el test de febrero, 300 tras Mónaco (junio) y 1.000 en Abu Dabi 2027.
-- Medición: visitas de la web medidas desde diciembre (necesita Vercel Web Analytics, decisión de Feleps).
+- Medición: Vercel Web Analytics activo. Semana 1 (30 nov-6 dic): 8 visitantes, 11 páginas vistas, 5 llegan desde X (t.co). Limitación: las vistas por hash (#/...) cuentan todas como "/", así que aún no sabemos qué secciones se leen.
 
 ## 2. Lección del 2 de diciembre (no repetir)
 
@@ -62,7 +62,7 @@ Marzo–julio: informe por carrera, bot en directo, seguimiento de la evolución
 Agosto: balance de media temporada y lavado de cara de la web.
 Septiembre–diciembre: cobertura especial del GP de España en Madrid (10–12 sep); cierre de 2027 con anuario y balance del primer año del proyecto.
 
-Mejoras de la web en cola (una por semana, por orden): página por carrera; panel de Alonso vivo; tarjetas para compartir; archivo por etiquetas; RSS; página "En directo"; comparador de pilotos; telemetría con FastF1. Datos en JSON + comprobador: se hace en cuanto la tarea de web tenga escritura por git (son varios archivos y una Action; no es una mejora visible, así que no ocupa el turno semanal).
+Mejoras de la web en cola (una por semana, por orden): medir secciones (enviar a Vercel Analytics una página vista por cada cambio de hash, o pasar a rutas reales) para saber qué se lee; página por carrera; panel de Alonso vivo; tarjetas para compartir; archivo por etiquetas; RSS; página "En directo"; comparador de pilotos; telemetría con FastF1. Datos en JSON + comprobador: se hace en cuanto la tarea de web tenga escritura por git (son varios archivos y una Action; no es una mejora visible, así que no ocupa el turno semanal).
 Hechas: 3 dic, horario por sesión con cuenta atrás (tarjeta "Próxima cita": estado de cada sesión en hora peninsular y, al acabar Abu Dabi, pasa sola al test del 24 feb).
 
 ## 7. Sistema de tareas programadas
@@ -77,6 +77,7 @@ Existentes: diaria con recuperación (10:37–22:37), revisión semanal (domingo
 - Pendiente: portátil encendido con Chrome abierto y X iniciado, sobre todo el domingo 6 dic de 14:00 a 16:30 (hora de Madrid).
 - Hecho: Vercel Web Analytics activo; correcciones de los prompts aprobadas y aplicadas.
 - Opcional: dominio propio y 2FA en Vercel.
+- Pendiente (revisión del 6 dic): desde una tarea programada no puedo cambiar ni crear tareas sin su aprobación. Para aplicar los cambios de la semana, Feleps tiene que contestar en el chat de la revisión semanal ("aplica los cambios") o hacerlo él en sus tareas programadas: (1) nuevo prompt de la diaria con la clasificación final 2026 y tope de publicaciones; (2) tarea nueva para el test de Abu Dabi (mar 8 dic, 19:12).
 
 ## 9. Manual de operaciones
 
@@ -124,3 +125,11 @@ Datos por sectores y curvas: salen de telemetría (OpenF1: laps con duration_sec
 ### 13.1 Análisis de los últimos 127 posts de @Nachez98 (27 nov - 5 dic 2026, medido el 5 dic)
 Solo "me gusta" (las visualizaciones no se pudieron leer de forma fiable); incluye una semana de GP de Catar, así que es un periodo con mucha actividad. Cadencia: 127 posts en unos 8 días, unos 15 al día (26 el domingo de carrera, 22 el 3 dic), repartidos de 7:00 a 23:00 hora de Madrid. Formato: 219 caracteres de media, 3 líneas; el 75 % sin etiqueta de apertura, el resto con ÚLTIMA HORA, ATENCIÓN, OFICIAL u OJO; #F1 en el 30 %; crédito de fuente visible solo en 7 posts. Medios: 82 con foto (media 1.449 likes, mediana 983), 31 con vídeo (media 3.880, mediana 1.501), 13 solo texto (media 447, mediana 190): sin imagen rinde mucho menos. Lo más virales (de 8.000 a casi 25.000 likes) son clips de personalidad y humor de pilotos y paddock, no noticias técnicas. Posts que mencionan a Alonso: 31, media 1.345 likes; los que no mencionan a Alonso ni a Aston: media 2.242; Aston/Honda: media 929. Datos y telemetría: prácticamente ninguno (la cita de Alonso sobre ganar segundos en curva y perder segundos en recta tuvo 1.360 likes). Conclusión: su audiencia premia vídeo y personalidad; el hueco que él no cubre es el análisis con dato por sectores y curvas.
 Decisiones: (1) todo post lleva imagen o clip propio (nunca texto solo); (2) etiqueta OFICIAL/ÚLTIMA HORA solo si es literalmente cierto; (3) crédito de fuente siempre, más que él; (4) probar clips animados propios (gráfica de sectores o de velocidad por curva en mp4) para ganar el efecto vídeo sin usar material ajeno; (5) subir en fin de semana de carrera a 3-4 posts al día con calidad, no a 15; (6) el ángulo de Alonso "ganamos en curvas y perdemos en rectas" es nuestra serie de sectores.
+
+## 14. Revisiones semanales
+
+### Semana 1 (30 nov-6 dic, revisión del 6 dic)
+- X: 33 publicaciones (incluidas respuestas), 1.629 visualizaciones, 14 interacciones (0,9 por cada 100 vistas). Seguidores: 4 (igual que el 2 dic; meta 100 el 24 feb). Analítica avanzada de X: de pago (Premium), no accesible.
+- Por tipo (vistas medias): directos de carrera 132 (3 posts, solo texto); otros 53 (incluye el fijado, 160); vintage 43; gráficas de datos 40 (12 posts); encuestas 39; noticias 31; motor Honda 30. Interacción: casi nula en todo; vintage y encuesta algo mejor. Es una sola semana: nada es tendencia todavía. Hipótesis a vigilar: lo que va en directo (cuando la gente busca la carrera) multiplica las vistas.
+- Calidad: la gráfica del Mundial de las 16:51 del 6 dic quedó desfasada por la sanción de 5 s a Norris (Russell 294, no 292; Norris 284, no 286). Corregido en respuesta al post a las 21:46. El 6 dic se publicaron 13 piezas propias, más del doble del tope de ~6 del plan (riesgo con X). Los directos de mitad y final y los posts de las 18:48 y 19:04 no dejaron línea en el registro.
+- Tareas: diaria, web y Abu Dabi con run correcto. Cambios decididos (pendientes de aprobación de Feleps, ver §8): prompt de la diaria con datos finales de 2026, tope diario contado con with_replies, imagen obligatoria en todo post principal y corrección obligatoria tras decisiones de comisarios; tarea del test de Abu Dabi del 8 dic.
