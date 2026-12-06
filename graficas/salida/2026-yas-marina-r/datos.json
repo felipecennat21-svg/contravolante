@@ -3,26 +3,26 @@
  "anio": 2026,
  "sesion": "Carrera",
  "session_key": 11436,
- "piloto": "VER",
- "rival": "PIA",
- "vuelta_piloto": "1:27.335",
- "vuelta_rival": "1:28.070",
- "diferencia_s": -0.735,
+ "piloto": "ALO",
+ "rival": "ANT",
+ "vuelta_piloto": "1:29.172",
+ "vuelta_rival": "1:28.226",
+ "diferencia_s": 0.946,
  "fuente": "OpenF1 (F1 Live Timing)",
  "sectores_piloto_s": [
-  18.028,
-  36.734,
-  32.573
+  18.303,
+  37.816,
+  33.053
  ],
  "sectores_rival_s": [
   18.026,
-  36.998,
-  33.046
+  36.7,
+  33.5
  ],
  "sectores_diferencia_s": [
-  0.002,
-  -0.264,
-  -0.473
+  0.277,
+  1.116,
+  -0.447
  ],
  "punta_kmh": {
   "RUS": 340,
@@ -48,110 +48,110 @@
   "HUL": 313
  },
  "minisectores_ganados": {
-  "VER": 12,
-  "PIA": 13,
+  "ALO": 7,
+  "ANT": 18,
   "total": 25
  },
  "curvas": [
   {
    "curva": "1",
-   "min_piloto": 146,
-   "min_rival": 148,
-   "dif": -2
+   "min_piloto": 148,
+   "min_rival": 147,
+   "dif": 1
   },
   {
    "curva": "2",
-   "min_piloto": 238,
-   "min_rival": 234,
-   "dif": 4
+   "min_piloto": 239,
+   "min_rival": 246,
+   "dif": -7
   },
   {
    "curva": "3",
    "min_piloto": 249,
-   "min_rival": 256,
-   "dif": -7
+   "min_rival": 248,
+   "dif": 1
   },
   {
    "curva": "4",
-   "min_piloto": 263,
-   "min_rival": 265,
-   "dif": -2
+   "min_piloto": 261,
+   "min_rival": 268,
+   "dif": -7
   },
   {
    "curva": "5",
-   "min_piloto": 95,
-   "min_rival": 93,
-   "dif": 2
+   "min_piloto": 98,
+   "min_rival": 94,
+   "dif": 4
   },
   {
    "curva": "6",
-   "min_piloto": 66,
+   "min_piloto": 65,
    "min_rival": 62,
-   "dif": 4
-  },
-  {
-   "curva": "7",
-   "min_piloto": 66,
-   "min_rival": 62,
-   "dif": 4
-  },
-  {
-   "curva": "8",
-   "min_piloto": 213,
-   "min_rival": 211,
-   "dif": 2
-  },
-  {
-   "curva": "9",
-   "min_piloto": 157,
-   "min_rival": 154,
    "dif": 3
   },
   {
+   "curva": "7",
+   "min_piloto": 65,
+   "min_rival": 62,
+   "dif": 3
+  },
+  {
+   "curva": "8",
+   "min_piloto": 204,
+   "min_rival": 220,
+   "dif": -16
+  },
+  {
+   "curva": "9",
+   "min_piloto": 153,
+   "min_rival": 152,
+   "dif": 1
+  },
+  {
    "curva": "10",
-   "min_piloto": 255,
-   "min_rival": 253,
-   "dif": 2
+   "min_piloto": 239,
+   "min_rival": 251,
+   "dif": -12
   },
   {
    "curva": "11",
-   "min_piloto": 175,
-   "min_rival": 147,
-   "dif": 28
+   "min_piloto": 198,
+   "min_rival": 156,
+   "dif": 42
   },
   {
    "curva": "12",
-   "min_piloto": 99,
+   "min_piloto": 98,
    "min_rival": 99,
-   "dif": 0
+   "dif": -1
   },
   {
    "curva": "13",
-   "min_piloto": 121,
-   "min_rival": 127,
-   "dif": -6
+   "min_piloto": 102,
+   "min_rival": 100,
+   "dif": 2
   },
   {
    "curva": "14",
-   "min_piloto": 139,
-   "min_rival": 134,
-   "dif": 5
+   "min_piloto": 136,
+   "min_rival": 137,
+   "dif": -1
   },
   {
    "curva": "15",
-   "min_piloto": 242,
-   "min_rival": 237,
+   "min_piloto": 235,
+   "min_rival": 230,
    "dif": 5
   },
   {
    "curva": "16",
-   "min_piloto": 124,
-   "min_rival": 121,
-   "dif": 3
+   "min_piloto": 169,
+   "min_rival": 192,
+   "dif": -23
   }
  ],
  "ritmo_mediana_s": {
-  "VER": 89.22,
-  "PIA": 89.789
+  "ALO": 91.383,
+  "ANT": 89.137
  }
 }
