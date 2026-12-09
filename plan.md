@@ -55,7 +55,7 @@ Calendario del bot: diseño y código en diciembre–enero; pruebas en sombra co
 
 ## 6. Hoja de ruta
 
-Diciembre 2026: cerrar 2026 sin errores (clasificación final, informes 02 y 03, "Alonso contra todos"); seguir publicando desde el Chrome de Feleps (decisión suya del 2 dic; la API de X queda como plan B si X avisa o suspende); mover los datos de la web a archivos JSON con un comprobador automático; página de correcciones; tarjeta propia por informe al compartir en X.
+Diciembre 2026: cerrar 2026 sin errores (clasificación final, informes 02 y 03, "Alonso contra todos" (hecho el 9 dic)); seguir publicando desde el Chrome de Feleps (decisión suya del 2 dic; la API de X queda como plan B si X avisa o suspende); mover los datos de la web a archivos JSON con un comprobador automático; página de correcciones; tarjeta propia por informe al compartir en X.
 Enero 2027: plantilla de informe de carrera; calendario 2027 con horarios en hora peninsular en cuanto F1 los publique; panel de Alonso vivo (duelo con Stroll, puntos acumulados frente a 2026); bot en modo sombra.
 Febrero: presentación del AMR27 (pieza técnica propia); test de Baréin día a día; previa "2027 en 10 claves"; ensayo del bot.
 Marzo–julio: informe por carrera, bot en directo, seguimiento de la evolución de Honda (ronda 1 y la grande hacia Mónaco, ronda 8); 29 jul, Alonso cumple 46 (pieza de longevidad: puntuaría con 46 años, algo que no se ve desde Trintignant en 1964, a verificar entonces).
@@ -63,7 +63,7 @@ Agosto: balance de media temporada y lavado de cara de la web.
 Septiembre–diciembre: cobertura especial del GP de España en Madrid (10–12 sep); cierre de 2027 con anuario y balance del primer año del proyecto.
 
 Mejoras de la web en cola (una por semana, por orden): medir secciones (enviar a Vercel Analytics una página vista por cada cambio de hash, o pasar a rutas reales) para saber qué se lee; página por carrera; panel de Alonso vivo; tarjetas para compartir; archivo por etiquetas; RSS; página "En directo"; comparador de pilotos; telemetría con FastF1. Datos en JSON + comprobador: se hace en cuanto la tarea de web tenga escritura por git (son varios archivos y una Action; no es una mejora visible, así que no ocupa el turno semanal).
-Hechas: 3 dic, horario por sesión con cuenta atrás (tarjeta "Próxima cita": estado de cada sesión en hora peninsular y, al acabar Abu Dabi, pasa sola al test del 24 feb).
+Hechas: 3 dic, horario por sesión con cuenta atrás (tarjeta "Próxima cita": estado de cada sesión en hora peninsular y, al acabar Abu Dabi, pasa sola al test del 24 feb); 9 dic, «Alonso contra todos» (#/alonso-vs: duelos de clasificación, carrera y puntos con los 14 compañeros, enlazada desde portada y panel de Alonso; tweet con gráfica y enlace publicado).
 
 ## 7. Sistema de tareas programadas
 
@@ -87,6 +87,7 @@ Existentes: diaria con recuperación (10:37–22:37), revisión semanal (domingo
 - Comprobar producción: desde la propia web, `fetch('/?x='+Date.now(),{cache:'no-store'})` y buscar los textos nuevos (el shell no llega a vercel.app).
 - Probar la tarjeta de horarios en otro momento: añadir `?ahora=2026-12-05T14:20:00Z` a la URL (simula esa hora; sin el parámetro usa la hora real). Al preparar el siguiente fin de semana, cambiar el array `SES` y los textos de `prox-*` en index.html.
 - Grafía: "Baréin" (Fundéu) en toda la web.
+- Imagen a X cuando el PNG está solo en el contenedor (9 dic): dibujarla en canvas en una pestaña de contravolante.vercel.app (allí carga Fira Sans), copiarla al portapapeles con un botón pulsado con clic real (navigator.clipboard.write) y pegarla con Ctrl+V en el compositor de X, después del texto. La versión de referencia se genera igual con matplotlib en graficas/.
 - Gráficas: matplotlib, 1600x900, fondo #0e1115, texto #ece8df, gris #9aa3ad, amarillo #ffb81c (Alonso), azul #338ced, eje desde cero, pie "Contravolante · contravolante.vercel.app".
 
 ## 10. Herramientas que aprovechar (el origen de todo esto)
