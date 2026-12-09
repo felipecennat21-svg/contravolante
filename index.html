@@ -293,6 +293,51 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
 }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 @media print { .top, .estado, footer nav { display: none; } body { background: #fff; color: #000; } }
+/* Alonso contra todos */
+.subnav { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 8px; padding-top: 28px; }
+.subnav a { font-size: 14.5px; padding: 7px 14px; border: 1px solid var(--linea2); border-radius: 999px; color: var(--hueso); text-decoration: none; }
+.subnav a:hover { border-color: var(--niebla); }
+.subnav a[aria-current="page"] { background: var(--senal); border-color: var(--senal); color: var(--asfalto); font-weight: 600; }
+.subnav + .pad-top { padding-top: 24px; }
+.av-pct { display: grid; gap: 7px; }
+.av-pct .r { display: grid; grid-template-columns: 190px 1fr 104px; gap: 12px; align-items: center; font-size: 14.5px; }
+.av-pct .r b { font-weight: 600; }
+.av-pct .r small { color: var(--niebla); margin-left: 6px; }
+.av-pct .tr { position: relative; height: 18px; background: var(--superficie2); border-radius: 3px; }
+.av-pct .tr i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--senal); border-radius: 0 3px 3px 0; }
+.av-pct .tr .m50 { position: absolute; left: 50%; top: -4px; bottom: -4px; border-left: 1px dashed var(--niebla); }
+.av-pct .v { font-variant-numeric: tabular-nums; text-align: right; color: var(--niebla); }
+.av-pct .v b { color: var(--hueso); }
+.av-eje { display: grid; grid-template-columns: 190px 1fr 104px; gap: 12px; font-size: 12.5px; color: var(--niebla); margin-top: 4px; }
+.av-eje div { display: flex; justify-content: space-between; }
+.av-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+.av-card h3 { margin: 0; }
+.av-card .sub { color: var(--niebla); font-size: 14px; margin: 2px 0 14px; }
+.av-m { margin-bottom: 12px; }
+.av-m .t { font-size: 12.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--niebla); font-weight: 600; margin-bottom: 4px; }
+.av-m .b { display: grid; grid-template-columns: 74px 1fr 38px; gap: 8px; align-items: center; font-size: 13.5px; margin-bottom: 3px; }
+.av-m .b .k { height: 12px; background: var(--superficie2); border-radius: 3px; overflow: hidden; }
+.av-m .b .k i { display: block; height: 100%; background: var(--azul); border-radius: 0 3px 3px 0; }
+.av-m .b.a .k i { background: var(--senal); }
+.av-m .b span:last-child { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.av-m .x { font-size: 12.5px; color: var(--niebla); }
+.av-tab { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; margin-top: 6px; }
+.av-tab th, .av-tab td { padding: 4px 6px; border-bottom: 1px solid var(--linea); text-align: right; }
+.av-tab th:first-child, .av-tab td:first-child { text-align: left; }
+.av-tab th { color: var(--niebla); font-weight: 500; font-size: 12.5px; }
+.av-nota { font-size: 13.5px; color: var(--niebla); border-left: 3px solid var(--azul); padding: 2px 0 2px 10px; margin: 12px 0 0; }
+.av-nota.disc { border-left-color: var(--senal); }
+.av-nota b { color: var(--hueso); }
+.av-concl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.av-concl .num { font-family: var(--display); font-weight: 700; font-size: 40px; line-height: 1; color: var(--senal); margin-bottom: 8px; }
+.av-lectura { margin-top: 20px; }
+.av-lectura .kicker { color: var(--azul); }
+@media (max-width: 800px) {
+  .av-pct .r, .av-eje { grid-template-columns: 112px 1fr 76px; gap: 8px; font-size: 13px; }
+  .av-pct .r small { display: block; margin: 0; }
+  .av-concl { grid-template-columns: 1fr; }
+  .av-grid { grid-template-columns: 1fr; }
+}
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -382,7 +427,7 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
         <p class="kicker">Fernando Alonso · Aston Martin Honda</p>
         <h2>Un año de reconstrucción, con la mirada en 2027</h2>
         <p class="muted" style="margin:0 0 16px;max-width:56ch">Abandonos en Australia y China, primer punto en Mónaco, chasis nuevo en Hungría, motor Honda nuevo en Zandvoort y un octavo puesto en Sepang. Lo que importa de verdad es lo que viene.</p>
-        <a class="btn" href="#/alonso">Ver el panel de Alonso</a>
+        <a class="btn" href="#/alonso">Ver el panel de Alonso</a> &nbsp; <a class="btn ghost" href="#/alonso-vs">Alonso contra todos</a>
       </div>
     </div>
   </section>
@@ -1106,6 +1151,7 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
 
 <!-- ========== ALONSO ========== -->
 <div data-view="alonso" hidden>
+  <nav class="subnav" aria-label="Secciones de Alonso"><a href="#/alonso" aria-current="page">Panel 2026</a><a href="#/alonso-vs">Alonso contra todos</a></nav>
   <div class="pad-top">
     <p class="kicker">Aston Martin · Honda</p>
     <h1>Fernando Alonso</h1>
@@ -1127,7 +1173,88 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
     <div class="lista" id="alonso-fechas"></div>
     <p class="nota read">Lo que hay que mirar: el primer dato verificable de 2027 no será el motor en el banco, sino la primera clasificación del año.</p>
   </section>
+  <section class="sec">
+    <div class="banda">
+      <div class="gran">76 %<small>clasificaciones ganadas</small></div>
+      <div>
+        <p class="kicker">Hemeroteca · 2001-2026</p>
+        <h2>Alonso contra todos</h2>
+        <p class="muted" style="margin:0 0 16px;max-width:56ch">Sus 14 compañeros de equipo, de Marques a Stroll: clasificación, carrera y puntos, duelo a duelo.</p>
+        <a class="btn" href="#/alonso-vs">Ver los 14 duelos</a>
+      </div>
+    </div>
+  </section>
   <p style="margin-top:32px"><a href="#/informe-02">El año de Alonso en cifras, en el informe 02</a> · <a href="#/informe-03">su telemetría, en el informe técnico 03</a> · <a href="#/informe-01">informe 01</a></p>
+</div>
+
+<!-- ========== ALONSO CONTRA TODOS ========== -->
+<div data-view="alonso-vs" hidden>
+  <nav class="subnav" aria-label="Secciones de Alonso"><a href="#/alonso">Panel 2026</a><a href="#/alonso-vs" aria-current="page">Alonso contra todos</a></nav>
+  <div class="pad-top">
+    <p class="kicker">Alonso · 2001-2026 · 9 de diciembre de 2026</p>
+    <h1>Alonso contra todos</h1>
+    <p class="lead read">Catorce compañeros de equipo en 26 temporadas, de Tarso Marques en Minardi a Lance Stroll en Aston Martin. El primer rival de un piloto es el que lleva el mismo coche, así que aquí están todos los duelos: clasificación, carrera y puntos, carrera a carrera y contados con el mismo método.</p>
+  </div>
+  <div class="tiles">
+    <div class="tile alonso"><div class="num">342-108</div><div class="lab">duelos de clasificación (76 % para Alonso)</div></div>
+    <div class="tile"><div class="num">223-65</div><div class="lab">duelos de carrera cuando acabaron los dos (77 %)</div></div>
+    <div class="tile"><div class="num">451</div><div class="lab">Grandes Premios con compañero</div></div>
+    <div class="tile"><div class="num">2</div><div class="lab">compañeros que le ganaron en clasificación: Trulli y Hamilton</div></div>
+  </div>
+
+  <section class="sec">
+    <div class="sec-head"><h2>Clasificaciones ganadas, compañero a compañero</h2></div>
+    <p class="muted read">Porcentaje de duelos de clasificación que ganó Alonso contra cada compañero, por orden cronológico. La línea discontinua marca el 50 %: por debajo, el compañero le ganó.</p>
+    <div class="card"><div class="av-pct" id="av-pct" role="list" aria-label="Porcentaje de clasificaciones ganadas por Alonso contra cada compañero"></div>
+      <div class="av-eje" aria-hidden="true"><span></span><div><span>0 %</span><span>50 %</span><span>100 %</span></div><span></span></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><h2>Tres conclusiones</h2></div>
+    <div class="av-concl">
+      <div class="card"><div class="num">2 de 14</div><p style="margin:0">Solo dos compañeros acabaron por delante en el cara a cara de clasificación: Jarno Trulli (15-16 para Alonso en 2003-2004) y Lewis Hamilton (8-9 en 2007). Ocon se quedó a dos (23-21).</p></div>
+      <div class="card"><div class="num">0 de 14</div><p style="margin:0">Ningún compañero terminó más veces por delante en carrera cuando acabaron los dos. Los más cercanos: Ocon (17-16), Trulli y Hamilton (los dos 9-6) y Button (11-8).</p></div>
+      <div class="card"><div class="num">24-0</div><p style="margin:0">Contra Stroll en 2025, su temporada más larga sin perder una clasificación. Antes ya había cerrado años en blanco contra Piquet (18-0 en 2008) y Vandoorne (21-0 en 2018).</p></div>
+    </div>
+    <p class="muted read" style="margin-top:16px;font-size:15px">Y en puntos, contando solo las carreras que compartieron: solo le superaron Trulli en 2004 (46-45), Button en 2015 (16-11) y Ocon en 2022 (92-81). Con Hamilton empató: 109-109.</p>
+    <div class="card av-lectura read">
+      <p class="kicker">Mi lectura · opinión</p>
+      <p style="margin:0">Los dos que le ganan a una vuelta le pillaron en los extremos: un Trulli especialista en la vuelta rápida en los dos primeros años de Alonso en Renault y un Hamilton novato que salió como un cohete en el año más raro de su carrera. Lo de Stroll (83-10) dice más de la distancia entre los dos que de Alonso. El dato que de verdad mide su segunda vida es Ocon: 44 duelos casi a la par rondando los 40 años. Bajar el listón no es lo suyo; con su edad, mantenerlo ya es noticia.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><h2>Los 14 compañeros</h2></div>
+    <p class="muted read">Barras desde cero en la misma escala dentro de cada ficha: Alonso en amarillo, su compañero en azul. «Sin duelo» son las carreras que no cuentan (abandono, no salida o descalificación de uno de los dos). Las notas amarillas marcan cifras en las que las fuentes no coinciden.</p>
+    <div class="av-grid" id="av-fichas"></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><h2>Cómo está contado</h2></div>
+    <div class="read">
+      <p><b>Clasificación.</b> Gana el que queda por delante en la clasificación del Gran Premio, antes de sanciones de parrilla (la pole de Alonso en Hungría 2007 cuenta como suya). Si uno no marca tiempo o no puede salir a la sesión, el duelo es para el otro. No cuenta si uno fue excluido de la sesión (Alonso en Canadá 2001). Las clasificaciones Sprint no entran.</p>
+      <p><b>Carrera.</b> Solo cuenta cuando los dos ven la bandera a cuadros, aunque sea doblados. Si uno abandona (aunque figure clasificado por distancia recorrida), no sale o es descalificado, no hay duelo. Las sanciones de tiempo ya están dentro del resultado oficial. Las carreras Sprint no entran.</p>
+      <p><b>Puntos.</b> Los de Gran Premio y Sprint en las carreras que compartieron, según el resultado oficial. En temporadas completas coincide con el total del año; con Marques, Yoong, Trulli, Villeneuve, Piquet (2009) y Grosjean es solo lo sumado en sus carreras juntos. No entran las carreras que Alonso se perdió (Australia 2015, Baréin 2016 y Mónaco 2017).</p>
+      <p><b>Fuentes.</b> Los duelos están calculados carrera a carrera con los resultados oficiales recopilados por F1DB. Los totales de los 14 compañeros coinciden con los de BigDataF1, y la clasificación de 2023 a 2026, con F1.com, Crash, Sky y PlanetF1. Muchos medios cuentan los abandonos en el duelo de carrera, así que sus cifras de carrera salen más altas: no es un error, es otro método. Donde una tercera fuente (RaceValue) da otra cifra, va en nota. Datos cerrados el 9 de diciembre de 2026, tras Abu Dabi.</p>
+    </div>
+  </section>
+
+  <section class="fuentes sec">
+    <h3 style="color:var(--hueso)">Fuentes</h3>
+    <ol>
+      <li><a href="https://github.com/f1db/f1db">F1DB, base de datos abierta de resultados de F1 (clasificación y carrera de cada Gran Premio, 2001-2026)</a></li>
+      <li><a href="https://www.bigdataf1.com/drivers/fernando-alonso/h2h">BigDataF1, Fernando Alonso: cara a cara con sus compañeros</a></li>
+      <li><a href="https://racevalue.com/fernando-alonso/">RaceValue, Fernando Alonso: estadísticas y cara a cara</a></li>
+      <li><a href="https://www.formula1.com/en/latest/article/in-numbers-the-qualifying-and-race-head-to-heads-between-team-mates-so-far-in-2026.D8AYcVEPGOs8OjIiVisZw">Formula1.com, cara a cara de compañeros en 2026 (7 dic 2026)</a></li>
+      <li><a href="https://www.crash.net/f1/feature/1088207/1/who-came-out-top-definitive-f1-2025-teammate-head-heads">Crash.net, cara a cara definitivos de 2025</a></li>
+      <li><a href="https://www.skysports.com/f1/news/12028/13274967/f1-final-2024-team-mate-qualifying-and-race-head-to-head-scores-featuring-lewis-hamilton-vs-george-russell-and-more">Sky Sports, cara a cara finales de 2024</a></li>
+      <li><a href="https://www.planetf1.com/news/f1-2023-head-to-head-qualifying-race-stats">PlanetF1, cara a cara de 2023</a></li>
+      <li><a href="https://crash.net/f1/results/1112212/1/formula-1-2026-final-world-championship-standings">Crash.net, clasificación final del Mundial 2026</a></li>
+      <li><a href="https://www.the-race.com/formula-1/mark-hughes-how-f1-greats-compare-to-team-mates">The Race, Mark Hughes: cómo se comparan los grandes con sus compañeros</a></li>
+    </ol>
+  </section>
+  <p style="margin-top:32px"><a href="#/alonso">Volver al panel de Alonso</a> · <a href="#/informe-02">el año 2026 de Alonso, en el informe 02</a></p>
 </div>
 
 </main>
@@ -1429,8 +1556,8 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
   window.addEventListener("hashchange", progreso);
 
   /* Rutas */
-  var VISTAS = ["inicio", "informes", "informe-01", "informe-02", "informe-03", "tecnico", "tecnico-01", "vintage", "vintage-01", "vintage-02", "clasificacion", "calendario", "alonso"];
-  var TIT = {inicio:"Informes de Fórmula 1", informes:"Informes", "informe-01":"Informe 01", "informe-02":"Informe 02 · Cierre de 2026", "informe-03":"Informe 03 · Telemetría de Alonso en Abu Dabi", tecnico:"Técnico", "tecnico-01":"Técnico 01 · Reglamento 2026", vintage:"Invierno vintage", "vintage-01":"Vintage 01 · Anderstorp", "vintage-02":"Vintage 02 · El amortiguador de masas", clasificacion:"Clasificación", calendario:"Calendario 2027", alonso:"Fernando Alonso"};
+  var VISTAS = ["inicio", "informes", "informe-01", "informe-02", "informe-03", "tecnico", "tecnico-01", "vintage", "vintage-01", "vintage-02", "clasificacion", "calendario", "alonso", "alonso-vs"];
+  var TIT = {inicio:"Informes de Fórmula 1", informes:"Informes", "informe-01":"Informe 01", "informe-02":"Informe 02 · Cierre de 2026", "informe-03":"Informe 03 · Telemetría de Alonso en Abu Dabi", tecnico:"Técnico", "tecnico-01":"Técnico 01 · Reglamento 2026", vintage:"Invierno vintage", "vintage-01":"Vintage 01 · Anderstorp", "vintage-02":"Vintage 02 · El amortiguador de masas", clasificacion:"Clasificación", calendario:"Calendario 2027", alonso:"Fernando Alonso", "alonso-vs":"Alonso contra todos"};
   function go(h) { if (location.hash !== h) location.hash = h; else ruta(); }
   function ruta() {
     var v = (location.hash || "#/").replace(/^#\/?/, "") || "inicio";
@@ -1443,6 +1570,46 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
   }
   window.addEventListener("hashchange", ruta);
   ruta();
+})();
+</script>
+<script>
+(function () {
+  var AVS = [{"id":"tarso-marques","n":"Tarso Marques","eq":"Minardi","t":[[2001,14,12,1,2,0,0,0]],"nota":"Canadá 2001 no cuenta en clasificación: Alonso figura como excluido de la sesión. En Australia Marques figura sin tiempo clasificado y cuenta para Alonso. Ojo: según Mark Hughes (The Race), los dos Minardi no llevaban la misma especificación, así que este duelo vale poco.","disc":false},{"id":"alex-yoong","n":"Alex Yoong","eq":"Minardi","t":[[2001,3,3,0,1,0,0,0]],"nota":"","disc":false},{"id":"jarno-trulli","n":"Jarno Trulli","eq":"Renault","t":[[2003,16,8,8,5,2,55,33],[2004,15,7,8,4,4,45,46]],"nota":"RaceValue le da a Trulli 13-15 en clasificación; F1DB y BigDataF1 coinciden en 15-16. Trulli dejó Renault tras Monza 2004.","disc":true},{"id":"jacques-villeneuve","n":"Jacques Villeneuve","eq":"Renault","t":[[2004,3,2,1,3,0,14,0]],"nota":"Solo las tres últimas carreras de 2004 (China, Japón y Brasil).","disc":false},{"id":"giancarlo-fisichella","n":"Giancarlo Fisichella","eq":"Renault","t":[[2005,19,14,5,10,3,133,58],[2006,18,12,6,13,2,134,72]],"nota":"","disc":false},{"id":"lewis-hamilton","n":"Lewis Hamilton","eq":"McLaren","t":[[2007,17,8,9,9,6,109,109]],"nota":"RaceValue da 7-10 en clasificación; F1DB y BigDataF1, 8-9. Hungría 2007 cuenta para Alonso: hizo la pole y la sanción le retrasó en la parrilla, pero contamos la clasificación, no la parrilla. Empataron a 109 puntos.","disc":true},{"id":"nelson-piquet-jr","n":"Nelson Piquet Jr.","eq":"Renault","t":[[2008,18,18,0,6,2,61,19],[2009,10,9,1,6,1,13,0]],"nota":"Piquet corrió con Alonso hasta Hungría 2009.","disc":false},{"id":"romain-grosjean","n":"Romain Grosjean","eq":"Renault","t":[[2009,7,7,0,4,0,13,0]],"nota":"Desde Valencia 2009 hasta el final de ese año.","disc":false},{"id":"felipe-massa","n":"Felipe Massa","eq":"Ferrari","t":[[2010,19,15,4,13,3,252,144],[2011,19,15,4,13,2,257,118],[2012,20,17,3,17,0,278,122],[2013,19,11,8,15,1,242,112]],"nota":"Mónaco 2010 cuenta para Massa (Alonso no pudo clasificar tras su accidente en Libres 3) y Mónaco 2013, para Alonso (Massa tampoco pudo clasificar tras su accidente). RaceValue da 56-18.","disc":true},{"id":"kimi-raikkonen","n":"Kimi Räikkönen","eq":"Ferrari","t":[[2014,19,16,3,15,1,161,55]],"nota":"","disc":false},{"id":"jenson-button","n":"Jenson Button","eq":"McLaren","t":[[2015,18,10,8,4,4,11,16],[2016,20,15,5,7,4,54,21]],"nota":"Cinco clasificaciones en las que uno no marcó tiempo (tres de Button y dos de Alonso) cuentan para el otro. RaceValue da 22-11, sin contarlas. Alonso se perdió Australia 2015 (le sustituyó Magnussen): esa carrera no entra.","disc":true},{"id":"stoffel-vandoorne","n":"Stoffel Vandoorne","eq":"McLaren","t":[[2017,19,16,3,5,1,17,13],[2018,21,21,0,9,1,50,12]],"nota":"Alonso se perdió Baréin 2016 (debut de Vandoorne en su lugar) y Mónaco 2017 (estaba en las 500 Millas de Indianápolis): esas carreras no entran. RaceValue da 28-12 en clasificación; F1DB y BigDataF1, 37-3.","disc":true},{"id":"esteban-ocon","n":"Esteban Ocon","eq":"Alpine","t":[[2021,22,11,11,9,9,81,74],[2022,22,12,10,8,7,81,92]],"nota":"Miami 2022 cuenta para Alonso: Ocon no salió a clasificar tras su accidente en Libres 3. RaceValue da 22-21.","disc":true},{"id":"lance-stroll","n":"Lance Stroll","eq":"Aston Martin","t":[[2023,22,19,3,14,2,206,74],[2024,24,19,5,14,5,70,24],[2025,24,24,0,13,3,56,33],[2026,23,21,2,4,2,7,0]],"nota":"La clasificación coincide con F1.com (2026: 21-2), Crash (2025: 24-0), Sky (2024: 19-5) y PlanetF1 (2023: 19-3). En carrera esos medios cuentan también los abandonos: F1.com da 12-4 en 2026, nosotros 4-2 porque solo hubo seis carreras en las que acabaron los dos. Zandvoort 2025 y Australia y España 2026: Stroll sin tiempo, cuentan para Alonso.","disc":true}];
+  function sum(t, i) { return t.reduce(function (a, r) { return a + r[i]; }, 0); }
+  function yrs(t) { var a = t[0][0], b = t[t.length - 1][0]; return a === b ? String(a) : a + "-" + b; }
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  var pct = document.getElementById("av-pct"), fichas = document.getElementById("av-fichas");
+  if (!pct || !fichas) return;
+  var hp = "", hf = "";
+  AVS.forEach(function (c) {
+    var qa = sum(c.t, 2), qt = sum(c.t, 3), ra = sum(c.t, 4), rt = sum(c.t, 5), pa = sum(c.t, 6), pt = sum(c.t, 7), n = sum(c.t, 1);
+    var p = Math.round(qa / (qa + qt) * 100), ape = c.n.split(" ").slice(-1)[0];
+    if (c.n === "Nelson Piquet Jr.") ape = "Piquet";
+    hp += '<div class="r" role="listitem"><span><b>' + esc(c.n) + '</b><small>' + yrs(c.t) + '</small></span>' +
+      '<div class="tr"><i style="width:' + p + '%"></i><span class="m50"></span></div>' +
+      '<span class="v"><b>' + p + ' %</b> · ' + qa + '-' + qt + '</span></div>';
+    function bars(tit, a, b, extra) {
+      var m = Math.max(a, b, 1);
+      return '<div class="av-m"><div class="t">' + tit + '</div>' +
+        '<div class="b a"><span>Alonso</span><div class="k"><i style="width:' + (a / m * 100) + '%"></i></div><span>' + a + '</span></div>' +
+        '<div class="b"><span>' + esc(ape) + '</span><div class="k"><i style="width:' + (b / m * 100) + '%"></i></div><span>' + b + '</span></div>' +
+        (extra ? '<div class="x">' + extra + '</div>' : '') + '</div>';
+    }
+    var sd = n - ra - rt;
+    var tab = "";
+    if (c.t.length > 1) {
+      tab = '<table class="av-tab"><thead><tr><th>Año</th><th>GP</th><th>Clasif.</th><th>Carrera</th><th>Puntos</th></tr></thead><tbody>' +
+        c.t.map(function (r) { return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '-' + r[3] + '</td><td>' + r[4] + '-' + r[5] + '</td><td>' + r[6] + '-' + r[7] + '</td></tr>'; }).join("") +
+        '</tbody></table>';
+    }
+    hf += '<article class="card av-card"><h3>' + esc(c.n) + '</h3><p class="sub">' + esc(c.eq) + ' · ' + yrs(c.t) + ' · ' + n + ' GP juntos</p>' +
+      bars("Clasificación", qa, qt) +
+      bars("Carrera (acabando los dos)", ra, rt, sd + " sin duelo") +
+      bars("Puntos en esas carreras", pa, pt) + tab +
+      (c.nota ? '<p class="av-nota' + (c.disc ? ' disc' : '') + '"><b>' + (c.disc ? 'Nota (fuentes que discrepan): ' : 'Nota: ') + '</b>' + esc(c.nota) + '</p>' : '') +
+      '</article>';
+  });
+  pct.innerHTML = hp; fichas.innerHTML = hf;
 })();
 </script>
 </body>
