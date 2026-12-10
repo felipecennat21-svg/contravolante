@@ -225,6 +225,19 @@ figcaption { color: var(--niebla); font-size: 14px; margin-top: 10px; }
 .detalle { margin-top: 20px; border-color: var(--senal); }
 .detalle h3 { font-size: 28px; }
 .detalle .meta { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 12px; }
+.gp .hr { color: var(--hueso); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.gp .hr.mad { color: var(--azul); }
+.hor { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; margin: 4px 0 10px; font-size: 15.5px; }
+.hor th { text-align: left; font-family: var(--display); font-weight: 600; font-size: 12.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--niebla); padding: 6px 8px; border-bottom: 1px solid var(--linea2); }
+.hor td { padding: 9px 8px; border-bottom: 1px solid var(--linea); vertical-align: baseline; }
+.hor td b { font-family: var(--display); font-size: 19px; font-weight: 700; margin-left: 4px; }
+.hor tr.c td b { color: var(--senal); }
+.hor tr.mad td b { color: var(--azul); }
+.hor .tg { display: inline-block; margin-left: 8px; font-size: 11.5px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--azul); border: 1px solid var(--azul); border-radius: 4px; padding: 0 6px; vertical-align: 2px; }
+.hor td.l { color: var(--niebla); font-size: 14px; }
+.hor .lm { display: none; }
+@media (max-width: 560px) { .hor th:nth-child(3), .hor td.l { display: none; } .hor td b { font-size: 17px; } .hor .tg { margin-left: 4px; } .hor .lm { display: block; color: var(--niebla); font-size: 13px; } }
+.nota-act { border-left: 3px solid var(--senal); padding: 8px 0 8px 14px; background: rgba(255,184,28,.06); border-radius: 0 6px 6px 0; }
 
 /* Informes */
 .listado { display: grid; gap: 14px; }
@@ -415,7 +428,7 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
       <div class="card">
         <p class="kicker">El tercer puesto</p>
         <div id="home-tercero"></div>
-        <p class="muted" style="font-size:14px;margin:12px 0 0">Clasificación final de F1.com. En constructores, Red Bull (485) superó a McLaren (484) tras la sanción a Norris; McLaren estudia pedir una revisión.</p>
+        <p class="muted" style="font-size:14px;margin:12px 0 0">Clasificación final de F1.com. En constructores, Red Bull (485) superó a McLaren (484) tras la sanción a Norris. McLaren pidió el 8 de diciembre la revisión de esa sanción; hasta que decidan los comisarios, el resultado sigue pendiente de ella.</p>
       </div>
     </div>
   </section>
@@ -610,6 +623,7 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
       <p><b>Pilotos.</b> Antes de la carrera, Russell tenía 282 puntos, Hamilton 275 y Norris 274. Russell sumó 12 (cuarto) y acabó con 294; Norris sumó 10 (quinto) y acabó con 284; Hamilton sumó 8 y acabó con 283. Sin la sanción, Norris habría sido cuarto (12 puntos, 286) y Russell quinto (10 puntos, 292): el tercer puesto del Mundial habría sido de Russell igualmente. Lo que cambió es que Norris sacó 1 punto a Hamilton en vez de 3.</p>
       <p><b>Qué pasó con Norris.</b> Según el documento de los comisarios publicado por F1.com, Russell completó un adelantamiento legítimo en la curva 6 y Norris se salió para evitar el choque. Volvió a la pista 1,1 s por delante, levantó durante siete curvas hasta quedarse a 0,3 s, y Russell lo pasó a la vuelta siguiente, pero los comisarios entendieron que eso no era ceder la posición: Norris había ganado una ventaja duradera. La sanción estándar se rebajó a cinco segundos porque intentó devolver parte del tiempo.</p>
       <p><b>Constructores.</b> McLaren se quedó en 484 puntos en lugar de 486 y pasó de tercera a cuarta; Red Bull terminó con 485. Según The Race, está en juego en torno a 10 millones de dólares de premios. McLaren dice que no está de acuerdo y evalúa pedir una revisión, para la que necesita presentar un elemento nuevo y relevante y tiene 96 horas desde la carrera, es decir, hasta este jueves 10 de diciembre. F1.com mantiene el resultado marcado como sujeto a un posible recurso.</p>
+      <p class="nota-act"><b>Actualización (10 dic).</b> McLaren presentó la petición de revisión el martes 8 de diciembre, dentro del plazo (F1.com y RACER). Primero los comisarios deciden si hay un elemento nuevo y relevante; solo entonces se revisa la sanción.</p>
       <p class="nota"><b>Mi lectura (opinión):</b> las directrices de este año dicen que quien se sale defendiendo debería ceder la posición, y Norris devolvió tiempo pero no el puesto, que es justo lo que se penaliza. Que fuera en las últimas vueltas de la última carrera y valiera un tercer puesto es lo que lo vuelve doloroso, no necesariamente injusto, aunque es normal que McLaren lo discuta.</p>
     </div>
     <figure><img src="graficas/informes/g02_constructores.png" alt="Barras horizontales del Mundial de constructores 2026: Mercedes 736, Ferrari 545, Red Bull 485, McLaren 484, Racing Bulls 116, Alpine 89, Haas 32, Audi 29, Williams 16, Aston Martin 7 y Cadillac 0" style="width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--linea)" loading="lazy"><figcaption>Mundial de constructores final. Red Bull, en amarillo, por un punto sobre McLaren. El recuadro discontinuo marca los 486 que habría sumado McLaren sin la sanción. Fuente: F1.com y The Race.</figcaption></figure>
@@ -642,6 +656,7 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
     <p>Las clasificaciones y el resultado son los oficiales de F1.com; las sumas están comprobadas a mano (por ejemplo, Mercedes 442 + 294 = 736, Ferrari 283 + 262 = 545, McLaren 284 + 200 = 484). Dos cifras de equipo no salen de sumar a sus pilotos tal como aparecen en la tabla (Red Bull 485 frente a 341 + 130 = 471, y Racing Bulls 116 frente a 91 + 38 + 1 = 130); la diferencia es de 14 puntos en los dos sentidos y no he podido comprobar el motivo. El orden Red Bull-McLaren lo confirman F1.com y The Race. Lo que es opinión va marcado como «mi lectura».</p>
     <ol>
       <li><a href="https://www.formula1.com/en/results/2026/drivers">Formula1.com: clasificación de pilotos 2026</a></li>
+      <li><a href="https://www.formula1.com/en/latest/article/mclaren-lodge-petition-against-norris-abu-dhabi-penalty.3aV6ewbzlCR1oqwJTaPZOK">Formula1.com: McLaren pide la revisión de la sanción a Norris (8 dic)</a></li>
       <li><a href="https://www.formula1.com/en/results/2026/team">Formula1.com: clasificación de equipos 2026</a></li>
       <li><a href="https://www.formula1.com/en/results/2026/races/1302/abu-dhabi/race-result">Formula1.com: resultado del GP de Abu Dabi</a></li>
       <li><a href="https://www.formula1.com/en/results/2026/races">Formula1.com: resultados de las 23 carreras</a></li>
@@ -770,7 +785,8 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
     <h2 id="t3-test">El test de postemporada, 8 de diciembre</h2>
     <div class="read">
       <p><b>Confirmado (programa).</b> Pirelli organiza el martes 8 una jornada colectiva de 9:00 a 18:00 hora local, es decir, de 6:00 a 15:00 en hora peninsular. Cada equipo pone un coche con pilotos oficiales a probar los neumáticos de 2027 (tres juegos de C3, C4 y C5, más uno de C6 y uno de intermedios) y otro con un piloto joven que usa los compuestos de este año. En Aston Martin ruedan Jak Crawford y el debutante Mari Boya; Alonso y Stroll no participan, ni tampoco Verstappen, Perez ni Bottas.</p>
-      <p><b>Aún sin datos.</b> Hoy es 7 de diciembre y el test no ha empezado. Actualizaré este informe con los tiempos y con lo que cuente Aston Martin cuando haya información verificable.</p>
+      <p class="nota-act"><b>Corrección (10 dic).</b> Aquí decíamos que Stroll no rodaba, como había anunciado el equipo. Al final sí lo hizo: por la tarde compartió con Crawford el coche de los neumáticos de 2027 (The Race y RACER).</p>
+      <p><b>Resultado (actualizado el 10 dic).</b> Hadjar (Red Bull) marcó el mejor tiempo del día, 1:24.870. En Aston Martin, Stroll fue 22.º (1:27.632, a 2,762 s), Boya 24.º (1:28.437, a 3,567 s, en 122 vueltas en su debut) y Crawford 26.º (1:29.406, a 4,536 s), de 27 pilotos. <b>Mi lectura:</b> con programas distintos y dos generaciones de neumáticos en pista, el cronómetro de un test dice poco; lo que vale para Boya son los kilómetros.</p>
     </div>
   </section>
 
@@ -804,6 +820,9 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
       <li><a href="https://www.the-race.com/formula-1/both-aston-martin-race-drivers-to-skip-abu-dhabi-f1-test/">The Race: Alonso y Stroll no ruedan en el test</a></li>
       <li><a href="https://press.pirelli.com/pirelli-finalises-the-2027-tyre-range/">Pirelli: gama de neumáticos de 2027</a></li>
       <li><a href="https://press.pirelli.com/verstappen-takes-abu-dhabi-win-with-a-two-stop-strategy/">Pirelli: carrera y programa del test del 8 de diciembre</a></li>
+      <li><a href="https://formula1.com/en/latest/article/hadjar-fastest-for-red-bull-as-f1-season-concludes-with-abu-dhabi-test.6fp3zS6IW1BTDPc4oakenw">Formula1.com: Hadjar, el más rápido del test (y las 122 vueltas de Boya)</a></li>
+      <li><a href="https://www.autosport.com/f1/news/abu-dhabi-post-season-f1-test-red-bull-quickest-while-ferrari-suffers-engine-issue/10881568/">Autosport: tiempos completos del test</a></li>
+      <li><a href="https://www.the-race.com/formula-1/what-happened-in-end-of-season-f1-2026-test/">The Race: Stroll sí rueda en el test</a></li>
     </ol>
   </section>
 </div>
@@ -1110,7 +1129,7 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
   </div>
   <div class="card">
     <div id="tabla-clas"></div>
-    <p class="muted" style="font-size:14px;margin:14px 0 0">Puntos definitivos de F1.com tras el GP de Abu Dabi. Los 284 de Norris incluyen la sanción de cinco segundos; McLaren estudia pedir una revisión (plazo hasta el 10 de diciembre) y, hasta que se resuelva, el resultado figura como sujeto a recurso.</p>
+    <p class="muted" style="font-size:14px;margin:14px 0 0">Puntos definitivos de F1.com tras el GP de Abu Dabi. Los 284 de Norris incluyen la sanción de cinco segundos; McLaren pidió el 8 de diciembre la revisión de la sanción (artículo 14 del Código Deportivo) y, hasta que decidan los comisarios, el resultado figura como sujeto a ella. <i>Actualizado el 10 de diciembre.</i></p>
   </div>
   <section class="sec">
     <h2>Constructores: tercer puesto por un punto</h2>
@@ -1124,6 +1143,7 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
     <p class="kicker">Temporada 2027</p>
     <h1>Calendario</h1>
     <p class="lead read">24 Grandes Premios en 22 países y 10 fines de semana con Sprint. Empieza en Baréin el 12 de marzo y termina en Abu Dabi el 12 de diciembre. Vuelven Portugal y Turquía; se caen Países Bajos y Barcelona, y Madrid ya es el Gran Premio de España.</p>
+    <p class="read" style="margin:-8px 0 26px">Nuevo: horarios oficiales de carrera, clasificación y Sprint en <b>hora peninsular</b>. Toca un Gran Premio para verlos todos; en <span style="color:var(--azul);font-weight:600">azul</span>, los madrugones.</p>
   </div>
   <div class="tiles">
     <div class="tile"><div class="num">24</div><div class="lab">Grandes Premios</div></div>
@@ -1133,15 +1153,16 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
   </div>
   <div class="toolbar">
     <div class="seg" role="group" aria-label="Vista"><button type="button" data-vista="lista" aria-pressed="true">Lista</button><button type="button" data-vista="meses" aria-pressed="false">Meses</button></div>
-    <div class="chips" role="group" aria-label="Filtro"><button class="chip" type="button" data-filtro="todos" aria-pressed="true">Todos</button><button class="chip" type="button" data-filtro="sprint" aria-pressed="false">Solo Sprint</button></div>
+    <div class="chips" role="group" aria-label="Filtro"><button class="chip" type="button" data-filtro="todos" aria-pressed="true">Todos</button><button class="chip" type="button" data-filtro="sprint" aria-pressed="false">Solo Sprint</button><button class="chip" type="button" data-filtro="madrugon" aria-pressed="false">Madrugones</button></div>
   </div>
   <div id="cal-lista" class="lista"></div>
   <div id="cal-meses" class="meses" hidden></div>
   <div id="cal-detalle" class="card detalle" hidden></div>
   <section class="sec fuentes">
-    <p>Las fechas son las del calendario oficial anunciado el 16 de septiembre de 2026. Baréin y Arabia Saudí dependen de la situación en Oriente Medio (en 2026 Arabia Saudí se canceló y Baréin se corrió en Sepang) y Turquía está sujeta a la homologación de la FIA. Los test de pretemporada son del 24 al 27 de febrero en Baréin.</p>
+    <p>Las fechas son las del calendario oficial anunciado el 16 de septiembre de 2026. Los horarios, los oficiales que F1 publicó el 9 de diciembre de 2026 en hora local, pasados a hora peninsular con los cambios de hora de 2027 (28 de marzo y 31 de octubre). Baréin y Arabia Saudí dependen de la situación en Oriente Medio (en 2026 Arabia Saudí se canceló y Baréin se corrió en Sepang) y Turquía está sujeta a la homologación de la FIA. Los test de pretemporada son del 24 al 27 de febrero en Baréin.</p>
     <ol>
       <li><a href="https://www.formula1.com/en/racing/2027">Formula 1: calendario 2027</a></li>
+      <li><a href="https://www.formula1.com/en/latest/article/official-grand-prix-start-times-for-2027-f1-season-confirmed.1rQfmyNMmlfKoSXqRXuP6G">Formula 1: horarios oficiales de 2027 (9 dic 2026)</a></li>
       <li><a href="https://www.espn.com/story/_/id/49955561">ESPN: calendario 2027 con Sprints y circuitos</a></li>
       <li><a href="https://www.crash.net/f1/news/1104728/1/f1-reveals-24-round-2027-calendar-10-sprint-races-including-monaco">Crash.net: novedades del calendario 2027</a></li>
       <li><a href="https://www.mclaren.com/racing/formula-1/2026/2027-calendar-announced/">McLaren: calendario 2027</a></li>
@@ -1311,6 +1332,10 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
     {r:24, gp:"Abu Dabi", c:"Yas Marina", s:"2027-12-10", e:"2027-12-12", sp:1, n:"Cierre de temporada, con Sprint."}
   ];
   var TEST = {r:0, gp:"Test de pretemporada", c:"Sakhir (Baréin)", s:"2027-02-24", e:"2027-02-27", test:1};
+  /* Horarios 2027 de F1.com (9 dic 2026), pasados a hora peninsular: [fecha, día, hora peninsular, hora local, día local] */
+  var HR = {"1":{"c":["2027-03-14","dom","16:00","18:00","dom"],"q":["2027-03-13","sáb","17:00","19:00","sáb"],"s":["2027-03-13","sáb","13:00","15:00","sáb"]},"2":{"c":["2027-03-21","dom","19:00","21:00","dom"],"q":["2027-03-20","sáb","18:00","20:00","sáb"]},"3":{"c":["2027-04-04","dom","07:00","15:00","dom"],"q":["2027-04-03","sáb","07:00","16:00","sáb"],"s":["2027-04-03","sáb","03:00","12:00","sáb"]},"4":{"c":["2027-04-11","dom","08:00","15:00","dom"],"q":["2027-04-10","sáb","08:00","15:00","sáb"],"s":["2027-04-10","sáb","04:00","11:00","sáb"]},"5":{"c":["2027-04-18","dom","09:00","15:00","dom"],"q":["2027-04-17","sáb","10:00","16:00","sáb"]},"6":{"c":["2027-05-02","dom","22:00","16:00","dom"],"q":["2027-05-01","sáb","22:00","16:00","sáb"]},"7":{"c":["2027-05-23","dom","21:00","15:00","dom"],"q":["2027-05-22","sáb","22:00","16:00","sáb"],"s":["2027-05-22","sáb","18:00","12:00","sáb"]},"8":{"c":["2027-06-06","dom","15:00","15:00","dom"],"q":["2027-06-05","sáb","16:00","16:00","sáb"],"s":["2027-06-05","sáb","12:00","12:00","sáb"]},"9":{"c":["2027-06-20","dom","16:00","15:00","dom"],"q":["2027-06-19","sáb","17:00","16:00","sáb"]},"10":{"c":["2027-07-04","dom","16:00","15:00","dom"],"q":["2027-07-03","sáb","17:00","16:00","sáb"],"s":["2027-07-03","sáb","13:00","12:00","sáb"]},"11":{"c":["2027-07-11","dom","15:00","15:00","dom"],"q":["2027-07-10","sáb","16:00","16:00","sáb"]},"12":{"c":["2027-07-25","dom","15:00","15:00","dom"],"q":["2027-07-24","sáb","16:00","16:00","sáb"]},"13":{"c":["2027-08-01","dom","15:00","15:00","dom"],"q":["2027-07-31","sáb","16:00","16:00","sáb"]},"14":{"c":["2027-09-05","dom","15:00","15:00","dom"],"q":["2027-09-04","sáb","16:00","16:00","sáb"],"s":["2027-09-04","sáb","12:00","12:00","sáb"]},"15":{"c":["2027-09-12","dom","15:00","15:00","dom"],"q":["2027-09-11","sáb","16:00","16:00","sáb"]},"16":{"c":["2027-09-26","dom","13:00","15:00","dom"],"q":["2027-09-25","sáb","14:00","16:00","sáb"]},"17":{"c":["2027-10-03","dom","14:00","15:00","dom"],"q":["2027-10-02","sáb","15:00","16:00","sáb"]},"18":{"c":["2027-10-10","dom","14:00","20:00","dom"],"q":["2027-10-09","sáb","15:00","21:00","sáb"]},"19":{"c":["2027-10-24","dom","22:00","15:00","dom"],"q":["2027-10-23","sáb","23:00","16:00","sáb"]},"20":{"c":["2027-10-31","dom","21:00","14:00","dom"],"q":["2027-10-30","sáb","23:00","15:00","sáb"]},"21":{"c":["2027-11-07","dom","18:00","14:00","dom"],"q":["2027-11-06","sáb","19:00","15:00","sáb"],"s":["2027-11-06","sáb","15:00","11:00","sáb"]},"22":{"c":["2027-11-21","dom","05:00","20:00","sáb"],"q":["2027-11-20","sáb","05:00","20:00","vie"]},"23":{"c":["2027-12-05","dom","17:00","19:00","dom"],"q":["2027-12-04","sáb","19:00","21:00","sáb"],"s":["2027-12-04","sáb","15:00","17:00","sáb"]},"24":{"c":["2027-12-12","dom","14:00","17:00","dom"],"q":["2027-12-11","sáb","15:00","18:00","sáb"],"s":["2027-12-11","sáb","11:00","14:00","sáb"]}};
+  EV.forEach(function (e) { var h = HR[e.r]; e.h = h; e.mad = !!h && ["s","q","c"].some(function (k) { return h[k] && +h[k][2].slice(0, 2) < 9; }); });
+  function filt(e) { return filtro === "todos" || (filtro === "sprint" && e.sp) || (filtro === "madrugon" && e.mad); }
   var HOY = new Date(); HOY = new Date(Date.UTC(HOY.getFullYear(), HOY.getMonth(), HOY.getDate()));
   function dias(a, b) { return Math.round((a - b) / 86400000); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
@@ -1466,12 +1491,12 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
   var vista = "lista", filtro = "todos", sel = null;
   var proxR = (EV.filter(function (e) { return d(e.e) >= HOY; })[0] || {}).r;
   function pintaLista() {
-    var h = "", all = filtro === "todos" ? [TEST].concat(EV) : EV.filter(function (e) { return e.sp; });
+    var h = "", all = filtro === "todos" ? [TEST].concat(EV) : EV.filter(filt);
     all.forEach(function (e) {
       var pasa = d(e.e) < HOY;
       h += '<div class="gp' + (e.test ? " test" : "") + (pasa ? " pasa" : "") + (sel === e.r && !e.test ? " sel" : "") + (proxR === e.r ? " prox" : "") + '" data-r="' + e.r + '"' + (e.test ? "" : ' tabindex="0" role="button"') + '>' +
         '<span class="r">' + (e.test ? "T" : e.r) + '</span><span class="f">' + rango(e.s, e.e) + '<br><span class="c" style="font-family:var(--cuerpo);font-weight:400">' + (pasa ? "disputada" : (dias(d(e.s), HOY) > 0 ? "en " + dias(d(e.s), HOY) + " días" : "en curso")) + '</span></span>' +
-        '<span><span class="n">' + (e.test ? e.gp : "GP de " + e.gp) + '</span><br><span class="c">' + e.c + '</span></span>' +
+        '<span><span class="n">' + (e.test ? e.gp : "GP de " + e.gp) + '</span><br><span class="c">' + e.c + (e.h ? ' · <span class="hr' + (e.mad ? " mad" : "") + '">carrera ' + e.h.c[1] + ' ' + e.h.c[2] + '</span>' : "") + '</span></span>' +
         '<span>' + (proxR === e.r ? '<span class="badge amber">Próxima</span> ' : "") + (e.sp ? '<span class="badge">Sprint</span>' : "") + (e.test ? '<span class="badge grey">Test</span>' : "") + '</span></div>';
     });
     var el = document.getElementById("cal-lista"); el.innerHTML = h;
@@ -1485,7 +1510,7 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
     var h = "";
     for (var m = 1; m <= 11; m++) {
       var first = new Date(Date.UTC(2027, m, 1)), nd = new Date(Date.UTC(2027, m + 1, 0)).getUTCDate(), off = (first.getUTCDay() + 6) % 7;
-      var hay = EV.some(function (e) { return (filtro === "todos" || e.sp) && (d(e.s).getUTCMonth() === m || d(e.e).getUTCMonth() === m); }) || (m === 1 && filtro === "todos");
+      var hay = EV.some(function (e) { return filt(e) && (d(e.s).getUTCMonth() === m || d(e.e).getUTCMonth() === m); }) || (m === 1 && filtro === "todos");
       if (!hay) continue;
       h += '<div class="mes"><h3>' + MESES[m] + ' 2027</h3><div class="dias">';
       ["L","M","X","J","V","S","D"].forEach(function (x) { h += '<span class="dn">' + x + '</span>'; });
@@ -1493,7 +1518,7 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
       for (var day = 1; day <= nd; day++) {
         var t = Date.UTC(2027, m, day), cls = "", ev = null, r = "";
         if (filtro === "todos" && t >= d(TEST.s) && t <= d(TEST.e)) { cls = "test"; r = "0"; }
-        EV.forEach(function (e) { if ((filtro === "todos" || e.sp) && t >= d(e.s) && t <= d(e.e)) { ev = e; cls = (t === d(e.e).getTime() ? "carrera" : "fin") + (e.sp ? " sp" : ""); r = e.r; } });
+        EV.forEach(function (e) { if (filt(e) && t >= d(e.s) && t <= d(e.e)) { ev = e; cls = (t === d(e.e).getTime() ? "carrera" : "fin") + (e.sp ? " sp" : ""); r = e.r; } });
         if (cls) h += '<button type="button" class="' + cls + '" data-r="' + r + '" title="' + (ev ? "GP de " + ev.gp : TEST.gp) + '">' + day + '</button>';
         else h += '<span class="v">' + day + '</span>';
       }
@@ -1502,6 +1527,16 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
     var el = document.getElementById("cal-meses"); el.innerHTML = h;
     el.querySelectorAll("button[data-r]").forEach(function (b) { b.addEventListener("click", function () { var r = +b.dataset.r; if (r) selecciona(r); }); });
   }
+  function horario(e) {
+    if (!e.h) return "";
+    var N = {s: "Sprint", q: "Clasificación", c: "Carrera"}, h = '<table class="hor"><thead><tr><th>Sesión</th><th>Hora peninsular</th><th>Hora local</th></tr></thead><tbody>';
+    ["s", "q", "c"].forEach(function (k) {
+      var x = e.h[k]; if (!x) return;
+      var p = x[0].split("-"), m = +x[2].slice(0, 2) < 9, nch = +x[2].slice(0, 2) >= 22;
+      h += '<tr class="' + k + (m ? " mad" : "") + '"><td>' + N[k] + '</td><td>' + x[1] + ' ' + (+p[2]) + ' ' + MESC[+p[1] - 1] + ' <b>' + x[2] + '</b>' + (m ? '<span class="tg">madrugón</span>' : nch ? '<span class="tg" style="color:var(--niebla);border-color:var(--linea2)">noche</span>' : "") + '<span class="lm">hora local: ' + x[4] + ' ' + x[3] + '</span></td><td class="l">' + x[4] + ' ' + x[3] + '</td></tr>';
+    });
+    return h + '</tbody></table><p class="muted" style="font-size:13.5px;margin:0 0 10px">Hora peninsular (en Canarias, una menos). Horarios oficiales de F1.com; los libres y la clasificación al Sprint aún no figuran en esa tabla.</p>';
+  }
   function selecciona(r, scroll) {
     sel = r;
     var e = EV.filter(function (x) { return x.r === r; })[0]; if (!e) return;
@@ -1509,6 +1544,7 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
     var h = '<p class="kicker" style="margin-bottom:4px">Ronda ' + e.r + ' de 24</p><h3>Gran Premio de ' + e.gp + '</h3><div class="meta">' +
       '<span class="badge amber">' + rango(e.s, e.e) + ' 2027</span>' + (e.sp ? '<span class="badge">Fin de semana con Sprint</span>' : "") + '<span class="badge grey">' + e.c + '</span></div>' +
       (e.n ? '<p style="margin:0 0 8px">' + e.n + '</p>' : "") +
+      horario(e) +
       '<p class="muted" style="margin:0">' + (dd > 0 ? "Faltan " + dd + " días para la carrera." : "Ya disputada o en curso.") + '</p>';
     var box = document.getElementById("cal-detalle"); box.innerHTML = h; box.hidden = false;
     if (vista === "lista") pintaLista();
@@ -1567,6 +1603,8 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
     document.querySelectorAll("[data-nav]").forEach(function (a) { if (a.dataset.nav === nav) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     window.scrollTo(0, 0);
     document.title = "Contravolante · " + TIT[v];
+    if (ruta.ya && window.va) { try { window.va("pageview", {route: "/" + v, path: "/" + v}); } catch (err) {} }
+    ruta.ya = 1;
   }
   window.addEventListener("hashchange", ruta);
   ruta();
