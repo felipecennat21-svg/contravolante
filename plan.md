@@ -10,7 +10,7 @@ Metas a 12 meses (se revisan cada trimestre; son ambiciosas a propósito):
 - Calidad: ninguna cifra publicada sin fuente; cualquier error corregido en menos de 24 h y anotado en la web.
 - Web: 24 informes de carrera de 2027 publicados como tarde el lunes siguiente; una mejora visible cada semana.
 - X: de 4 seguidores (2 dic 2026) a 100 en el test de febrero, 300 tras Mónaco (junio) y 1.000 en Abu Dabi 2027.
-- Medición: Vercel Web Analytics activo. Semana 1 (30 nov-6 dic): 8 visitantes, 11 páginas vistas, 5 llegan desde X (t.co). Limitación: las vistas por hash (#/...) cuentan todas como "/", así que aún no sabemos qué secciones se leen.
+- Medición: Vercel Web Analytics activo. Semana 1 (30 nov-6 dic): 8 visitantes, 11 páginas vistas, 5 llegan desde X (t.co). Desde el 10 dic, cada cambio de sección (#/...) envía una página vista con su ruta (/calendario, /alonso-vs...): la revisión semanal ya puede ver qué secciones se leen (la entrada directa sigue contando como "/").
 
 ## 2. Lección del 2 de diciembre (no repetir)
 
@@ -62,8 +62,8 @@ Marzo–julio: informe por carrera, bot en directo, seguimiento de la evolución
 Agosto: balance de media temporada y lavado de cara de la web.
 Septiembre–diciembre: cobertura especial del GP de España en Madrid (10–12 sep); cierre de 2027 con anuario y balance del primer año del proyecto.
 
-Mejoras de la web en cola (una por semana, por orden): medir secciones (enviar a Vercel Analytics una página vista por cada cambio de hash, o pasar a rutas reales) para saber qué se lee; página por carrera; panel de Alonso vivo; tarjetas para compartir; archivo por etiquetas; RSS; página "En directo"; comparador de pilotos; telemetría con FastF1. Datos en JSON + comprobador: se hace en cuanto la tarea de web tenga escritura por git (son varios archivos y una Action; no es una mejora visible, así que no ocupa el turno semanal).
-Hechas: 3 dic, horario por sesión con cuenta atrás (tarjeta "Próxima cita": estado de cada sesión en hora peninsular y, al acabar Abu Dabi, pasa sola al test del 24 feb); 9 dic, «Alonso contra todos» (#/alonso-vs: duelos de clasificación, carrera y puntos con los 14 compañeros, enlazada desde portada y panel de Alonso; tweet con gráfica y enlace publicado).
+Mejoras de la web en cola (una por semana, por orden): página por carrera (con su horario, resultado y enlace al informe); panel de Alonso vivo; tarjetas para compartir; archivo por etiquetas; RSS; página "En directo"; comparador de pilotos; telemetría con FastF1. Datos en JSON + comprobador: se hace en cuanto la tarea de web tenga escritura por git (son varios archivos y una Action; no es una mejora visible, así que no ocupa el turno semanal).
+Hechas: 10 dic, horarios oficiales de 2027 en hora peninsular en el calendario (F1.com, 9 dic: Sprint, clasificación y carrera de los 24 GP, en la lista y en la ficha de cada GP, con hora local, marca de madrugón y filtro «Madrugones»; datos en el array HR de index.html, calculados con zoneinfo y los cambios de hora de 2027) y, de paso, medición por secciones en Vercel Analytics; 3 dic, horario por sesión con cuenta atrás (tarjeta "Próxima cita": estado de cada sesión en hora peninsular y, al acabar Abu Dabi, pasa sola al test del 24 feb); 9 dic, «Alonso contra todos» (#/alonso-vs: duelos de clasificación, carrera y puntos con los 14 compañeros, enlazada desde portada y panel de Alonso; tweet con gráfica y enlace publicado).
 
 ## 7. Sistema de tareas programadas
 
@@ -73,7 +73,7 @@ Existentes: diaria con recuperación (10:37–22:37), revisión semanal (domingo
 
 - Hecho: decidió seguir publicando en X desde su Chrome (plan B: API con la etiqueta "Automated" y unos 10 $ de crédito).
 - Hecho el 2 dic: cuenta de GitHub vinculada y repositorio conectado a Claude en el chat.
-- Pendiente (comprobado el 3 dic): las tareas programadas no tienen escritura en el repo; el proxy dice que contravolante no está en los repositorios autorizados de la tarea. Arreglo: en un chat nuevo de claude.ai, pedir a Claude que añada el repositorio felipecennat21-svg/contravolante y que vuelva a crear desde ese chat las tareas que editan la web (como mínimo la semanal de web). Mientras tanto se edita desde su Chrome.
+- Pendiente (comprobado otra vez el 10 dic): las tareas programadas no tienen escritura en el repo; el proxy dice que contravolante no está en los repositorios autorizados de la tarea. Arreglo: en un chat nuevo de claude.ai, pedir a Claude que añada el repositorio felipecennat21-svg/contravolante y que vuelva a crear desde ese chat las tareas que editan la web (como mínimo la semanal de web). Mientras tanto se edita desde su Chrome.
 - Pendiente: portátil encendido con Chrome abierto y X iniciado, sobre todo el domingo 6 dic de 14:00 a 16:30 (hora de Madrid).
 - Hecho: Vercel Web Analytics activo; correcciones de los prompts aprobadas y aplicadas.
 - Opcional: dominio propio y 2FA en Vercel.
@@ -85,6 +85,7 @@ Existentes: diaria con recuperación (10:37–22:37), revisión semanal (domingo
 - Repo: github.com/felipecennat21-svg/contravolante, rama main; Vercel despliega solo en menos de un minuto.
 - Editar sin acceso al repo: en el Chrome de Feleps abrir `/edit/main/index.html`, obtener el editor con `document.querySelector('.cm-content').cmTile.view`, aplicar sustituciones exactas comprobando que cada texto aparece las veces esperadas, y hacer commit (el mensaje lo rellena Copilot: seleccionarlo todo y reescribirlo).
 - Comprobar producción: desde la propia web, `fetch('/?x='+Date.now(),{cache:'no-store'})` y buscar los textos nuevos (el shell no llega a vercel.app).
+- Horarios 2027: en index.html, array HR (fecha, día y hora peninsular, hora y día local de Sprint, clasificación y carrera). Cuando F1.com publique libres y clasificación al Sprint, añadirlos ahí con la misma conversión (zoneinfo, Europe/Madrid). Ojo a Las Vegas (carrera el sábado local, domingo 05:00 en España) y México (31 oct, mismo día del cambio de hora).
 - Probar la tarjeta de horarios en otro momento: añadir `?ahora=2026-12-05T14:20:00Z` a la URL (simula esa hora; sin el parámetro usa la hora real). Al preparar el siguiente fin de semana, cambiar el array `SES` y los textos de `prox-*` en index.html.
 - Grafía: "Baréin" (Fundéu) en toda la web.
 - Imagen a X cuando el PNG está solo en el contenedor (9 dic): dibujarla en canvas en una pestaña de contravolante.vercel.app (allí carga Fira Sans), copiarla al portapapeles con un botón pulsado con clic real (navigator.clipboard.write) y pegarla con Ctrl+V en el compositor de X, después del texto. La versión de referencia se genera igual con matplotlib en graficas/.
