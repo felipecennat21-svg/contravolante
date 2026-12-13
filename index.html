@@ -82,6 +82,24 @@ h3 { font-size: 20px; line-height: 1.2; margin-bottom: 6px; }
 .btn:hover { filter: brightness(1.08); }
 .btn.ghost { background: transparent; color: var(--hueso); border: 1px solid var(--linea2); }
 .btn.ghost:hover { border-color: var(--niebla); }
+.gp-pag { padding-top: 28px; }
+.gp-mig { font-size: 14px; color: var(--niebla); margin: 0 0 14px; }
+.gp-mig a { color: var(--niebla); }
+.gp-mig a:hover { color: var(--hueso); }
+.gp-cab { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px; margin: 0 0 22px; }
+.gp-cab h1 { font-size: clamp(32px, 6vw, 52px); line-height: 1.05; }
+.gp-cab .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.gp-dias { text-align: center; background: var(--superficie); border: 1px solid var(--linea); border-radius: 12px; padding: 14px 22px; min-width: 150px; }
+.gp-dias b { display: block; font-family: var(--display); font-size: 48px; line-height: 1; color: var(--senal); }
+.gp-dias span { display: block; color: var(--niebla); font-size: 13px; margin-top: 6px; }
+.gp-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 18px; align-items: start; margin-bottom: 18px; }
+.gp-grid .card h2 { font-size: 22px; margin-bottom: 12px; }
+.gp-alo { border-color: rgba(255,184,28,.45); }
+.gp-alo .res { font-family: var(--display); font-weight: 700; font-size: 44px; line-height: 1; color: var(--senal); }
+.gp-alo .res small { font-size: 16px; color: var(--niebla); font-family: var(--cuerpo); font-weight: 400; margin-left: 8px; }
+.gp-nav { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 26px 0 8px; }
+.gp-acc { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+@media (max-width: 760px) { .gp-grid { grid-template-columns: 1fr; } .gp-dias { width: 100%; } .gp-nav .btn { flex: 1 1 100%; justify-content: center; } }
 .chips { display: flex; gap: 8px; flex-wrap: wrap; }
 .chip { font-size: 14px; background: var(--superficie); color: var(--hueso); border: 1px solid var(--linea); border-radius: 999px; padding: 6px 14px; cursor: pointer; font-family: var(--cuerpo); }
 .chip[aria-pressed="true"] { background: #1f6bc0; border-color: #1f6bc0; color: #fff; }
@@ -1139,6 +1157,9 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
   </section>
 </div>
 
+<!-- ========== PÁGINA DE CADA GRAN PREMIO (se rellena por JS: #/gp-1 … #/gp-24) ========== -->
+<div data-view="gp" hidden><div class="gp-pag" id="gp-pag"></div></div>
+
 <!-- ========== CALENDARIO ========== -->
 <div data-view="calendario" hidden>
   <div class="pad-top">
@@ -1539,6 +1560,46 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
     });
     return h + '</tbody></table><p class="muted" style="font-size:13.5px;margin:0 0 10px">Hora peninsular (en Canarias, una menos). Horarios oficiales de F1.com; los libres y la clasificación al Sprint aún no figuran en esa tabla.</p>';
   }
+  /* Alonso en 2026 en la misma carrera (formula1.com, página de Alonso, 13 dic 2026). [fecha, resultado, puntos, nota] */
+  var G26 = {
+    1:["4 oct","8.º",4,"En 2026 se corrió en Sepang; su mejor resultado del año."],
+    2:null,
+    3:["8 mar","Abandono",0,""], 4:["29 mar","18.º",0,""], 5:["15 mar","Abandono",0,""], 6:["3 may","15.º",0,""], 7:["24 may","Abandono",0,""],
+    8:["7 jun","10.º",1,"Su primer punto del año."], 9:null, 10:["5 jul","18.º",0,""], 11:["28 jun","18.º",0,""], 12:["19 jul","19.º",0,""], 13:["26 jul","14.º",0,""],
+    14:["6 sep","Abandono",0,""], 15:["13 sep","17.º",0,"Primer Gran Premio de España en Madrid."], 16:["26 sep","Abandono",0,""], 17:null,
+    18:["11 oct","16.º",0,""], 19:["25 oct","16.º",0,""], 20:["1 nov","Abandono",0,""], 21:["8 nov","12.º",0,""], 22:["21 nov","Abandono",0,""], 23:["29 nov","Abandono",0,""], 24:["6 dic","16.º",0,""]
+  };
+  function url(r) { return "#/gp-" + r; }
+  function pintaGP(r) {
+    var e = EV.filter(function (x) { return x.r === r; })[0], el = document.getElementById("gp-pag");
+    var dd = dias(d(e.e), HOY), ds = dias(d(e.s), HOY);
+    var ant = EV.filter(function (x) { return x.r === r - 1; })[0], sig = EV.filter(function (x) { return x.r === r + 1; })[0];
+    var g = G26[r], alo;
+    if (g) {
+      alo = '<div class="card gp-alo"><p class="kicker" style="margin-bottom:8px">Alonso en 2026</p><div class="res">' + g[1] + '<small>' + g[2] + (g[2] === 1 ? ' punto' : ' puntos') + ' · ' + g[0] + '</small></div>' +
+        (g[3] ? '<p style="margin:12px 0 0">' + g[3] + '</p>' : '') + '<p class="muted" style="font-size:13.5px;margin:12px 0 0">Fuente: F1.com, resultados de Alonso en 2026.</p></div>';
+    } else {
+      alo = '<div class="card gp-alo"><p class="kicker" style="margin-bottom:8px">Alonso en 2026</p><p style="margin:0">' + (r === 2 ? "Esta carrera se canceló en 2026." : "Esta carrera no estuvo en el calendario de 2026.") + '</p></div>';
+    }
+    var cuenta = dd < 0 ? ["–", "disputada"] : ds > 0 ? [ds, ds === 1 ? "día para el inicio" : "días para el inicio"] : ["0", "en curso"];
+    var h = '<p class="gp-mig"><a href="#/calendario">Calendario 2027</a> › Ronda ' + e.r + '</p>' +
+      '<div class="gp-cab"><div><p class="kicker" style="margin-bottom:8px">Ronda ' + e.r + ' de 24 · ' + rango(e.s, e.e) + ' 2027</p><h1>Gran Premio de ' + e.gp + '</h1>' +
+      '<div class="meta"><span class="badge grey">' + e.c + '</span>' + (e.sp ? '<span class="badge">Fin de semana con Sprint</span>' : '<span class="badge grey">Formato clásico</span>') + (e.mad ? '<span class="badge amber">Hay madrugón</span>' : '') + '</div></div>' +
+      '<div class="gp-dias" aria-live="off"><b>' + cuenta[0] + '</b><span>' + cuenta[1] + '</span></div></div>' +
+      (e.n ? '<p class="lead read" style="margin-top:0">' + e.n + '</p>' : '') +
+      '<div class="gp-grid"><div class="card"><h2>Horario en hora peninsular</h2>' + (e.h ? horario(e) : '<p class="muted" style="margin:0">Horario aún no publicado por F1.com.</p>') + '</div>' + alo + '</div>' +
+      '<div class="card"><h2 style="font-size:22px;margin-bottom:8px">Resultado e informe</h2><p style="margin:0">' + (dd < 0 ? "Resultado e informe, en cuanto estén verificados." : "Todavía no se ha disputado. El resultado y la clasificación saldrán de F1.com, y el informe de la carrera se publica aquí como tarde el lunes siguiente.") + '</p>' +
+      '<div class="gp-acc"><button type="button" class="btn ghost" id="gp-copia">Copiar enlace</button><a class="btn ghost" href="#/calendario">Ver todo el calendario</a></div></div>' +
+      '<div class="gp-nav">' + (ant ? '<a class="btn ghost" href="' + url(ant.r) + '">← GP de ' + ant.gp + '</a>' : '<span></span>') + (sig ? '<a class="btn ghost" href="' + url(sig.r) + '">GP de ' + sig.gp + ' →</a>' : '<span></span>') + '</div>';
+    el.innerHTML = h;
+    var b = document.getElementById("gp-copia");
+    b.addEventListener("click", function () {
+      var u = location.origin + location.pathname + url(r);
+      try { navigator.clipboard.writeText(u).then(function () { b.textContent = "Enlace copiado"; }, function () { b.textContent = u; }); } catch (err) { b.textContent = u; }
+    });
+    return e;
+  }
+  window.__pintaGP = pintaGP;
   function selecciona(r, scroll) {
     sel = r;
     var e = EV.filter(function (x) { return x.r === r; })[0]; if (!e) return;
@@ -1547,6 +1608,7 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
       '<span class="badge amber">' + rango(e.s, e.e) + ' 2027</span>' + (e.sp ? '<span class="badge">Fin de semana con Sprint</span>' : "") + '<span class="badge grey">' + e.c + '</span></div>' +
       (e.n ? '<p style="margin:0 0 8px">' + e.n + '</p>' : "") +
       horario(e) +
+      '<p style="margin:0 0 10px"><a href="' + url(e.r) + '">Página del Gran Premio de ' + e.gp + ' →</a></p>' +
       '<p class="muted" style="margin:0">' + (dd > 0 ? "Faltan " + dd + " días para la carrera." : "Ya disputada o en curso.") + '</p>';
     var box = document.getElementById("cal-detalle"); box.innerHTML = h; box.hidden = false;
     if (vista === "lista") pintaLista();
@@ -1598,14 +1660,16 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
   var TIT = {inicio:"Informes de Fórmula 1", informes:"Informes", "informe-01":"Informe 01", "informe-02":"Informe 02 · Cierre de 2026", "informe-03":"Informe 03 · Telemetría de Alonso en Abu Dabi", tecnico:"Técnico", "tecnico-01":"Técnico 01 · Reglamento 2026", vintage:"Invierno vintage", "vintage-01":"Vintage 01 · Anderstorp", "vintage-02":"Vintage 02 · El amortiguador de masas", clasificacion:"Clasificación", calendario:"Calendario 2027", alonso:"Fernando Alonso", "alonso-vs":"Alonso contra todos"};
   function go(h) { if (location.hash !== h) location.hash = h; else ruta(); }
   function ruta() {
-    var v = (location.hash || "#/").replace(/^#\/?/, "") || "inicio";
-    if (VISTAS.indexOf(v) < 0) v = "inicio";
+    var v = (location.hash || "#/").replace(/^#\/?/, "") || "inicio", rv = v, mg = /^gp-(\d+)$/.exec(v);
+    if (mg && +mg[1] >= 1 && +mg[1] <= 24) { var eg = window.__pintaGP(+mg[1]); v = "gp"; TIT.gp = "GP de " + eg.gp + " 2027 · horario y Alonso"; }
+    else if (VISTAS.indexOf(v) < 0) v = "inicio";
+    if (v !== "gp") rv = v;
     document.querySelectorAll("[data-view]").forEach(function (s) { s.hidden = s.dataset.view !== v; });
-    var nav = v.split("-")[0]; if (nav === "informe") nav = v === "informe-03" ? "tecnico" : "informes";
+    var nav = v.split("-")[0]; if (nav === "gp") nav = "calendario"; if (nav === "informe") nav = v === "informe-03" ? "tecnico" : "informes";
     document.querySelectorAll("[data-nav]").forEach(function (a) { if (a.dataset.nav === nav) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     window.scrollTo(0, 0);
     document.title = "Contravolante · " + TIT[v];
-    if (ruta.ya && window.va) { try { window.va("pageview", {route: "/" + v, path: "/" + v}); } catch (err) {} }
+    if (ruta.ya && window.va) { try { window.va("pageview", {route: "/" + rv, path: "/" + rv}); } catch (err) {} }
     ruta.ya = 1;
   }
   window.addEventListener("hashchange", ruta);
