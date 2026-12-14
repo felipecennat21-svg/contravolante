@@ -1,0 +1,170 @@
+{
+ "gp": "GP de Monaco",
+ "anio": 2023,
+ "sesion": "Clasificación",
+ "session_key": 9090,
+ "piloto": "ALO",
+ "rival": "VER",
+ "vuelta_piloto": "1:11.449",
+ "vuelta_rival": "1:11.365",
+ "diferencia_s": 0.084,
+ "fuente": "OpenF1 (F1 Live Timing)",
+ "sectores_piloto_s": [
+  18.496,
+  33.844,
+  19.109
+ ],
+ "sectores_rival_s": [
+  18.642,
+  33.902,
+  18.821
+ ],
+ "sectores_diferencia_s": [
+  -0.146,
+  -0.058,
+  0.288
+ ],
+ "punta_kmh": {
+  "SAI": 286,
+  "NOR": 285,
+  "SAR": 284,
+  "GAS": 284,
+  "PIA": 284,
+  "VER": 283,
+  "ALB": 283,
+  "HAM": 283,
+  "LEC": 282,
+  "TSU": 282,
+  "HUL": 282,
+  "OCO": 282,
+  "PER": 281,
+  "ALO": 281,
+  "MAG": 281,
+  "DEV": 281,
+  "ZHO": 281,
+  "STR": 280,
+  "RUS": 280,
+  "BOT": 280
+ },
+ "minisectores_ganados": {
+  "ALO": 15,
+  "VER": 10,
+  "total": 25
+ },
+ "curvas": [
+  {
+   "curva": "1",
+   "min_piloto": 116,
+   "min_rival": 118,
+   "dif": -2
+  },
+  {
+   "curva": "2",
+   "min_piloto": 257,
+   "min_rival": 239,
+   "dif": 18
+  },
+  {
+   "curva": "3",
+   "min_piloto": 169,
+   "min_rival": 165,
+   "dif": 4
+  },
+  {
+   "curva": "4",
+   "min_piloto": 144,
+   "min_rival": 142,
+   "dif": 2
+  },
+  {
+   "curva": "5",
+   "min_piloto": 71,
+   "min_rival": 74,
+   "dif": -3
+  },
+  {
+   "curva": "6",
+   "min_piloto": 46,
+   "min_rival": 46,
+   "dif": 0
+  },
+  {
+   "curva": "7",
+   "min_piloto": 46,
+   "min_rival": 46,
+   "dif": 0
+  },
+  {
+   "curva": "8",
+   "min_piloto": 82,
+   "min_rival": 82,
+   "dif": 0
+  },
+  {
+   "curva": "9",
+   "min_piloto": 254,
+   "min_rival": 256,
+   "dif": -2
+  },
+  {
+   "curva": "10",
+   "min_piloto": 67,
+   "min_rival": 68,
+   "dif": -1
+  },
+  {
+   "curva": "11",
+   "min_piloto": 67,
+   "min_rival": 68,
+   "dif": -1
+  },
+  {
+   "curva": "12",
+   "min_piloto": 171,
+   "min_rival": 171,
+   "dif": 0
+  },
+  {
+   "curva": "13",
+   "min_piloto": 213,
+   "min_rival": 201,
+   "dif": 12
+  },
+  {
+   "curva": "14",
+   "min_piloto": 220,
+   "min_rival": 222,
+   "dif": -2
+  },
+  {
+   "curva": "15",
+   "min_piloto": 123,
+   "min_rival": 128,
+   "dif": -5
+  },
+  {
+   "curva": "16",
+   "min_piloto": 123,
+   "min_rival": 128,
+   "dif": -5
+  },
+  {
+   "curva": "17",
+   "min_piloto": 123,
+   "min_rival": 128,
+   "dif": -5
+  },
+  {
+   "curva": "18",
+   "min_piloto": 61,
+   "min_rival": 61,
+   "dif": 0
+  },
+  {
+   "curva": "19",
+   "min_piloto": 61,
+   "min_rival": 61,
+   "dif": 0
+  }
+ ]
+}
