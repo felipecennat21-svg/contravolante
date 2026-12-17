@@ -1845,7 +1845,7 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
   /* Gráfica: se dibuja al ancho real del contenedor para que el texto no encoja en el móvil */
   function dibuja() {
   var cw = g.clientWidth, mov = cw > 0 && cw < 560;
-  var W = cw > 0 ? Math.max(300, Math.min(760, cw)) : 760, H = mov ? 270 : 300, L = 30, R = mov ? 62 : 104, TP = 30, B = 36, NR = 24;
+  var W = cw > 0 ? Math.max(300, Math.min(1200, cw)) : 760, H = mov ? 270 : 300, L = 30, R = mov ? 62 : 104, TP = 30, B = 36, NR = 24;
   var maxY = Math.max(8, Math.max.apply(null, c26a.concat(c27a, c27s, [0])));
   maxY = Math.ceil(maxY / 2) * 2;
   function X(i) { return L + i * (W - L - R) / (NR - 1); }
@@ -1870,7 +1870,7 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
     svg += poly(c27a, '#ffb81c', 3.5);
     svg += '<circle cx="' + X(n - 1) + '" cy="' + Y(p27) + '" r="5" fill="#ffb81c"/><text x="' + (X(n - 1) + 9) + '" y="' + (Y(p27) - 9) + '" font-size="13" font-weight="700" fill="#ffb81c">2027 · ' + p27 + '</text>';
   } else {
-    svg += '<circle cx="' + X(0) + '" cy="' + Y(0) + '" r="5" fill="#ffb81c"/><text x="' + (X(0) + 2) + '" y="' + (Y(0) - 14) + '" font-size="12.5" font-weight="600" fill="#ffb81c">' + (mov ? '2027 arranca aquí' : '2027 arranca aquí: Baréin, 14 mar') + '</text>';
+    svg += '<circle cx="' + X(0) + '" cy="' + Y(0) + '" r="5" fill="#ffb81c"/><text x="' + (X(0) + 2) + '" y="' + (Y(0) - 14) + '" font-size="12.5" font-weight="600" fill="#ffb81c">' + '2027 arranca aquí' + '</text>';
   }
   g.innerHTML = svg + '</svg>';
   }
