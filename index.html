@@ -97,6 +97,9 @@ h3 { font-size: 20px; line-height: 1.2; margin-bottom: 6px; }
 .gp-alo { border-color: rgba(255,184,28,.45); }
 .gp-alo .res { font-family: var(--display); font-weight: 700; font-size: 44px; line-height: 1; color: var(--senal); }
 .gp-alo .res small { font-size: 16px; color: var(--niebla); font-family: var(--cuerpo); font-weight: 400; margin-left: 8px; }
+.gp-alo .corr { display: block; margin-top: 10px; padding: 6px 0 6px 12px; border-left: 3px solid var(--azul); font-size: 13.5px; color: var(--niebla); }
+#alonso-fechas .gp { grid-template-columns: 120px 1fr auto; }
+@media (max-width: 560px) { #alonso-fechas .gp { grid-template-columns: 74px 1fr; row-gap: 4px; } #alonso-fechas .gp > span:last-child { grid-column: 2; } .rg-nota { display: none; } }
 .gp-nav { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 26px 0 8px; }
 .gp-acc { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
 @media (max-width: 760px) { .gp-grid { grid-template-columns: 1fr; } .gp-dias { width: 100%; } .gp-nav .btn { flex: 1 1 100%; justify-content: center; } }
@@ -1673,7 +1676,7 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
     2:null,
     3:["8 mar","Abandono",0,""], 4:["29 mar","18.º",0,""], 5:["15 mar","Abandono",0,""], 6:["3 may","15.º",0,""], 7:["24 may","Abandono",0,""],
     8:["7 jun","10.º",1,"Su primer punto del año."], 9:null, 10:["5 jul","18.º",0,""], 11:["28 jun","18.º",0,""], 12:["19 jul","19.º",0,""], 13:["26 jul","14.º",0,""],
-    14:["6 sep","Abandono",0,""], 15:["13 sep","17.º",0,"Primer Gran Premio de España en Madrid."], 16:["26 sep","Abandono",0,""], 17:null,
+    14:["6 sep","Abandono",0,""], 15:["13 sep","17.º",0,'Estreno del circuito de Madring: el GP de España no se corría en Madrid desde el Jarama, en 1981.<span class="corr"><b>Corrección (17 dic):</b> decíamos que fue el primer GP de España en Madrid; el Jarama ya lo había acogido entre 1968 y 1981 (F1.com).</span>'], 16:["26 sep","Abandono",0,""], 17:null,
     18:["11 oct","16.º",0,""], 19:["25 oct","16.º",0,""], 20:["1 nov","Abandono",0,""], 21:["8 nov","12.º",0,""], 22:["21 nov","Abandono",0,""], 23:["29 nov","Abandono",0,""], 24:["6 dic","16.º",0,""]
   };
   function url(r) { return "#/gp-" + r; }
@@ -1745,7 +1748,7 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
     ];
     var el = document.getElementById("alonso-fechas"); if (!el) return;
     el.innerHTML = rows.map(function (x) {
-      return '<div class="gp" style="grid-template-columns:120px 1fr auto"><span class="f">' + x.f + '</span><span><span class="n">' + x.n + '</span><br><span class="c">' + x.c + '</span></span><span>' + (x.t ? '<span class="badge' + (x.t === "Test" ? " grey" : "") + '">' + x.t + '</span>' : "") + '</span></div>';
+      return '<div class="gp"><span class="f">' + x.f + '</span><span><span class="n">' + x.n + '</span><br><span class="c">' + x.c + '</span></span><span>' + (x.t ? '<span class="badge' + (x.t === "Test" ? " grey" : "") + '">' + x.t + '</span>' : "") + '</span></div>';
     }).join("");
   })();
 
