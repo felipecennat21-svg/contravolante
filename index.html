@@ -369,6 +369,23 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
   .av-concl { grid-template-columns: 1fr; }
   .av-grid { grid-template-columns: 1fr; }
 }
+.vivo-k { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0 0 16px; }
+.vivo-k .tile .num small { font-size: 18px; color: var(--niebla); font-weight: 600; margin-left: 6px; }
+#vivo .sec-head { flex-wrap: wrap; align-items: center; }
+.vivo-g svg { display: block; max-width: 100%; height: auto; }
+.vivo-g text { font-family: var(--cuerpo); }
+.vivo-ley { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13.5px; color: var(--niebla); margin: 4px 0 0; }
+.vivo-ley i { display: inline-block; width: 18px; height: 3px; border-radius: 2px; vertical-align: 4px; margin-right: 7px; }
+.vivo-tira { display: grid; grid-template-columns: repeat(auto-fill, minmax(50px, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
+.vivo-tira li { background: var(--superficie2); border: 1px solid var(--linea); border-radius: 8px; padding: 6px 4px 7px; text-align: center; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.vivo-tira .c { display: block; font-family: var(--display); font-weight: 600; font-size: 12px; letter-spacing: .08em; color: var(--niebla); margin-bottom: 3px; }
+.vivo-tira .a, .vivo-tira .s { display: block; font-size: 14px; }
+.vivo-tira .a { color: var(--hueso); font-weight: 600; }
+.vivo-tira .s { color: var(--niebla); }
+.vivo-tira li.ga { border-color: rgba(255,184,28,.55); box-shadow: inset 0 3px 0 var(--senal); }
+.vivo-tira li.gs { border-color: rgba(51,140,237,.6); box-shadow: inset 0 3px 0 var(--azul); }
+.vivo-tira li.pt .a::after { content: " ●"; color: var(--senal); font-size: 9px; vertical-align: 3px; }
+@media (max-width: 760px) { .vivo-k { grid-template-columns: 1fr; } .vivo-k .tile .num { font-size: 36px; } }
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -1276,7 +1293,7 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
 
 <!-- ========== ALONSO ========== -->
 <div data-view="alonso" hidden>
-  <nav class="subnav" aria-label="Secciones de Alonso"><a href="#/alonso" aria-current="page">Panel 2026</a><a href="#/alonso-vs">Alonso contra todos</a></nav>
+  <nav class="subnav" aria-label="Secciones de Alonso"><a href="#/alonso" aria-current="page">Panel</a><a href="#/alonso-vs">Alonso contra todos</a></nav>
   <div class="pad-top">
     <p class="kicker">Aston Martin · Honda</p>
     <h1>Fernando Alonso</h1>
@@ -1288,6 +1305,15 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
     <div class="tile"><div class="num">8.º</div><div class="lab">mejor resultado: Baréin (Sepang), saliendo 12.º</div></div>
     <div class="tile"><div class="num">+50 CV</div><div class="lab">objetivo del motor Honda de 2027, según Marca</div></div>
   </div>
+  <section class="sec" id="vivo" aria-labelledby="vivo-t">
+    <div class="sec-head"><h2 id="vivo-t">Panel vivo: 2027 contra 2026</h2><span class="badge amber">Se actualiza tras cada carrera</span></div>
+    <p class="muted read" style="margin-top:0">La vara de medir del proyecto Aston Martin–Honda: lo que sume Alonso en 2027 frente a lo que llevaba a esas alturas de 2026, y el duelo con Stroll.</p>
+    <div class="vivo-k" id="vivo-k"></div>
+    <div class="chart vivo-g"><div class="ct">Puntos acumulados, carrera a carrera</div><div class="cs" id="vivo-cs">Alonso y Stroll en 2026 · la línea amarilla de 2027 empieza tras Baréin</div><div id="vivo-svg"></div><div class="vivo-ley" id="vivo-ley"></div><div class="cf"><span>Fuente: F1.com, resultados de Alonso y Stroll (consultado el 17 dic 2026)</span><b>Contravolante</b></div></div>
+    <h3 style="font-size:20px;margin:26px 0 6px">2026, Gran Premio a Gran Premio</h3>
+    <p class="muted" style="font-size:14px;margin:0 0 12px">Arriba, Alonso; abajo, Stroll. «Ab.» es abandono o no clasificado. Borde amarillo: Alonso acabó por delante; azul: Stroll. El punto amarillo marca las carreras en que Alonso puntuó.</p>
+    <ol class="vivo-tira" id="vivo-tira" aria-label="Resultados de Alonso y Stroll en 2026"></ol>
+  </section>
   <section class="sec">
     <div class="sec-head"><h2>2026, mes a mes</h2></div>
     <div class="chart" data-chart="alonso"></div>
@@ -1314,7 +1340,7 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
 
 <!-- ========== ALONSO CONTRA TODOS ========== -->
 <div data-view="alonso-vs" hidden>
-  <nav class="subnav" aria-label="Secciones de Alonso"><a href="#/alonso">Panel 2026</a><a href="#/alonso-vs" aria-current="page">Alonso contra todos</a></nav>
+  <nav class="subnav" aria-label="Secciones de Alonso"><a href="#/alonso">Panel</a><a href="#/alonso-vs" aria-current="page">Alonso contra todos</a></nav>
   <div class="pad-top">
     <p class="kicker">Alonso · 2001-2026 · 9 de diciembre de 2026</p>
     <h1>Alonso contra todos</h1>
@@ -1795,6 +1821,70 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
       '</article>';
   });
   pct.innerHTML = hp; fichas.innerHTML = hf;
+})();
+</script>
+<script>
+(function () {
+  /* Panel vivo de Alonso. 2026: F1.com, páginas de resultados de Alonso y Stroll (17 dic 2026). [código, GP, Alonso, Stroll, puntos de Alonso]; "Ab." = DNF o NC. Stroll sumó 0. */
+  var T26 = [["AUS","Australia","Ab.","Ab.",0],["CHN","China","Ab.","Ab.",0],["JPN","Japón","18","Ab.",0],["MIA","Miami","15","17",0],["CAN","Canadá","Ab.","15",0],["MON","Mónaco","10","Ab.",1],["BCN","Barcelona","Ab.","Ab.",0],["AUT","Austria","18","Ab.",0],["GBR","Gran Bretaña","18","19",0],["BEL","Bélgica","19","Ab.",0],["HUN","Hungría","14","13",0],["NED","Países Bajos","9","Ab.",2],["ITA","Italia","Ab.","Ab.",0],["ESP","España","17","Ab.",0],["AZE","Azerbaiyán","Ab.","Ab.",0],["BRN","Baréin (Sepang)","8","12",4],["SIN","Singapur","16","Ab.",0],["USA","Estados Unidos","16","15",0],["MEX","México","Ab.","Ab.",0],["BRA","Brasil","12","Ab.",0],["LVG","Las Vegas","Ab.","17",0],["QAT","Catar","Ab.","Ab.",0],["ABU","Abu Dabi","16","18",0]];
+  /* 2027: añadir una fila por carrera con datos de F1.com: [código, GP, Alonso, Stroll, puntos de Alonso (carrera + Sprint), puntos de Stroll, quién salió por delante en la clasificación: "a" o "s"]. */
+  var T27 = [];
+  var DUELO26 = {q: [21, 2], c: [4, 2], p: [7, 0]};
+  var k = document.getElementById("vivo-k"), g = document.getElementById("vivo-svg"), tira = document.getElementById("vivo-tira");
+  if (!k || !g || !tira) return;
+  function acum(t, i) { var s = 0; return t.map(function (r) { s += r[i] || 0; return s; }); }
+  function num(x) { return /^\d+$/.test(x) ? +x : null; }
+  var c26a = acum(T26, 4), c26s = T26.map(function () { return 0; }), c27a = acum(T27, 4), c27s = acum(T27, 5), n = T27.length;
+  var p27 = n ? c27a[n - 1] : 0, p26n = n ? c26a[Math.min(n, T26.length) - 1] : 0;
+  var q27 = [0, 0], r27 = [0, 0];
+  T27.forEach(function (r) { if (r[6] === "a") q27[0]++; else if (r[6] === "s") q27[1]++; var a = num(r[2]), s = num(r[3]); if (a !== null && s !== null) { if (a < s) r27[0]++; else r27[1]++; } });
+  k.innerHTML =
+    '<div class="tile alonso"><div class="num">' + p27 + '<small>pts</small></div><div class="lab">' + (n ? 'Alonso en 2027 tras ' + n + (n === 1 ? ' carrera' : ' carreras') + '; en 2026 llevaba ' + p26n + ' a esas alturas.' : 'Alonso en 2027. Empieza a contar en Baréin, el 14 de marzo. En 2026 no puntuó hasta la sexta carrera.') + '</div></div>' +
+    '<div class="tile"><div class="num">' + q27[0] + '-' + q27[1] + '</div><div class="lab">duelo de clasificación con Stroll en 2027 · en 2026 acabó ' + DUELO26.q.join('-') + '</div></div>' +
+    '<div class="tile"><div class="num">' + r27[0] + '-' + r27[1] + '</div><div class="lab">duelo en carrera (cuando acaban los dos) · en 2026, ' + DUELO26.c.join('-') + ' y ' + DUELO26.p.join('-') + ' en puntos</div></div>';
+  /* Gráfica: se dibuja al ancho real del contenedor para que el texto no encoja en el móvil */
+  function dibuja() {
+  var cw = g.clientWidth, mov = cw > 0 && cw < 560;
+  var W = cw > 0 ? Math.max(300, Math.min(760, cw)) : 760, H = mov ? 270 : 300, L = 30, R = mov ? 62 : 104, TP = 30, B = 36, NR = 24;
+  var maxY = Math.max(8, Math.max.apply(null, c26a.concat(c27a, c27s, [0])));
+  maxY = Math.ceil(maxY / 2) * 2;
+  function X(i) { return L + i * (W - L - R) / (NR - 1); }
+  function Y(v) { return TP + (H - TP - B) * (1 - v / maxY); }
+  function poly(c, col, w, dash) { return '<polyline fill="none" stroke="' + col + '" stroke-width="' + w + '" stroke-linejoin="round" stroke-linecap="round"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + ' points="' + c.map(function (v, i) { return X(i).toFixed(1) + ',' + Y(v).toFixed(1); }).join(' ') + '"/>'; }
+  var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="Puntos acumulados de Alonso: 7 en 2026 (1 en Mónaco, 2 en Países Bajos y 4 en Baréin). Stroll, 0.' + (n ? ' En 2027 Alonso lleva ' + p27 + ' tras ' + n + ' carreras.' : '') + '">';
+  var paso = maxY <= 10 ? 2 : maxY <= 30 ? 5 : 10;
+  for (var v = 0; v <= maxY; v += paso) svg += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="' + (v ? '#2a313b' : '#38414d') + '"/><text x="' + (L - 8) + '" y="' + (Y(v) + 4) + '" text-anchor="end" font-size="12" fill="#9aa3ad">' + v + '</text>';
+  (mov ? [1, 6, 12, 18, 24] : [1, 6, 12, 16, 20, 24]).forEach(function (r) { svg += '<text x="' + X(r - 1) + '" y="' + (H - B + 20) + '" text-anchor="middle" font-size="12" fill="#9aa3ad">' + r + '</text>'; });
+  svg += '<text x="' + ((L + W - R) / 2) + '" y="' + (H - 2) + '" text-anchor="middle" font-size="12" fill="#9aa3ad">carrera n.º</text>';
+  if (!n) svg += poly(c26s, '#338ced', 2.5);
+  svg += poly(c26a, '#9aa3ad', 2.5, '6 5');
+  [[5, '+1 Mónaco'], [11, '+2 P. Bajos'], [15, '+4 Sepang']].forEach(function (m) {
+    var x = X(m[0]), y = Y(c26a[m[0]]);
+    svg += '<circle cx="' + x + '" cy="' + y + '" r="4" fill="#0e1115" stroke="#9aa3ad" stroke-width="2"/><text x="' + x + '" y="' + (y - 10) + '" text-anchor="middle" font-size="12" fill="#ece8df">' + (mov ? m[1].split(' ')[0] : m[1]) + '</text>';
+  });
+  var ult = T26.length - 1;
+  svg += '<text x="' + (X(ult) + 8) + '" y="' + (Y(c26a[ult]) + 4) + '" font-size="12.5" fill="#9aa3ad">' + (mov ? '2026 · ' : 'Alonso 2026 · ') + c26a[ult] + '</text>';
+  if (!n) svg += '<text x="' + (X(ult) + 8) + '" y="' + (Y(0) - 6) + '" font-size="12.5" fill="#338ced">' + (mov ? 'Stroll · 0' : 'Stroll 2026 · 0') + '</text>';
+  if (n) {
+    svg += poly(c27s, '#338ced', 3) + '<text x="' + (X(n - 1) + 9) + '" y="' + (Y(c27s[n - 1]) - 8) + '" font-size="12.5" fill="#338ced">Stroll · ' + c27s[n - 1] + '</text>';
+    svg += poly(c27a, '#ffb81c', 3.5);
+    svg += '<circle cx="' + X(n - 1) + '" cy="' + Y(p27) + '" r="5" fill="#ffb81c"/><text x="' + (X(n - 1) + 9) + '" y="' + (Y(p27) - 9) + '" font-size="13" font-weight="700" fill="#ffb81c">2027 · ' + p27 + '</text>';
+  } else {
+    svg += '<circle cx="' + X(0) + '" cy="' + Y(0) + '" r="5" fill="#ffb81c"/><text x="' + (X(0) + 2) + '" y="' + (Y(0) - 14) + '" font-size="12.5" font-weight="600" fill="#ffb81c">' + (mov ? '2027 arranca aquí' : '2027 arranca aquí: Baréin, 14 mar') + '</text>';
+  }
+  g.innerHTML = svg + '</svg>';
+  }
+  dibuja();
+  var tt; window.addEventListener("resize", function () { clearTimeout(tt); tt = setTimeout(dibuja, 150); });
+  window.addEventListener("hashchange", function () { if (/^#\/alonso\/?$/.test(location.hash)) setTimeout(dibuja, 0); });
+  document.getElementById("vivo-ley").innerHTML = '<span><i style="background:#ffb81c"></i>Alonso 2027</span><span><i style="background:repeating-linear-gradient(90deg,#9aa3ad 0 6px,transparent 6px 10px)"></i>Alonso 2026</span><span><i style="background:#338ced"></i>Stroll ' + (n ? '2027 (en 2026, 0 puntos)' : '2026: 0 puntos') + '</span>';
+  if (n) document.getElementById("vivo-cs").textContent = "Alonso en 2027 (amarillo) frente a su 2026 (gris) y Stroll";
+  /* Tira 2026 */
+  tira.innerHTML = T26.map(function (r) {
+    var a = num(r[2]), s = num(r[3]), cl = (a !== null && s !== null) ? (a < s ? 'ga' : 'gs') : '';
+    if (r[4] > 0) cl += ' pt';
+    return '<li class="' + cl + '" title="' + r[1] + ': Alonso ' + r[2] + ', Stroll ' + r[3] + (r[4] ? ' · ' + r[4] + (r[4] === 1 ? ' punto' : ' puntos') : '') + '"><span class="c">' + r[0] + '</span><span class="a">' + r[2] + '</span><span class="s">' + r[3] + '</span></li>';
+  }).join('');
 })();
 </script>
 </body>
