@@ -101,6 +101,11 @@ h3 { font-size: 20px; line-height: 1.2; margin-bottom: 6px; }
 #alonso-fechas .gp { grid-template-columns: 120px 1fr auto; }
 @media (max-width: 560px) { #alonso-fechas .gp { grid-template-columns: 74px 1fr; row-gap: 4px; } #alonso-fechas .gp > span:last-child { grid-column: 2; } .rg-nota { display: none; } }
 .gp-nav { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 26px 0 8px; }
+.cmp-share { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 22px; padding: 12px 14px; background: var(--superficie); border: 1px solid var(--linea); border-radius: 10px; }
+.cmp-share .lbl { font-family: var(--display); font-weight: 600; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--niebla); margin-right: 4px; }
+.cmp-share .btn { padding: 8px 14px; font-size: 14px; }
+.cmp-share .ok { font-size: 13.5px; color: var(--senal); min-height: 1em; }
+@media (max-width: 520px) { .cmp-share .lbl { flex-basis: 100%; } .cmp-share .btn { flex: 1 1 auto; justify-content: center; } }
 .gp-acc { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
 @media (max-width: 760px) { .gp-grid { grid-template-columns: 1fr; } .gp-dias { width: 100%; } .gp-nav .btn { flex: 1 1 100%; justify-content: center; } }
 .chips { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -595,7 +600,7 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
 
   <section id="s-fuentes" class="fuentes">
     <h2>Fuentes</h2>
-    <p>Los puntos son los de tras el GP de Qatar y se actualizarán en el próximo informe, tras Abu Dabi. Cuando las fuentes difieren en una cifra, uso la que repiten más medios (por ejemplo, 256 puntos de Leclerc).</p>
+    <p>Los puntos son los de tras el GP de Qatar, tal como estaban al publicar este informe (1 de diciembre). Las cifras finales, tras Abu Dabi, están en el <a href="#/informe-02">informe 02</a> y en la <a href="#/clasificacion">clasificación</a>. Cuando las fuentes difieren en una cifra, uso la que repiten más medios (por ejemplo, 256 puntos de Leclerc).</p>
     <p><b>Corrección del 2 de diciembre de 2026:</b> este informe decía que se habían disputado 21 de 22 carreras (son 22 de 23), situaba el mejor resultado de Alonso en Mónaco (fue el 8.º de Sepang) y daba detalles de la carrera de Qatar y de los abandonos de Australia y China que no se sostenían en las fuentes. Ya está corregido.</p>
     <ol>
       <li><a href="https://www.racefans.net/2026/11/29/2026-qatar-grand-prix-race-result-and-championship-points/">RaceFans: resultado de Qatar y puntos del campeonato</a></li>
@@ -1969,6 +1974,67 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
     if (r[4] > 0) cl += ' pt';
     return '<li class="' + cl + '" title="' + r[1] + ': Alonso ' + r[2] + ', Stroll ' + r[3] + (r[4] ? ' · ' + r[4] + (r[4] === 1 ? ' punto' : ' puntos') : '') + '"><span class="c">' + r[0] + '</span><span class="a">' + r[2] + '</span><span class="s">' + r[3] + '</span></li>';
   }).join('');
+})();
+</script>
+<script>
+/* Compartir: enlace, X y tarjeta PNG por informe (mejora 26 dic 2026) */
+(function () {
+  "use strict";
+  var RE = /^(informe|tecnico|vintage)-\d+$|^alonso-vs$/;
+  function txt(el) { return el ? el.textContent.replace(/\s+/g, " ").trim() : ""; }
+  function lineas(ctx, t, w, max) {
+    var pal = t.split(" "), out = [], l = "";
+    pal.forEach(function (p) { var n = l ? l + " " + p : p; if (ctx.measureText(n).width > w && l) { out.push(l); l = p; } else l = n; });
+    if (l) out.push(l);
+    if (out.length > max) { out = out.slice(0, max); out[max - 1] = out[max - 1].replace(/[ ,.;:]*\S*$/, "") + "…"; }
+    return out;
+  }
+  function tarjeta(v, kick, tit, lead) {
+    var c = document.createElement("canvas"); c.width = 1600; c.height = 900;
+    var x = c.getContext("2d");
+    x.fillStyle = "#0e1115"; x.fillRect(0, 0, 1600, 900);
+    x.fillStyle = "#ffb81c"; x.fillRect(0, 0, 16, 900);
+    x.textBaseline = "alphabetic";
+    x.fillStyle = "#ffb81c"; x.font = "600 34px 'Fira Sans Condensed', 'Arial Narrow', sans-serif";
+    x.fillText(kick.toUpperCase(), 90, 130);
+    x.fillStyle = "#ece8df"; x.font = "700 92px 'Fira Sans Condensed', 'Arial Narrow', sans-serif";
+    var lt = lineas(x, tit, 1400, 4), y = 250;
+    lt.forEach(function (l) { x.fillText(l, 90, y); y += 104; });
+    x.fillStyle = "#9aa3ad"; x.font = "400 36px 'Fira Sans', system-ui, sans-serif";
+    lineas(x, lead, 1380, Math.max(1, Math.min(3, Math.floor((730 - y) / 50)))).forEach(function (l) { x.fillText(l, 90, y + 30); y += 50; });
+    x.fillStyle = "#2a313b"; x.fillRect(90, 800, 1420, 2);
+    x.fillStyle = "#ece8df"; x.font = "700 34px 'Fira Sans Condensed', sans-serif"; x.fillText("Contravolante", 90, 858);
+    x.fillStyle = "#9aa3ad"; x.font = "400 30px 'Fira Sans', sans-serif"; x.textAlign = "right"; x.fillText("contravolante.vercel.app", 1510, 858);
+    return c;
+  }
+  function monta(sec) {
+    var v = sec.dataset.view; if (!RE.test(v) || sec.querySelector(".cmp-share")) return;
+    var h1 = sec.querySelector("h1"); if (!h1) return;
+    var kick = txt(sec.querySelector(".kicker")) || "Contravolante", tit = txt(h1), lead = txt(sec.querySelector(".lead"));
+    var url = location.origin + "/#/" + v;
+    var b = document.createElement("div"); b.className = "cmp-share"; b.setAttribute("role", "group"); b.setAttribute("aria-label", "Compartir este informe");
+    b.innerHTML = '<span class="lbl">Compartir</span><button type="button" class="btn ghost" data-a="enlace">Copiar enlace</button><a class="btn ghost" data-a="x" target="_blank" rel="noopener" href="https://x.com/intent/post?text=' + encodeURIComponent(tit) + '&url=' + encodeURIComponent(url) + '">Publicar en X</a><button type="button" class="btn" data-a="tarjeta">Descargar tarjeta</button><span class="ok" role="status" aria-live="polite"></span>';
+    var meta = h1.nextElementSibling; (meta && meta.classList.contains("muted") ? meta : h1).insertAdjacentElement("afterend", b);
+    var ok = b.querySelector(".ok"); function di(m) { ok.textContent = m; setTimeout(function () { ok.textContent = ""; }, 3500); }
+    b.addEventListener("click", function (e) {
+      var a = e.target.closest("[data-a]"); if (!a) return;
+      if (a.dataset.a === "enlace") {
+        try { navigator.clipboard.writeText(url).then(function () { di("Enlace copiado"); }, function () { di(url); }); } catch (err) { di(url); }
+      } else if (a.dataset.a === "tarjeta") {
+        var f = (document.fonts && document.fonts.load) ? Promise.all([document.fonts.load("700 40px 'Fira Sans Condensed'"), document.fonts.load("600 30px 'Fira Sans Condensed'"), document.fonts.load("400 30px 'Fira Sans'")]).catch(function () {}) : Promise.resolve();
+        f.then(function () {
+          var c = tarjeta(v, kick, tit, lead);
+          c.toBlob(function (bl) {
+            if (!bl) { di("No se pudo crear la tarjeta"); return; }
+            var l = document.createElement("a"); l.href = URL.createObjectURL(bl); l.download = "contravolante-" + v + ".png";
+            document.body.appendChild(l); l.click(); l.remove(); setTimeout(function () { URL.revokeObjectURL(l.href); }, 4000);
+            di("Tarjeta descargada (1600×900)");
+          }, "image/png");
+        });
+      }
+    });
+  }
+  document.querySelectorAll("[data-view]").forEach(monta);
 })();
 </script>
 </body>
