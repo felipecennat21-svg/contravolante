@@ -241,6 +241,7 @@ Se publican todas las noticias importantes, sean del tipo que sean (declaracione
 
 - 2026-12-27: Domingo de rankings: el Elo de PlanetF1 (6:02) deja a Alonso 21.º justo un día después de que la columna de Hughes (3.º) fuera lo más movido del X español. Probamos el dot-plot de «cinco rankings, del 3.º al 21.º» como respuesta al debate, no como noticia suelta. Lo más viral de la noche fue el «mejor chasis» de Aston de Marca (19:21) en @Nachez98: 2.421 me gusta y 273.000 vistas en 15 h, más que la Honda de los 17 CV; @FormulaDirecta, 818. El optimismo sobre Newey tira tanto como las malas noticias del Honda: nuestro hueco es el dato que lo sostiene (túnel del 115 %) y el matiz del motor.
 - 2026-12-27: En respuestas, «F1.com» escrito en el texto se convierte en enlace (cuenta 23 caracteres y saca tarjeta con logo ajeno): poner «Formula1.com» solo en la imagen y en el texto «F1» o nada.
+- 2026-12-27 (búsqueda 2): La entrevista de De la Rosa a RacingNews365 salió en dos piezas (inglés a las 20:00 UTC con las tres fases; holandés a las 21:43 con «demasiado transparentes»). @Nachez98 eligió la autocrítica con «DEMASIADO TRANSPARENTE» y una foto de Alonso con las manos en la cara: 667 me gusta y 35.800 vistas en 3 h un domingo por la noche. El dato que faltaba en todos era la cronología (cero mejoras hasta Hungría, coche B de 16 piezas) y los puntos antes y después: lo dimos en respuesta y queda para tarjeta propia por la mañana, porque de madrugada no rinde.
 
 ## 18. Reglas operativas de la revisión semanal (14 dic 2026; las aplican todas las tareas)
 
