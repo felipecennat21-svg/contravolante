@@ -1,0 +1,144 @@
+{
+ "gp": "GP de Netherlands",
+ "anio": 2023,
+ "sesion": "Carrera",
+ "session_key": 9149,
+ "piloto": "ALO",
+ "rival": "VER",
+ "vuelta_piloto": "1:13.837",
+ "vuelta_rival": "1:13.889",
+ "diferencia_s": -0.052,
+ "fuente": "OpenF1 (F1 Live Timing)",
+ "sectores_piloto_s": [
+  25.179,
+  26.334,
+  22.324
+ ],
+ "sectores_rival_s": [
+  25.495,
+  26.078,
+  22.316
+ ],
+ "sectores_diferencia_s": [
+  -0.316,
+  0.256,
+  0.008
+ ],
+ "punta_kmh": {
+  "HUL": 334,
+  "PIA": 334,
+  "SAI": 331,
+  "BOT": 329,
+  "ALB": 327,
+  "GAS": 324,
+  "MAG": 324,
+  "HAM": 324,
+  "ALO": 323,
+  "OCO": 323,
+  "RUS": 323,
+  "NOR": 322,
+  "TSU": 322,
+  "ZHO": 321,
+  "LEC": 316,
+  "LAW": 312,
+  "STR": 311,
+  "VER": 305,
+  "PER": 303,
+  "SAR": 300
+ },
+ "minisectores_ganados": {
+  "ALO": 11,
+  "VER": 14,
+  "total": 25
+ },
+ "curvas": [
+  {
+   "curva": "1",
+   "min_piloto": 105,
+   "min_rival": 109,
+   "dif": -4
+  },
+  {
+   "curva": "2",
+   "min_piloto": 184,
+   "min_rival": 180,
+   "dif": 4
+  },
+  {
+   "curva": "3",
+   "min_piloto": 127,
+   "min_rival": 128,
+   "dif": -1
+  },
+  {
+   "curva": "4",
+   "min_piloto": 211,
+   "min_rival": 221,
+   "dif": -10
+  },
+  {
+   "curva": "5",
+   "min_piloto": 266,
+   "min_rival": 269,
+   "dif": -3
+  },
+  {
+   "curva": "6",
+   "min_piloto": 285,
+   "min_rival": 284,
+   "dif": 1
+  },
+  {
+   "curva": "7",
+   "min_piloto": 232,
+   "min_rival": 248,
+   "dif": -16
+  },
+  {
+   "curva": "8",
+   "min_piloto": 210,
+   "min_rival": 216,
+   "dif": -6
+  },
+  {
+   "curva": "9",
+   "min_piloto": 110,
+   "min_rival": 117,
+   "dif": -7
+  },
+  {
+   "curva": "10",
+   "min_piloto": 109,
+   "min_rival": 113,
+   "dif": -4
+  },
+  {
+   "curva": "11",
+   "min_piloto": 103,
+   "min_rival": 96,
+   "dif": 7
+  },
+  {
+   "curva": "12",
+   "min_piloto": 97,
+   "min_rival": 96,
+   "dif": 1
+  },
+  {
+   "curva": "13",
+   "min_piloto": 178,
+   "min_rival": 182,
+   "dif": -4
+  },
+  {
+   "curva": "14",
+   "min_piloto": 247,
+   "min_rival": 249,
+   "dif": -2
+  }
+ ],
+ "ritmo_mediana_s": {
+  "ALO": 75.832,
+  "VER": 75.374
+ }
+}
