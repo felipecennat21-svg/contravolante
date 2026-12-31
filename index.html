@@ -273,6 +273,19 @@ a.rep:hover { border-color: var(--senal); }
 .rep.prox { border-style: dashed; }
 .etq { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
 
+/* Archivo por etiquetas */
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 22px 0 6px; }
+.chip { font: inherit; font-size: 14.5px; font-weight: 500; color: var(--hueso); background: var(--superficie); border: 1px solid var(--linea); border-radius: 999px; padding: 7px 14px; text-decoration: none; cursor: pointer; white-space: nowrap; }
+.chip:hover { border-color: var(--senal); }
+.chip[aria-current="true"] { background: var(--senal); border-color: var(--senal); color: var(--asfalto); font-weight: 700; }
+.chip small { opacity: .65; font-size: 12.5px; margin-left: 4px; }
+.arch-n { color: var(--niebla); font-size: 14.5px; margin: 10px 0 18px; }
+.etq a.badge { text-decoration: none; }
+.etq a.badge:hover { background: var(--senal); color: var(--asfalto); }
+.art-etq { display: flex; gap: 8px; flex-wrap: wrap; margin: -6px 0 18px; }
+.art-etq a { font-size: 12.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 3px 9px; border-radius: 4px; background: var(--linea); color: var(--hueso); text-decoration: none; }
+.art-etq a:hover { background: var(--senal); color: var(--asfalto); }
+
 /* Informe */
 .actos { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-top: 28px; }
 .acto { border-top: 3px solid var(--azul); padding-top: 12px; }
@@ -415,6 +428,7 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
       <a href="#/informes" data-nav="informes">Informes</a>
       <a href="#/tecnico" data-nav="tecnico">Técnico</a>
       <a href="#/vintage" data-nav="vintage">Vintage</a>
+      <a href="#/archivo" data-nav="archivo">Archivo</a>
       <a href="#/clasificacion" data-nav="clasificacion">Clasificación</a>
       <a href="#/calendario" data-nav="calendario">Calendario 2027</a>
       <a href="#/alonso" data-nav="alonso">Alonso</a>
@@ -519,7 +533,7 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
   <div class="pad-top">
     <p class="kicker">Archivo</p>
     <h1>Informes</h1>
-    <p class="lead read">Un informe por carrera o por tema. Cada uno lleva sus gráficas, su resumen corto y las fuentes de cada cifra.</p>
+    <p class="lead read">Un informe por carrera o por tema. Cada uno lleva sus gráficas, su resumen corto y las fuentes de cada cifra. <a href="#/archivo">Ver todo el archivo por etiquetas →</a></p>
   </div>
   <div class="listado">
     <a class="rep" href="#/informe-02">
@@ -1328,6 +1342,17 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
 </div>
 
 <!-- ========== CLASIFICACIÓN ========== -->
+<div data-view="archivo" hidden>
+  <div class="pad-top">
+    <p class="kicker">Archivo</p>
+    <h1>Todo por etiquetas</h1>
+    <p class="lead read">Informes, técnica y vintage en un solo sitio. Elige una etiqueta para ver solo lo que trata de ese tema; cada pieza lleva las suyas.</p>
+  </div>
+  <div class="chips" id="arch-chips" role="group" aria-label="Filtrar por etiqueta"></div>
+  <p class="arch-n" id="arch-n" aria-live="polite"></p>
+  <div class="listado" id="arch-lista"></div>
+</div>
+
 <div data-view="clasificacion" hidden>
   <div class="pad-top">
     <p class="kicker">Mundial de pilotos 2026 · final, tras el GP de Abu Dabi</p>
@@ -1851,13 +1876,68 @@ footer .fin { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--l
   window.addEventListener("scroll", progreso, {passive: true});
   window.addEventListener("hashchange", progreso);
 
+  /* Archivo por etiquetas */
+  var ARCH = [
+    {id: "vintage-04", tipo: "Vintage 04", f: "22 dic 2026", e: ["Historia", "Aerodinámica"]},
+    {id: "vintage-03", tipo: "Vintage 03", f: "15 dic 2026", e: ["Historia", "Aerodinámica", "Honda"]},
+    {id: "informe-03", tipo: "Informe 03 · Técnico", f: "7 dic 2026", e: ["Telemetría", "Aston Martin-Honda", "Alonso", "Abu Dabi"]},
+    {id: "informe-02", tipo: "Informe 02", f: "7 dic 2026", e: ["Campeonato", "Alonso", "Abu Dabi"]},
+    {id: "vintage-02", tipo: "Vintage 02", f: "8 dic 2026", e: ["Historia", "Suspensión", "Alonso"]},
+    {id: "informe-01", tipo: "Informe 01", f: "1 dic 2026", e: ["Campeonato", "Alonso", "Qatar"]},
+    {id: "tecnico-01", tipo: "Técnico 01", f: "1 dic 2026", e: ["Reglamento", "Motor", "Aston Martin-Honda"]},
+    {id: "vintage-01", tipo: "Vintage 01", f: "1 dic 2026", e: ["Historia", "Aerodinámica"]}
+  ];
+  ARCH.sort(function (a, b) { return fch(b.f) - fch(a.f) || (b.id < a.id ? -1 : 1); });
+  function fch(t) { var m = /(\d+) (\w+) (\d+)/.exec(t), ms = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"]; return new Date(+m[3], ms.indexOf(m[2]), +m[1]).getTime(); }
+  function slug(t) { return t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
+  function escH(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); }
+  (function () {
+    ARCH.forEach(function (a) {
+      var v = document.querySelector('[data-view="' + a.id + '"]'); if (!v) return;
+      a.t = v.querySelector("h1").textContent.trim();
+      var l = v.querySelector(".lead"); a.d = l ? l.textContent.trim() : "";
+      if (a.d.length > 190) a.d = a.d.slice(0, 190).replace(/\s+\S*$/, "") + "…";
+      var m = v.querySelector("p.muted"); if (m && !v.querySelector(".art-etq")) {
+        var w = document.createElement("div"); w.className = "art-etq";
+        w.innerHTML = a.e.map(function (x) { return '<a href="#/archivo/' + slug(x) + '">' + escH(x) + "</a>"; }).join("");
+        m.parentNode.insertBefore(w, m.nextSibling);
+      }
+    });
+    /* las etiquetas de las fichas de los listados llevan al archivo */
+    document.querySelectorAll('a.rep[href^="#/"] .etq').forEach(function (q) {
+      q.querySelectorAll(".badge").forEach(function (b) {
+        var tx = b.textContent.trim(); if (/^\d+ (gráficas?|esquemas?)$/.test(tx)) return;
+        var ok = ARCH.some(function (a) { return a.e.indexOf(tx) >= 0; }); if (!ok) return;
+        var x = document.createElement("a"); x.className = b.className; x.href = "#/archivo/" + slug(tx); x.textContent = tx;
+        x.addEventListener("click", function (ev) { ev.stopPropagation(); });
+        b.parentNode.replaceChild(x, b);
+      });
+    });
+  })();
+  window.__pintaArchivo = function (sl) {
+    var cuenta = {}, orden = [];
+    ARCH.forEach(function (a) { a.e.forEach(function (x) { if (!cuenta[x]) { cuenta[x] = 0; orden.push(x); } cuenta[x]++; }); });
+    orden.sort(function (a, b) { return cuenta[b] - cuenta[a] || a.localeCompare(b, "es"); });
+    var act = orden.filter(function (x) { return slug(x) === sl; })[0] || "";
+    var ch = '<a class="chip" href="#/archivo"' + (act ? "" : ' aria-current="true"') + ">Todo<small>" + ARCH.length + "</small></a>";
+    orden.forEach(function (x) { ch += '<a class="chip" href="#/archivo/' + slug(x) + '"' + (x === act ? ' aria-current="true"' : "") + ">" + escH(x) + "<small>" + cuenta[x] + "</small></a>"; });
+    document.getElementById("arch-chips").innerHTML = ch;
+    var lista = ARCH.filter(function (a) { return !act || a.e.indexOf(act) >= 0; });
+    document.getElementById("arch-n").textContent = act ? lista.length + (lista.length === 1 ? " pieza con la etiqueta «" : " piezas con la etiqueta «") + act + "»" : lista.length + " piezas, de la más reciente a la más antigua";
+    document.getElementById("arch-lista").innerHTML = lista.map(function (a) {
+      return '<a class="rep" href="#/' + a.id + '"><p class="kicker" style="margin:0">' + escH(a.tipo + " · " + a.f) + "</p><h3>" + escH(a.t) + '</h3><p class="muted" style="margin:0;font-size:15.5px">' + escH(a.d) + '</p><div class="etq">' + a.e.map(function (x) { return '<span class="badge grey">' + escH(x) + "</span>"; }).join("") + "</div></a>";
+    }).join("");
+    return act;
+  };
+
   /* Rutas */
-  var VISTAS = ["inicio", "informes", "informe-01", "informe-02", "informe-03", "tecnico", "tecnico-01", "vintage", "vintage-01", "vintage-02", "vintage-03", "vintage-04", "clasificacion", "calendario", "alonso", "alonso-vs"];
-  var TIT = {inicio:"Informes de Fórmula 1", informes:"Informes", "informe-01":"Informe 01", "informe-02":"Informe 02 · Cierre de 2026", "informe-03":"Informe 03 · Telemetría de Alonso en Abu Dabi", tecnico:"Técnico", "tecnico-01":"Técnico 01 · Reglamento 2026", vintage:"Invierno vintage", "vintage-01":"Vintage 01 · Anderstorp", "vintage-02":"Vintage 02 · El amortiguador de masas", "vintage-03":"Vintage 03 · El doble difusor de Brawn", "vintage-04":"Vintage 04 · El F-duct de McLaren", clasificacion:"Clasificación", calendario:"Calendario 2027", alonso:"Fernando Alonso", "alonso-vs":"Alonso contra todos"};
+  var VISTAS = ["inicio", "informes", "informe-01", "informe-02", "informe-03", "tecnico", "tecnico-01", "vintage", "vintage-01", "vintage-02", "vintage-03", "vintage-04", "archivo", "clasificacion", "calendario", "alonso", "alonso-vs"];
+  var TIT = {inicio:"Informes de Fórmula 1", archivo:"Archivo por etiquetas", informes:"Informes", "informe-01":"Informe 01", "informe-02":"Informe 02 · Cierre de 2026", "informe-03":"Informe 03 · Telemetría de Alonso en Abu Dabi", tecnico:"Técnico", "tecnico-01":"Técnico 01 · Reglamento 2026", vintage:"Invierno vintage", "vintage-01":"Vintage 01 · Anderstorp", "vintage-02":"Vintage 02 · El amortiguador de masas", "vintage-03":"Vintage 03 · El doble difusor de Brawn", "vintage-04":"Vintage 04 · El F-duct de McLaren", clasificacion:"Clasificación", calendario:"Calendario 2027", alonso:"Fernando Alonso", "alonso-vs":"Alonso contra todos"};
   function go(h) { if (location.hash !== h) location.hash = h; else ruta(); }
   function ruta() {
     var v = (location.hash || "#/").replace(/^#\/?/, "") || "inicio", rv = v, mg = /^gp-(\d+)$/.exec(v);
     if (mg && +mg[1] >= 1 && +mg[1] <= 24) { var eg = window.__pintaGP(+mg[1]); v = "gp"; TIT.gp = "GP de " + eg.gp + " 2027 · horario y Alonso"; }
+    else if (/^archivo(\/[a-z0-9-]*)?$/.test(v)) { var ea = window.__pintaArchivo(v.split("/")[1] || ""); rv = "archivo"; v = "archivo"; TIT.archivo = ea ? "Archivo · " + ea : "Archivo por etiquetas"; }
     else if (VISTAS.indexOf(v) < 0) v = "inicio";
     if (v !== "gp") rv = v;
     document.querySelectorAll("[data-view]").forEach(function (s) { s.hidden = s.dataset.view !== v; });
